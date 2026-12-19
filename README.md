@@ -2,11 +2,11 @@
 
 单相 PCS、数字控制、采样保护与自动化验证桌面工作台。可在功率拓扑上接探头，使用示波器联查电感电流、采样链与双 DSP 的驱动时序。
 
-**[下载 Windows x64 便携版 v0.21.0](https://github.com/sunzhanjie2-sudo/Virtual-Power-Electronics-Lab/releases/download/v0.21.0/Virtual-Power-Electronics-Lab-v0.21.0-Windows-x64.zip)** · [全部版本](https://github.com/sunzhanjie2-sudo/Virtual-Power-Electronics-Lab/releases) · [自动化试验](AI自动化试验.md)
+**[从源码运行](#从源码运行)** · [自动化试验](AI自动化试验.md) · [版本记录](CHANGELOG.md)
 
-完整解压后双击 `虚拟电力电子实验室.exe`。请保留同级的 `_internal` 文件夹。内置仿真可离线运行，无需安装 Python。源码下载包不含打包的 EXE。
+本仓库提供 v0.21.0 源码。GitHub 的「Code → Download ZIP」包含源码、文档和试验示例，运行步骤见下文。首次使用可在示波器上方选择「实验 → AI 自动化试验 → 并网与漏电保护」。
 
-首次使用可在示波器上方选择「实验 → AI 自动化试验 → 并网与漏电保护」。便携包的 `实验复测/试验总览.html` 提供八批试验报告、原始波形与复测清单。
+如已取得 Windows x64 便携包，完整解压后双击 `虚拟电力电子实验室.exe`。请保留同级的 `_internal` 文件夹。便携版的内置仿真可离线运行，无需另装 Python。
 
 ## 从源码运行
 
@@ -500,10 +500,11 @@ ADC 的采集开关电阻和保持电容实际加载前端。采集窗结束时�
 ~~~powershell
 python -X utf8 sampling_app.py
 python -X utf8 -m unittest discover -s tests -v
-.\scripts\build.ps1
+.\.venv\Scripts\python.exe -m pip install pyinstaller==6.22.2
+.\scripts\build.ps1 -Change @('从公开源码本地构建')
 ~~~
 
-打包脚本默认复用本机开关电源工具的 Python 环境。也可传入 -Python 参数，指定装有 requirements.txt 依赖和 PyInstaller 6.22.2 的解释器。构建结果保存在 .build 下的 dist 目录中。
+打包脚本默认使用项目根目录的 `.venv` 环境。也可传入 -Python 参数，指定装有 requirements.txt 依赖和 PyInstaller 6.22.2 的解释器。构建结果保存在 .build 下的 dist 目录中。
 
 构建 C 在环固件需要本机 GCC 或 Clang，可用 `-Compiler` 指定编译器可执行文件。构建脚本会编译两种浮点精度的控制器并随桌面发行包交付。
 
