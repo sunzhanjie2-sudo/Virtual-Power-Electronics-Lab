@@ -2,11 +2,11 @@
 
 单相 PCS、数字控制、采样保护与自动化验证桌面工作台。可在功率拓扑上接探头，使用示波器联查电感电流、采样链与双 DSP 的驱动时序。
 
-**[从源码运行](#从源码运行)** · [自动化试验](AI自动化试验.md) · [版本记录](CHANGELOG.md)
+**[下载 Windows x64 便携版 v0.21.0](https://github.com/sunzhanjie2-sudo/Virtual-Power-Electronics-Lab/releases/download/v0.21.0/Virtual-Power-Electronics-Lab-v0.21.0-Windows-x64.zip)** · [版本发布页](https://github.com/sunzhanjie2-sudo/Virtual-Power-Electronics-Lab/releases/tag/v0.21.0) · [从源码运行](#从源码运行) · [自动化试验](AI自动化试验.md) · [版本记录](CHANGELOG.md)
 
 本仓库提供 v0.21.0 源码。GitHub 的「Code → Download ZIP」包含源码、文档和试验示例，运行步骤见下文。首次使用可在示波器上方选择「实验 → AI 自动化试验 → 并网与漏电保护」。
 
-如已取得 Windows x64 便携包，完整解压后双击 `虚拟电力电子实验室.exe`。请保留同级的 `_internal` 文件夹。便携版的内置仿真可离线运行，无需另装 Python。
+下载 Windows x64 便携包，完整解压后双击 `虚拟电力电子实验室.exe`。请保留同级的 `_internal` 文件夹。便携版的内置仿真可离线运行，无需另装 Python。
 
 ## 从源码运行
 
