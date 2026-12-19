@@ -1,0 +1,119 @@
+{
+  "project": "../双DSP/01-6kW并网.json",
+  "format": "pcs-lab-v1",
+  "cases": [
+    {
+      "name": "电流环比例增益扫描",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "windows": {
+        "bus": {
+          "ms": [
+            1983.3,
+            2003.3
+          ],
+          "probes": [
+            "bus_v",
+            "bus_ripple_v",
+            "cap_a",
+            "cap_rms",
+            "bridge_a",
+            "grid_a"
+          ]
+        },
+        "legs": {
+          "ms": [
+            1983.3,
+            2003.3
+          ],
+          "probes": [
+            "@phases"
+          ]
+        },
+        "drive": {
+          "ms": [
+            2003.2,
+            2003.4
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "dsp.measured_w": [
+          5820,
+          6180
+        ],
+        "bus.bus_v.mean": [
+          411.6,
+          428.4
+        ],
+        "bus.bus_ripple_v.pp": [
+          0,
+          20
+        ],
+        "bus.cap_a.rms": [
+          0,
+          20
+        ],
+        "drive.overlap_us": [
+          0,
+          0
+        ]
+      },
+      "sweep": {
+        "dsp.kp": [
+          1.6,
+          2.2,
+          2.8
+        ]
+      },
+      "minimize": "dsp.peak_bridge_a",
+      "verify": {
+        "name": "漏电封锁",
+        "scenario": "dsp_leak",
+        "duration_ms": 2100,
+        "windows": {
+          "protect": {
+            "ms": [
+              1799.9,
+              1801.2
+            ],
+            "probes": [
+              "leak_ma",
+              "leak_count",
+              "permit",
+              "dsp_trip",
+              "dc_enabled",
+              "ac_enabled"
+            ]
+          },
+          "off": {
+            "ms": [
+              1800.65,
+              1801.2
+            ],
+            "probes": [
+              "@gates"
+            ]
+          }
+        },
+        "limits": {
+          "timing.leak_to_block_us": [
+            0,
+            1000
+          ],
+          "timing.leak_to_lock_us": [
+            0,
+            2000
+          ],
+          "off.any_drive_us": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

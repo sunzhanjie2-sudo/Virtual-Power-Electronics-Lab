@@ -1,0 +1,11 @@
+{
+  "format": "pcs-engineering-study-v1",
+  "project": "../C代码闭环/6kW_HERIC_C在环.json",
+  "cases": [
+    {"name":"C 闭环基线","kind":"joint","mode":"run"},
+    {"name":"阶跃时 ADC 卡码","kind":"joint","mode":"fault","settings":{"fault":"freeze","start_ms":45,"length_us":200}},
+    {"name":"中断执行超时","kind":"joint","mode":"fault","settings":{"fault":"stall","start_ms":45,"length_us":250,"stall_us":120}},
+    {"name":"母线与 L1 单项偏差","kind":"joint","mode":"matrix","settings":{"span_pct":5,"l_pct":10}},
+    {"name":"约束下的带宽搜索","kind":"joint","mode":"tune","settings":{"target_hz":1000,"pm_deg":45,"gm_db":6}}
+  ]
+}

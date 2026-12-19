@@ -1,0 +1,9 @@
+Magnetic impedance reference: 1 A AC injection, series R-L in parallel with C
+Itest 0 P AC 1
+Rseries P winding 0.08
+Lwinding winding 0 600u Rser=0
+Cwinding P 0 700p
+.ac dec 40 10 1Meg
+.save V(P)
+.options plotwinsize=0
+.end

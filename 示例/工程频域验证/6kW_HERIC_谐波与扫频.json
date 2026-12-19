@@ -1,0 +1,5281 @@
+{
+  "format": "power-sampling-project",
+  "version": 6,
+  "title": "6 kW HERIC · 五次网压扰动与环路扫频",
+  "topology": "dc_single",
+  "power": {
+    "dc_single": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "pv_power_w": 2000.0,
+      "pv1_share_pct": 50.0,
+      "pv_low_v": 300.0,
+      "pv2_low_v": 0.0,
+      "pv_eta": 97.0,
+      "pv_fs_khz": 45.0,
+      "pv_l_uh": 560.0,
+      "pv_dcr_mohm": 35.0,
+      "pv_peak_i_limit": 20.0,
+      "pv_mos_v": 650.0,
+      "pv_diode_v": 650.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "dc_charge_eta": 96.0,
+      "dc_phase_peak_a": 28.0,
+      "dc_mos_v": 650.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "grid_pcc_limit_a": 30.0,
+      "aux_vf": 1.25,
+      "ac_bypass_v": 650.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "battery_topology": 0.0,
+      "dc_turns_ratio": 0.0,
+      "dc_lv_switch_v": 650.0,
+      "iso_hv_dcr_mohm": 20.0,
+      "iso_lv_dcr_mohm": 12.0,
+      "iso_core_w": 1.5,
+      "dab_leakage_uh": 65.0,
+      "dab_hv_leg_nc": 0.0,
+      "dab_hv_dead_ns": 0.0,
+      "dab_lv_leg_nc": 0.0,
+      "dab_lv_dead_ns": 0.0,
+      "cllc_hv_l_uh": 20.0,
+      "cllc_hv_c_nf": 790.0,
+      "cllc_lv_l_uh": 0.0,
+      "cllc_lv_c_nf": 0.0,
+      "cllc_lm_uh": 200.0,
+      "cllc_gain_error_pct": 5.0,
+      "cllc_cr_hv_esr_mohm": 10.0,
+      "cllc_cr_lv_esr_mohm": 6.0,
+      "pv_input_cap_uf": 47.0,
+      "pv_input_esr_mohm": 20.0,
+      "pv_voc_ratio": 1.2,
+      "pv_phase_deg": 0.0,
+      "pv_mos_r_mohm": 47.0,
+      "pv_e_uj": 45.0,
+      "pv_e_ref_v": 400.0,
+      "pv_e_ref_a": 10.0,
+      "pv_core_w": 1.0,
+      "pv2_phase_deg": 180.0,
+      "pv_rectifier_v": 1.3,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 1.0,
+      "grid_rectifier_control": 1.0,
+      "grid_control_bw_hz": 0.0,
+      "ac_bypass_r_mohm": 47.0
+    },
+    "dc_three": {
+      "power_w": 6000.0,
+      "bus_v": 800.0,
+      "bus_cap_uf": 1200.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "pv_power_w": 2000.0,
+      "pv1_share_pct": 50.0,
+      "pv_low_v": 500.0,
+      "pv2_low_v": 0.0,
+      "pv_eta": 97.0,
+      "pv_fs_khz": 45.0,
+      "pv_l_uh": 560.0,
+      "pv_dcr_mohm": 35.0,
+      "pv_peak_i_limit": 20.0,
+      "pv_mos_v": 1200.0,
+      "pv_diode_v": 1200.0,
+      "low_v": 350.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 560.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "dc_charge_eta": 96.0,
+      "dc_phase_peak_a": 28.0,
+      "dc_mos_v": 1200.0,
+      "grid_v": 400.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 16.0,
+      "ac_fs_khz": 40.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "grid_pcc_limit_a": 16.0,
+      "ttype_np_imbalance_v": 15.0,
+      "ttype_mid_v": 650.0,
+      "ttype_mid_r_mohm": 55.0,
+      "ttype_mid_e_uj": 140.0,
+      "mos_v": 1200.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "balance_enabled": 0.0,
+      "balance_fs_khz": 40.0,
+      "balance_l_uh": 330.0,
+      "balance_r_mohm": 50.0,
+      "balance_core_w": 0.0,
+      "balance_limit_a": 8.0,
+      "balance_peak_limit_a": 20.0,
+      "balance_kp_a_v": 0.5,
+      "balance_offset_v": 0.0,
+      "balance_phase_deg": 0.0,
+      "balance_v_rating": 1200.0,
+      "balance_rds_mohm": 47.0,
+      "balance_e_uj": 174.0,
+      "balance_e_ref_v": 400.0,
+      "balance_e_ref_a": 33.5,
+      "balance_l_tol_pct": 20.0,
+      "balance_r_rise_pct": 0.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "battery_topology": 0.0,
+      "dc_turns_ratio": 0.0,
+      "dc_lv_switch_v": 650.0,
+      "iso_hv_dcr_mohm": 20.0,
+      "iso_lv_dcr_mohm": 12.0,
+      "iso_core_w": 1.5,
+      "dab_leakage_uh": 65.0,
+      "dab_hv_leg_nc": 0.0,
+      "dab_hv_dead_ns": 0.0,
+      "dab_lv_leg_nc": 0.0,
+      "dab_lv_dead_ns": 0.0,
+      "cllc_hv_l_uh": 20.0,
+      "cllc_hv_c_nf": 790.0,
+      "cllc_lv_l_uh": 0.0,
+      "cllc_lv_c_nf": 0.0,
+      "cllc_lm_uh": 200.0,
+      "cllc_gain_error_pct": 5.0,
+      "cllc_cr_hv_esr_mohm": 10.0,
+      "cllc_cr_lv_esr_mohm": 6.0,
+      "pv_input_cap_uf": 47.0,
+      "pv_input_esr_mohm": 20.0,
+      "pv_voc_ratio": 1.2,
+      "pv_phase_deg": 0.0,
+      "pv_mos_r_mohm": 47.0,
+      "pv_e_uj": 45.0,
+      "pv_e_ref_v": 400.0,
+      "pv_e_ref_a": 10.0,
+      "pv_core_w": 1.0,
+      "pv2_phase_deg": 180.0,
+      "pv_rectifier_v": 1.3,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0
+    },
+    "ac_single": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "pv_power_w": 2000.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "dc_charge_eta": 96.0,
+      "dc_phase_peak_a": 28.0,
+      "dc_mos_v": 650.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "grid_pcc_limit_a": 30.0,
+      "aux_vf": 1.25,
+      "ac_bypass_v": 650.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "battery_topology": 0.0,
+      "dc_turns_ratio": 0.0,
+      "dc_lv_switch_v": 650.0,
+      "iso_hv_dcr_mohm": 20.0,
+      "iso_lv_dcr_mohm": 12.0,
+      "iso_core_w": 1.5,
+      "dab_leakage_uh": 65.0,
+      "dab_hv_leg_nc": 0.0,
+      "dab_hv_dead_ns": 0.0,
+      "dab_lv_leg_nc": 0.0,
+      "dab_lv_dead_ns": 0.0,
+      "cllc_hv_l_uh": 20.0,
+      "cllc_hv_c_nf": 790.0,
+      "cllc_lv_l_uh": 0.0,
+      "cllc_lv_c_nf": 0.0,
+      "cllc_lm_uh": 200.0,
+      "cllc_gain_error_pct": 5.0,
+      "cllc_cr_hv_esr_mohm": 10.0,
+      "cllc_cr_lv_esr_mohm": 6.0,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0,
+      "ac_bypass_r_mohm": 47.0
+    },
+    "ac_three": {
+      "power_w": 6000.0,
+      "bus_v": 800.0,
+      "bus_cap_uf": 1200.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "pv_power_w": 2000.0,
+      "low_v": 350.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 560.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "dc_charge_eta": 96.0,
+      "dc_phase_peak_a": 28.0,
+      "dc_mos_v": 1200.0,
+      "grid_v": 400.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 16.0,
+      "ac_fs_khz": 40.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "grid_pcc_limit_a": 16.0,
+      "ttype_np_imbalance_v": 15.0,
+      "ttype_mid_v": 650.0,
+      "ttype_mid_r_mohm": 55.0,
+      "ttype_mid_e_uj": 140.0,
+      "mos_v": 1200.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "balance_enabled": 0.0,
+      "balance_fs_khz": 40.0,
+      "balance_l_uh": 330.0,
+      "balance_r_mohm": 50.0,
+      "balance_core_w": 0.0,
+      "balance_limit_a": 8.0,
+      "balance_peak_limit_a": 20.0,
+      "balance_kp_a_v": 0.5,
+      "balance_offset_v": 0.0,
+      "balance_phase_deg": 0.0,
+      "balance_v_rating": 1200.0,
+      "balance_rds_mohm": 47.0,
+      "balance_e_uj": 174.0,
+      "balance_e_ref_v": 400.0,
+      "balance_e_ref_a": 33.5,
+      "balance_l_tol_pct": 20.0,
+      "balance_r_rise_pct": 0.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "battery_topology": 0.0,
+      "dc_turns_ratio": 0.0,
+      "dc_lv_switch_v": 650.0,
+      "iso_hv_dcr_mohm": 20.0,
+      "iso_lv_dcr_mohm": 12.0,
+      "iso_core_w": 1.5,
+      "dab_leakage_uh": 65.0,
+      "dab_hv_leg_nc": 0.0,
+      "dab_hv_dead_ns": 0.0,
+      "dab_lv_leg_nc": 0.0,
+      "dab_lv_dead_ns": 0.0,
+      "cllc_hv_l_uh": 20.0,
+      "cllc_hv_c_nf": 790.0,
+      "cllc_lv_l_uh": 0.0,
+      "cllc_lv_c_nf": 0.0,
+      "cllc_lm_uh": 200.0,
+      "cllc_gain_error_pct": 5.0,
+      "cllc_cr_hv_esr_mohm": 10.0,
+      "cllc_cr_lv_esr_mohm": 6.0,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0
+    },
+    "pcs": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "dc_charge_eta": 96.0,
+      "dc_phase_peak_a": 28.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0
+    },
+    "single": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0
+    },
+    "heric": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "aux_vf": 1.25,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0,
+      "ac_bypass_r_mohm": 47.0
+    },
+    "pv": {
+      "power_w": 3000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "rectifier_v": 1.3,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "pv_input_cap_uf": 47.0,
+      "pv_input_esr_mohm": 20.0,
+      "pv_voc_ratio": 1.2,
+      "pv_phase_deg": 0.0,
+      "pv_mos_r_mohm": 47.0,
+      "pv_e_uj": 45.0,
+      "pv_e_ref_v": 400.0,
+      "pv_e_ref_a": 10.0,
+      "pv_core_w": 1.0
+    },
+    "battery": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5
+    }
+  },
+  "channels": {
+    "grid_voltage": {
+      "method": "differential",
+      "values": {
+        "input_min": -430.0,
+        "input_max": 430.0,
+        "series_count": 4,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 404.2,
+        "threshold_low": -404.2,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "bdc_current": {
+      "method": "differential",
+      "values": {
+        "input_min": -60.0,
+        "input_max": 60.0,
+        "r_shunt_ohm": 0.001,
+        "shunt_power_w": 3.0,
+        "current_rms_a": 35.0,
+        "r_high": 2000.0,
+        "r_low": 50000.0,
+        "common_mode_v": 0.0,
+        "offset": 1.65,
+        "feedback_cap_nf": 1.0,
+        "feedback_cap_tol_pct": 10.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 54.0,
+        "threshold_low": -54.0,
+        "hysteresis": 1.0,
+        "latency_us": 10.0
+      }
+    },
+    "inverter_current": {
+      "method": "differential",
+      "values": {
+        "input_min": -50.0,
+        "input_max": 50.0,
+        "r_shunt_ohm": 0.001,
+        "shunt_power_w": 3.0,
+        "current_rms_a": 30.0,
+        "r_high": 2000.0,
+        "r_low": 60000.0,
+        "common_mode_v": 0.0,
+        "offset": 1.65,
+        "feedback_cap_nf": 1.0,
+        "feedback_cap_tol_pct": 10.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 45.0,
+        "threshold_low": -45.0,
+        "hysteresis": 1.0,
+        "latency_us": 10.0
+      }
+    },
+    "leakage_current": {
+      "method": "residual",
+      "values": {
+        "input_min": -0.5,
+        "input_max": 0.5,
+        "sensor_gain_error_pct": 0.2,
+        "sensor_offset_uv": 500.0,
+        "sensor_noise_uv_rms": 100.0,
+        "offset": 1.65,
+        "gain_mv_a": 2000.0,
+        "sensor_range_a": 0.5,
+        "sensor_bandwidth_hz": 1000.0,
+        "residual_dc_enabled": 1,
+        "residual_line_hz": 50.0,
+        "residual_ac_rms_a": 0.03,
+        "residual_dc_a": 0.005,
+        "residual_ac_limit_a": 0.1,
+        "residual_dc_limit_a": 0.03,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 10000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 0.3,
+        "threshold_low": -0.3,
+        "hysteresis": 0.015,
+        "latency_us": 10.0
+      }
+    },
+    "boost_current_1": {
+      "method": "differential",
+      "values": {
+        "input_min": 0.0,
+        "input_max": 25.0,
+        "r_shunt_ohm": 0.001,
+        "shunt_power_w": 3.0,
+        "current_rms_a": 12.0,
+        "r_high": 2000.0,
+        "r_low": 82000.0,
+        "common_mode_v": 0.0,
+        "offset": 1.65,
+        "feedback_cap_nf": 1.0,
+        "feedback_cap_tol_pct": 10.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 20.0,
+        "threshold_low": 0.5,
+        "hysteresis": 1.0,
+        "latency_us": 10.0
+      }
+    },
+    "boost_current_2": {
+      "method": "differential",
+      "values": {
+        "input_min": 0.0,
+        "input_max": 25.0,
+        "r_shunt_ohm": 0.001,
+        "shunt_power_w": 3.0,
+        "current_rms_a": 12.0,
+        "r_high": 2000.0,
+        "r_low": 82000.0,
+        "common_mode_v": 0.0,
+        "offset": 1.65,
+        "feedback_cap_nf": 1.0,
+        "feedback_cap_tol_pct": 10.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 20.0,
+        "threshold_low": 0.5,
+        "hysteresis": 1.0,
+        "latency_us": 10.0
+      }
+    },
+    "inverter_voltage": {
+      "method": "differential",
+      "values": {
+        "input_min": -430.0,
+        "input_max": 430.0,
+        "series_count": 4,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 404.2,
+        "threshold_low": -404.2,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "battery_voltage": {
+      "method": "differential",
+      "values": {
+        "input_min": 0.0,
+        "input_max": 400.0,
+        "series_count": 4,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 376.0,
+        "threshold_low": 20.0,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "inverter_dc_voltage": {
+      "method": "dc_component",
+      "values": {
+        "input_min": -430.0,
+        "input_max": 430.0,
+        "series_count": 4,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 404.2,
+        "threshold_low": -404.2,
+        "hysteresis": 5.0,
+        "latency_us": 10.0,
+        "dc_line_hz": 50.0,
+        "dc_line_tol_hz": 0.5,
+        "dc_window_cycles": 5,
+        "dc_fundamental_rms": 230.0,
+        "dc_limit_abs": 1.0
+      }
+    },
+    "eps_voltage": {
+      "method": "differential",
+      "values": {
+        "input_min": -430.0,
+        "input_max": 430.0,
+        "series_count": 4,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 404.2,
+        "threshold_low": -404.2,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "bus_voltage": {
+      "method": "differential",
+      "values": {
+        "input_min": -470.0,
+        "input_max": 470.0,
+        "series_count": 4,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 455.0,
+        "threshold_low": -455.0,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "pv_voltage_1": {
+      "method": "differential",
+      "values": {
+        "input_min": 0.0,
+        "input_max": 500.0,
+        "series_count": 5,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 470.0,
+        "threshold_low": 25.0,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "pv_voltage_2": {
+      "method": "differential",
+      "values": {
+        "input_min": 0.0,
+        "input_max": 500.0,
+        "series_count": 5,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 470.0,
+        "threshold_low": 25.0,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "insulation": {
+      "method": "insulation",
+      "values": {
+        "iso_bus_v": 420.0,
+        "iso_positive_kohm": 2000.0,
+        "iso_negative_kohm": 1000.0,
+        "iso_test_plus_kohm": 1000.0,
+        "iso_test_minus_kohm": 1000.0,
+        "iso_cap_nf": 50.0,
+        "iso_wait_ms": 500.0,
+        "iso_use_readback": 0,
+        "iso_read_plus_v": 168.0,
+        "iso_read_minus_v": 336.0,
+        "iso_read_error_v": 0.1,
+        "iso_test_tol_pct": 0.5,
+        "iso_sense_gain": 0.0025,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "iso_limit_kohm": 500.0
+      }
+    },
+    "pe_detection": {
+      "method": "pe",
+      "values": {
+        "pe_source_v": 3.0,
+        "pe_test_ohm": 1000.0,
+        "pe_path_ohm": 1.0,
+        "pe_filter_nf": 100.0,
+        "pe_alert_ohm": 50.0,
+        "pe_exc_tol_pct": 0.5,
+        "pe_res_tol_pct": 1.0,
+        "pe_read_error_mv": 2.0,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12
+      }
+    },
+    "relay_diag_1": {
+      "method": "differential",
+      "values": {
+        "input_min": -800.0,
+        "input_max": 800.0,
+        "series_count": 8,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 752.0,
+        "threshold_low": -752.0,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "relay_diag_2": {
+      "method": "differential",
+      "values": {
+        "input_min": -800.0,
+        "input_max": 800.0,
+        "series_count": 8,
+        "r_high": 249000.0,
+        "r_low": 2490.0,
+        "max_resistor_v": 200.0,
+        "max_resistor_w": 0.15,
+        "feedback_cap_nf": 10.0,
+        "feedback_cap_tol_pct": 10.0,
+        "offset": 1.65,
+        "common_mode_v": 0.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 752.0,
+        "threshold_low": -752.0,
+        "hysteresis": 5.0,
+        "latency_us": 10.0
+      }
+    },
+    "bus_cap_temp": {
+      "method": "ntc",
+      "values": {
+        "input_min": -20.0,
+        "input_max": 110.0,
+        "r_ntc_25": 10000.0,
+        "beta_k": 3950.0,
+        "r_pullup": 10000.0,
+        "ntc_tol_pct": 1.0,
+        "beta_tol_pct": 1.0,
+        "excitation_tol_pct": 0.1,
+        "dissipation_mw_k": 2.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 5.0,
+        "sample_rate_hz": 100.0,
+        "bandwidth_hz": 15.0,
+        "cap_nf": 100.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 0.0,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 90.0,
+        "threshold_low": -10.0,
+        "hysteresis": 3.0,
+        "latency_us": 10.0
+      }
+    },
+    "inverter_switch_temp": {
+      "method": "ntc",
+      "values": {
+        "input_min": -20.0,
+        "input_max": 110.0,
+        "r_ntc_25": 10000.0,
+        "beta_k": 3950.0,
+        "r_pullup": 10000.0,
+        "ntc_tol_pct": 1.0,
+        "beta_tol_pct": 1.0,
+        "excitation_tol_pct": 0.1,
+        "dissipation_mw_k": 2.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 5.0,
+        "sample_rate_hz": 100.0,
+        "bandwidth_hz": 15.0,
+        "cap_nf": 100.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 0.0,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 90.0,
+        "threshold_low": -10.0,
+        "hysteresis": 3.0,
+        "latency_us": 10.0
+      }
+    },
+    "eps_current": {
+      "method": "differential",
+      "values": {
+        "input_min": -50.0,
+        "input_max": 50.0,
+        "r_shunt_ohm": 0.001,
+        "shunt_power_w": 3.0,
+        "current_rms_a": 30.0,
+        "r_high": 2000.0,
+        "r_low": 60000.0,
+        "common_mode_v": 0.0,
+        "offset": 1.65,
+        "feedback_cap_nf": 1.0,
+        "feedback_cap_tol_pct": 10.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 45.0,
+        "threshold_low": -45.0,
+        "hysteresis": 1.0,
+        "latency_us": 10.0
+      }
+    },
+    "inverter_dc_current": {
+      "method": "dc_component",
+      "values": {
+        "input_min": -50.0,
+        "input_max": 50.0,
+        "r_shunt_ohm": 0.001,
+        "shunt_power_w": 3.0,
+        "current_rms_a": 30.0,
+        "r_high": 2000.0,
+        "r_low": 60000.0,
+        "common_mode_v": 0.0,
+        "offset": 1.65,
+        "feedback_cap_nf": 1.0,
+        "feedback_cap_tol_pct": 10.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 3.0,
+        "sample_rate_hz": 24000.0,
+        "bandwidth_hz": 1000.0,
+        "cap_nf": 10.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 100.0,
+        "op_offset_uv": 150.0,
+        "op_noise_nv_sqrt_hz": 8.5,
+        "op_gbw_mhz": 20.0,
+        "op_ib_na": 0.2,
+        "op_slew_v_us": 10.0,
+        "op_input_low_v": 0.0,
+        "op_input_high_v": 3.3,
+        "op_output_low_v": 0.05,
+        "op_output_high_v": 3.25,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 45.0,
+        "threshold_low": -45.0,
+        "hysteresis": 1.0,
+        "latency_us": 10.0,
+        "dc_line_hz": 50.0,
+        "dc_line_tol_hz": 0.5,
+        "dc_window_cycles": 5,
+        "dc_fundamental_rms": 26.1,
+        "dc_limit_abs": 0.3
+      }
+    },
+    "bdc_switch_temp": {
+      "method": "ntc",
+      "values": {
+        "input_min": -20.0,
+        "input_max": 110.0,
+        "r_ntc_25": 10000.0,
+        "beta_k": 3950.0,
+        "r_pullup": 10000.0,
+        "ntc_tol_pct": 1.0,
+        "beta_tol_pct": 1.0,
+        "excitation_tol_pct": 0.1,
+        "dissipation_mw_k": 2.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 5.0,
+        "sample_rate_hz": 100.0,
+        "bandwidth_hz": 15.0,
+        "cap_nf": 100.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 0.0,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 90.0,
+        "threshold_low": -10.0,
+        "hysteresis": 3.0,
+        "latency_us": 10.0
+      }
+    },
+    "inverter_ambient_temp": {
+      "method": "ntc",
+      "values": {
+        "input_min": -20.0,
+        "input_max": 110.0,
+        "r_ntc_25": 10000.0,
+        "beta_k": 3950.0,
+        "r_pullup": 10000.0,
+        "ntc_tol_pct": 1.0,
+        "beta_tol_pct": 1.0,
+        "excitation_tol_pct": 0.1,
+        "dissipation_mw_k": 2.0,
+        "supply_v": 3.3,
+        "adc_ref_v": 3.3,
+        "adc_bits": 12,
+        "adc_cap_pf": 12.0,
+        "adc_cap_tol_pct": 20.0,
+        "adc_switch_ohm": 500.0,
+        "adc_acq_us": 5.0,
+        "sample_rate_hz": 100.0,
+        "bandwidth_hz": 15.0,
+        "cap_nf": 100.0,
+        "cap_tol_pct": 20.0,
+        "filter_r_ohm": 0.0,
+        "tolerance_pct": 0.1,
+        "tempco_ppm": 25.0,
+        "temp_delta": 40.0,
+        "board_temp_c": 55.0,
+        "adc_ref_tol_pct": 0.05,
+        "adc_offset_lsb": 0.5,
+        "threshold_high": 90.0,
+        "threshold_low": -10.0,
+        "hysteresis": 3.0,
+        "latency_us": 10.0
+      }
+    }
+  },
+  "mcu": {
+    "devices": {
+      "main": {
+        "name": "虚拟主 MCU",
+        "package": "自定义引脚表",
+        "adc_bits": 12,
+        "adc_ref_v": 3.3,
+        "io_voltage_v": 3.3,
+        "pins": [
+          {
+            "id": "P01",
+            "label": "ADC_IN0",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P02",
+            "label": "ADC_IN1",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P03",
+            "label": "ADC_IN2",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P04",
+            "label": "ADC_IN3",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P05",
+            "label": "ADC_IN4",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P06",
+            "label": "ADC_IN5",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P07",
+            "label": "ADC_IN6",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P08",
+            "label": "ADC_IN7",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P09",
+            "label": "ADC_IN8",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P10",
+            "label": "ADC_IN9",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P11",
+            "label": "ADC_IN10",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P12",
+            "label": "ADC_IN11",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P13",
+            "label": "ADC_IN12",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P14",
+            "label": "ADC_IN13",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P15",
+            "label": "ADC_IN14",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P16",
+            "label": "ADC_IN15",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P17",
+            "label": "ADC_IN16",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P18",
+            "label": "ADC_IN17",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P19",
+            "label": "ADC_IN18",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P20",
+            "label": "ADC_IN19",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P21",
+            "label": "GPIO",
+            "functions": [
+              "GPIO_IN",
+              "GPIO_OUT",
+              "PWM"
+            ],
+            "note": "虚拟未分配引脚，可修改复用功能。"
+          },
+          {
+            "id": "P22",
+            "label": "SCL",
+            "functions": [
+              "GPIO_IN",
+              "GPIO_OUT",
+              "I2C_SCL"
+            ],
+            "note": "虚拟未分配引脚，可修改复用功能。"
+          },
+          {
+            "id": "P23",
+            "label": "SDA",
+            "functions": [
+              "GPIO_IN",
+              "GPIO_OUT",
+              "I2C_SDA"
+            ],
+            "note": "虚拟未分配引脚，可修改复用功能。"
+          }
+        ]
+      },
+      "aux": {
+        "name": "虚拟辅 MCU",
+        "package": "自定义引脚表",
+        "adc_bits": 12,
+        "adc_ref_v": 3.3,
+        "io_voltage_v": 3.3,
+        "pins": [
+          {
+            "id": "P01",
+            "label": "ADC_IN0",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P02",
+            "label": "ADC_IN1",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P03",
+            "label": "ADC_IN2",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P04",
+            "label": "ADC_IN3",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P05",
+            "label": "ADC_IN4",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P06",
+            "label": "ADC_IN5",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P07",
+            "label": "ADC_IN6",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P08",
+            "label": "ADC_IN7",
+            "functions": [
+              "ADC",
+              "GPIO_IN",
+              "GPIO_OUT"
+            ],
+            "note": "虚拟引脚，按目标器件引脚表替换。"
+          },
+          {
+            "id": "P09",
+            "label": "GPIO",
+            "functions": [
+              "GPIO_IN",
+              "GPIO_OUT",
+              "PWM"
+            ],
+            "note": "虚拟未分配引脚，可修改复用功能。"
+          },
+          {
+            "id": "P10",
+            "label": "SCL",
+            "functions": [
+              "GPIO_IN",
+              "GPIO_OUT",
+              "I2C_SCL"
+            ],
+            "note": "虚拟未分配引脚，可修改复用功能。"
+          },
+          {
+            "id": "P11",
+            "label": "SDA",
+            "functions": [
+              "GPIO_IN",
+              "GPIO_OUT",
+              "I2C_SDA"
+            ],
+            "note": "虚拟未分配引脚，可修改复用功能。"
+          }
+        ]
+      }
+    },
+    "bindings": {
+      "grid_voltage": {
+        "role": "main",
+        "pin": "P01"
+      },
+      "bdc_current": {
+        "role": "main",
+        "pin": "P02"
+      },
+      "inverter_current": {
+        "role": "main",
+        "pin": "P03"
+      },
+      "leakage_current": {
+        "role": "aux",
+        "pin": "P01"
+      },
+      "boost_current_1": {
+        "role": "main",
+        "pin": "P04"
+      },
+      "boost_current_2": {
+        "role": "main",
+        "pin": "P05"
+      },
+      "inverter_voltage": {
+        "role": "main",
+        "pin": "P06"
+      },
+      "battery_voltage": {
+        "role": "main",
+        "pin": "P07"
+      },
+      "inverter_dc_voltage": {
+        "role": "main",
+        "pin": "P08"
+      },
+      "eps_voltage": {
+        "role": "main",
+        "pin": "P09"
+      },
+      "bus_voltage": {
+        "role": "main",
+        "pin": "P10"
+      },
+      "upper_bus_voltage": {
+        "role": "main",
+        "pin": "P11"
+      },
+      "lower_bus_voltage": {
+        "role": "main",
+        "pin": "P12"
+      },
+      "pv_voltage_1": {
+        "role": "main",
+        "pin": "P13"
+      },
+      "pv_voltage_2": {
+        "role": "main",
+        "pin": "P14"
+      },
+      "insulation": {
+        "role": "aux",
+        "pin": "P02"
+      },
+      "pe_detection": {
+        "role": "aux",
+        "pin": "P03"
+      },
+      "relay_diag_1": {
+        "role": "main",
+        "pin": "P15"
+      },
+      "relay_diag_2": {
+        "role": "main",
+        "pin": "P16"
+      },
+      "bus_cap_temp": {
+        "role": "aux",
+        "pin": "P04"
+      },
+      "inverter_switch_temp": {
+        "role": "aux",
+        "pin": "P05"
+      },
+      "eps_current": {
+        "role": "main",
+        "pin": "P17"
+      },
+      "inverter_dc_current": {
+        "role": "main",
+        "pin": "P18"
+      },
+      "bdc_switch_temp": {
+        "role": "aux",
+        "pin": "P06"
+      },
+      "inverter_ambient_temp": {
+        "role": "aux",
+        "pin": "P07"
+      },
+      "voltage": {
+        "role": "main",
+        "pin": "P19"
+      },
+      "current": {
+        "role": "main",
+        "pin": "P20"
+      },
+      "temperature": {
+        "role": "aux",
+        "pin": "P08"
+      }
+    }
+  },
+  "operating_bounds": {},
+  "adc_scan": {
+    "dc_single": {
+      "devices": {
+        "main": {
+          "trigger": "grid",
+          "timer_hz": 10000.0,
+          "divider": 1,
+          "b_divider": 1,
+          "clock_mhz": 20.0,
+          "conversion_cycles": 12.5,
+          "offset_us": 0.0,
+          "firmware_us": 3.0,
+          "memory": "hold"
+        },
+        "aux": {
+          "trigger": "timer",
+          "timer_hz": 10000.0,
+          "divider": 1,
+          "b_divider": 100,
+          "clock_mhz": 20.0,
+          "conversion_cycles": 12.5,
+          "offset_us": 0.0,
+          "firmware_us": 3.0,
+          "memory": "hold"
+        }
+      },
+      "order": [
+        "inverter_current",
+        "bdc_current",
+        "boost_current_1",
+        "boost_current_2",
+        "battery_voltage",
+        "inverter_dc_current",
+        "eps_current",
+        "relay_diag_1",
+        "grid_voltage",
+        "bus_voltage",
+        "inverter_voltage",
+        "inverter_dc_voltage",
+        "eps_voltage",
+        "pv_voltage_1",
+        "pv_voltage_2",
+        "relay_diag_2",
+        "leakage_current",
+        "insulation",
+        "pe_detection",
+        "bus_cap_temp",
+        "inverter_switch_temp",
+        "bdc_switch_temp",
+        "inverter_ambient_temp"
+      ],
+      "slots": {
+        "grid_voltage": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "bus_voltage": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "inverter_voltage": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "inverter_dc_voltage": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "eps_voltage": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "pv_voltage_1": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "pv_voltage_2": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "relay_diag_2": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "bus_cap_temp": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "inverter_switch_temp": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "bdc_switch_temp": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        },
+        "inverter_ambient_temp": {
+          "lane": "B",
+          "dummy": false,
+          "extra_ohm": 0.0
+        }
+      }
+    }
+  },
+  "digital_control": {
+    "dc_single": {
+      "algorithm": "multi_pr",
+      "profile": "step",
+      "load_edge": "zero",
+      "extra_us": 0.0,
+      "bandwidth_hz": 0.0,
+      "pwm_counts": 2000,
+      "limit_pct": 98.0,
+      "grid_h5_pct": 4.0,
+      "pr_branches": {
+        "1": {
+          "ratio": 12.0,
+          "width_hz": 0.0
+        },
+        "3": {
+          "ratio": 0.0,
+          "width_hz": 0.0
+        },
+        "5": {
+          "ratio": 8.0,
+          "width_hz": 0.0
+        },
+        "7": {
+          "ratio": 0.0,
+          "width_hz": 0.0
+        }
+      }
+    }
+  },
+  "frequency_response": {
+    "dc_single": {
+      "iinv": {
+        "config": {
+          "plane": "iinv",
+          "meaning": "plant",
+          "old_kind": "unknown",
+          "new_kind": "f9",
+          "polarity": "as_read",
+          "old_kp": 1.0,
+          "old_zero_hz": 0.0,
+          "new_kp": 1.0,
+          "new_zero_hz": 0.0,
+          "gain_db": 0.0,
+          "delay_us": 38.666667,
+          "target_hz": 1000.0,
+          "condition": "桥压至 IINV 标称反馈，含模拟前端，另计采样到装载固定延时"
+        },
+        "measurement": {
+          "name": "本工程 LCL 与 IINV 前端",
+          "format": "连续小信号模型 · A/V",
+          "sha256": "58894ef2e5feb3a4ce57d0bfd78ddc90d010a2d00265c344d04b3ca150570fd0",
+          "points": [
+            [
+              5.0,
+              25.625522943647475,
+              -30.795552824678783
+            ],
+            [
+              5.097985520439945,
+              25.580986989320248,
+              -31.28797383304129
+            ],
+            [
+              5.197891273323067,
+              25.535167503036966,
+              -31.78487209132687
+            ],
+            [
+              5.2997548896444275,
+              25.488041547510885,
+              -32.28613972564294
+            ],
+            [
+              5.403614737857619,
+              25.43958657529037,
+              -32.791662701453625
+            ],
+            [
+              5.509509938326804,
+              25.389780476859567,
+              -33.301320856869395
+            ],
+            [
+              5.617480378062004,
+              25.33860162916689,
+              -33.814987954723605
+            ],
+            [
+              5.72756672574312,
+              25.28602894439002,
+              -34.332531753963835
+            ],
+            [
+              5.839810447038411,
+              25.232041918735902,
+              -34.8538141007955
+            ],
+            [
+              5.954253820223147,
+              25.17662068106569,
+              -35.378691039914656
+            ],
+            [
+              6.070939952104366,
+              25.119746041125225,
+              -35.90701294605427
+            ],
+            [
+              6.189912794257685,
+              25.06139953715662,
+              -36.43862467595674
+            ],
+            [
+              6.311217159582326,
+              25.001563482660885,
+              -36.97336574076169
+            ],
+            [
+              6.434898739180563,
+              24.940221012077814,
+              -37.51107049866872
+            ],
+            [
+              6.5610041195679525,
+              24.877356125149014,
+              -38.05156836760721
+            ],
+            [
+              6.689580800220851,
+              24.812953729729365,
+              -38.59468405750849
+            ],
+            [
+              6.82067721146779,
+              24.74699968281493,
+              -39.14023782163862
+            ],
+            [
+              6.954342732731499,
+              24.679480829560244,
+              -39.68804572631877
+            ],
+            [
+              7.090627711128387,
+              24.610385040063658,
+              -40.23791993821934
+            ],
+            [
+              7.229583480432549,
+              24.539701243708393,
+              -40.78966902828697
+            ],
+            [
+              7.37126238041139,
+              24.4674194608578,
+              -41.34309829123379
+            ],
+            [
+              7.515717776540187,
+              24.393530831715427,
+              -41.89801007939757
+            ],
+            [
+              7.663004080102995,
+              24.318027642175135,
+              -42.454204149665884
+            ],
+            [
+              7.813176768687458,
+              24.24090334650307,
+              -43.01147802205345
+            ],
+            [
+              7.966292407081283,
+              24.162152586710803,
+              -43.569627348426366
+            ],
+            [
+              8.122408668578208,
+              24.0817712084985,
+              -44.12844628978096
+            ],
+            [
+              8.28158435670152,
+              23.999756273667856,
+              -44.68772790041725
+            ],
+            [
+              8.44387942735326,
+              23.916106068926084,
+              -45.24726451728615
+            ],
+            [
+              8.60935501139753,
+              23.83082011102449,
+              -45.80684815274465
+            ],
+            [
+              8.778073437686336,
+              23.743899148199688,
+              -46.36627088893091
+            ],
+            [
+              8.950098256536684,
+              23.65534515790724,
+              -46.925325271948026
+            ],
+            [
+              9.125494263667763,
+              23.56516134086278,
+              -47.48380470405491
+            ],
+            [
+              9.304327524607206,
+              23.47335211142846,
+              -48.041503832075456
+            ],
+            [
+              9.486665399575672,
+              23.379923084405647,
+              -48.5982189302707
+            ],
+            [
+              9.672576568859078,
+              23.28488105831753,
+              -49.15374827596612
+            ],
+            [
+              9.862131058678054,
+              23.188233995286772,
+              -49.70789251628564
+            ],
+            [
+              10.055400267564357,
+              23.08999099763358,
+              -50.2604550244208
+            ],
+            [
+              10.252456993254206,
+              22.99016228133872,
+              -50.81124224394599
+            ],
+            [
+              10.453375460108637,
+              22.888759146533843,
+              -51.360064019793754
+            ],
+            [
+              10.658231347071213,
+              22.78579394519696,
+              -51.906733914605944
+            ],
+            [
+              10.867101816173639,
+              22.681280046245128,
+              -52.45106950929641
+            ],
+            [
+              11.080065541599966,
+              22.57523179822897,
+              -52.99289268678437
+            ],
+            [
+              11.297202739320438,
+              22.46766448984282,
+              -53.5320298979802
+            ],
+            [
+              11.518595197306013,
+              22.35859430847382,
+              -54.06831240924824
+            ],
+            [
+              11.744326306335026,
+              22.248038297017896,
+              -54.60157653069569
+            ],
+            [
+              11.974481091403584,
+              22.13601430919557,
+              -55.131663824779565
+            ],
+            [
+              12.209146243751475,
+              22.022540963602157,
+              -55.65842129485813
+            ],
+            [
+              12.448410153515749,
+              21.9076375967268,
+              -56.18170155344473
+            ],
+            [
+              12.692362943024179,
+              21.791324215173148,
+              -56.70136297005484
+            ],
+            [
+              12.941096500741155,
+              21.673621447310737,
+              -57.21726979866248
+            ],
+            [
+              13.194704515878888,
+              21.55455049458077,
+              -57.7292922849041
+            ],
+            [
+              13.45328251368682,
+              21.434133082673185,
+              -58.23730675327939
+            ],
+            [
+              13.716927891432661,
+              21.31239141278376,
+              -58.74119567471071
+            ],
+            [
+              13.985739955088503,
+              21.18934811315034,
+              -59.24084771491609
+            ],
+            [
+              14.259819956735925,
+              21.065026191057044,
+              -59.73615776414762
+            ],
+            [
+              14.539271132704057,
+              20.939448985483686,
+              -60.227026948924
+            ],
+            [
+              14.824198742455149,
+              20.812640120565376,
+              -60.7133626264611
+            ],
+            [
+              15.114710108232083,
+              20.68462346001505,
+              -61.19507836256865
+            ],
+            [
+              15.410914655482882,
+              20.555423062647783,
+              -61.6720938938317
+            ],
+            [
+              15.712923954077493,
+              20.425063139133144,
+              -62.14433507494653
+            ],
+            [
+              16.020851760332203,
+              20.293568010087547,
+              -62.611733812108184
+            ],
+            [
+              16.33481405985767,
+              20.16096206560572,
+              -63.074227983382116
+            ],
+            [
+              16.65492911124664,
+              20.02726972631647,
+              -63.53176134700505
+            ],
+            [
+              16.981317490617826,
+              19.892515406035333,
+              -63.98428343857449
+            ],
+            [
+              17.31410213703265,
+              19.756723476073507,
+              -64.43174945808612
+            ],
+            [
+              17.653408398802146,
+              19.619918231250253,
+              -64.87412014777851
+            ],
+            [
+              17.999364080701255,
+              19.482123857644467,
+              -65.31136166173056
+            ],
+            [
+              18.352099492108366,
+              19.343364402109387,
+              -65.74344542814329
+            ],
+            [
+              18.71174749608834,
+              19.20366374356419,
+              -66.17034800521498
+            ],
+            [
+              19.078443559437346,
+              19.063045566066293,
+              -66.59205093149593
+            ],
+            [
+              19.452325803708458,
+              18.92153333365871,
+              -67.00854057157208
+            ],
+            [
+              19.833535057237203,
+              18.77915026697885,
+              -67.4198079579048
+            ],
+            [
+              20.222214908186665,
+              18.63591932160668,
+              -67.82584862960458
+            ],
+            [
+              20.618511758632078,
+              18.49186316812403,
+              -68.2266624688909
+            ],
+            [
+              21.02257487970542,
+              18.34700417384977,
+              -68.62225353593948
+            ],
+            [
+              21.434556467820546,
+              18.201364386210596,
+              -69.01262990278504
+            ],
+            [
+              21.854611702000298,
+              18.054965517701998,
+              -69.39780348689948
+            ],
+            [
+              22.282898802326976,
+              17.907828932389954,
+              -69.7777898850255
+            ],
+            [
+              22.719579089538296,
+              17.759975633900307,
+              -70.15260820780315
+            ],
+            [
+              23.16481704579127,
+              17.611426254839827,
+              -70.52228091568125
+            ],
+            [
+              23.61878037661686,
+              17.462201047590796,
+              -70.8868336565679
+            ],
+            [
+              24.08164007408878,
+              17.312319876418908,
+              -71.24629510562924
+            ],
+            [
+              24.553570481230178,
+              17.161802210833258,
+              -71.60069680760901
+            ],
+            [
+              25.034749357682628,
+              17.010667120136,
+              -71.95007302199855
+            ],
+            [
+              25.525357946661845,
+              16.858933269099452,
+              -72.29446057135502
+            ],
+            [
+              26.02558104322575,
+              16.706618914707725,
+              -72.6338986930245
+            ],
+            [
+              26.53560706388023,
+              16.55374190390078,
+              -72.96842889449564
+            ],
+            [
+              27.055628117549062,
+              16.40031967225942,
+              -73.29809481257719
+            ],
+            [
+              27.585840077934588,
+              16.24636924357043,
+              -73.62294207656039
+            ],
+            [
+              28.126442657296483,
+              16.09190723021249,
+              -73.94301817550084
+            ],
+            [
+              28.677639481676383,
+              15.93694983430479,
+              -74.25837232972529
+            ],
+            [
+              29.239638167596613,
+              15.781512849561878,
+              -74.5690553666463
+            ],
+            [
+              29.812650400262147,
+              15.62561166379998,
+              -74.87511960094207
+            ],
+            [
+              30.396892013294906,
+              15.469261262041874,
+              -75.17661871914034
+            ],
+            [
+              30.9925830700308,
+              15.312476230169384,
+              -75.47360766862194
+            ],
+            [
+              31.599947946409834,
+              15.155270759074632,
+              -75.7661425510457
+            ],
+            [
+              32.21921541549065,
+              14.997658649263116,
+              -76.05428052017731
+            ],
+            [
+              32.85061873362135,
+              14.839653315863977,
+              -76.33807968409143
+            ],
+            [
+              33.49439572829897,
+              14.681267794004928,
+              -76.61759901170231
+            ],
+            [
+              34.15078888775075,
+              14.522514744511357,
+              -76.89289824356821
+            ],
+            [
+              34.820045452270925,
+              14.363406459891369,
+              -77.164037806902
+            ],
+            [
+              35.5024175073476,
+              14.203954870570644,
+              -77.43107873471338
+            ],
+            [
+              36.198162078614324,
+              14.044171551343014,
+              -77.69408258899941
+            ],
+            [
+              36.90754122866282,
+              13.884067728004768,
+              -77.95311138789346
+            ],
+            [
+              37.63082215575266,
+              13.723654284142627,
+              -78.20822753667633
+            ],
+            [
+              38.36827729445554,
+              13.562941768047418,
+              -78.4594937625497
+            ],
+            [
+              39.120184418271805,
+              13.401940399727152,
+              -78.7069730530674
+            ],
+            [
+              39.88682674425799,
+              13.24066007799521,
+              -78.9507285981168
+            ],
+            [
+              40.668493039704806,
+              13.079110387611006,
+              -79.1908237353413
+            ],
+            [
+              41.465477730905555,
+              12.91730060645223,
+              -79.42732189889162
+            ],
+            [
+              42.27808101405631,
+              12.755239712699272,
+              -79.66028657139452
+            ],
+            [
+              43.10660896832919,
+              12.592936392014202,
+              -79.88978123902594
+            ],
+            [
+              43.95137367116177,
+              12.430399044697833,
+              -80.1158693495754
+            ],
+            [
+              44.81269331580562,
+              12.267635792810003,
+              -80.33861427339015
+            ],
+            [
+              45.69089233117858,
+              12.1046544872396,
+              -80.5580792670875
+            ],
+            [
+              46.58630150406577,
+              11.94146271471173,
+              -80.77432743992541
+            ],
+            [
+              47.499258103715405,
+              11.77806780472109,
+              -80.98742172272289
+            ],
+            [
+              48.43010600887616,
+              11.614476836381302,
+              -81.19742483922364
+            ],
+            [
+              49.37919583732443,
+              11.450696645181269,
+              -81.40439927979867
+            ],
+            [
+              50.34688507792969,
+              11.286733829640458,
+              -81.60840727738568
+            ],
+            [
+              51.33353822530788,
+              11.122594757856014,
+              -81.80951078556481
+            ],
+            [
+              52.33952691711399,
+              10.958285573935264,
+              -82.00777145867497
+            ],
+            [
+              53.365230074024765,
+              10.793812204308324,
+              -82.20325063387469
+            ],
+            [
+              54.4110340424649,
+              10.629180363915804,
+              -82.39600931505723
+            ],
+            [
+              55.47733274013019,
+              10.464395562267725,
+              -82.58610815852983
+            ],
+            [
+              56.564527804362505,
+              10.29946310937002,
+              -82.77360746037242
+            ],
+            [
+              57.67302874343259,
+              10.134388121515816,
+              -82.95856714539177
+            ],
+            [
+              58.80325309078721,
+              9.969175526939217,
+              -83.14104675759152
+            ],
+            [
+              59.95562656231971,
+              9.803830071329504,
+              -83.32110545208052
+            ],
+            [
+              61.13058321672207,
+              9.638356323204643,
+              -83.49880198834595
+            ],
+            [
+              62.32856561897964,
+              9.472758679142835,
+              -83.674194724819
+            ],
+            [
+              63.55002500706982,
+              9.307041368871662,
+              -83.84734161466517
+            ],
+            [
+              64.79542146192766,
+              9.14120846021443,
+              -84.01830020273333
+            ],
+            [
+              66.06522408074215,
+              8.975263863893769,
+              -84.1871276236007
+            ],
+            [
+              67.35991115364875,
+              8.809211338192748,
+              -84.3538806006534
+            ],
+            [
+              68.67997034388456,
+              8.64305449347407,
+              -84.51861544614486
+            ],
+            [
+              70.02589887147364,
+              8.476796796558068,
+              -84.68138806217783
+            ],
+            [
+              71.3982037005129,
+              8.310441574960398,
+              -84.84225394255621
+            ],
+            [
+              72.79740173012726,
+              8.143992020990671,
+              -85.00126817545807
+            ],
+            [
+              74.2240199891677,
+              7.977451195713096,
+              -85.158485446881
+            ],
+            [
+              75.67859583472439,
+              7.810822032770646,
+              -85.31396004481519
+            ],
+            [
+              77.16167715453031,
+              7.644107342074205,
+              -85.46774586410048
+            ],
+            [
+              78.67382257333144,
+              7.477309813358226,
+              -85.61989641192646
+            ],
+            [
+              80.21560166330096,
+              7.310432019604599,
+              -85.77046481393712
+            ],
+            [
+              81.7875951585774,
+              7.143476420336361,
+              -85.91950382090191
+            ],
+            [
+              83.39039517400633,
+              6.976445364783201,
+              -86.067065815919
+            ],
+            [
+              85.02460542816985,
+              6.8093410949201765,
+              -86.2132028221172
+            ],
+            [
+              86.69084147078587,
+              6.642165748381834,
+              -86.35796651082453
+            ],
+            [
+              88.3897309145642,
+              6.47492136125328,
+              -86.5014082101738
+            ],
+            [
+              90.12191367160622,
+              6.307609870740141,
+              -86.6435789141171
+            ],
+            [
+              91.88804219443743,
+              6.140233117719118,
+              -86.78452929182158
+            ],
+            [
+              93.68878172176333,
+              5.972792849170956,
+              -86.92430969742209
+            ],
+            [
+              95.52481052904159,
+              5.805290720497645,
+              -87.06297018010596
+            ],
+            [
+              97.39682018396472,
+              5.63772829772539,
+              -87.20056049450756
+            ],
+            [
+              99.305515806949,
+              5.470107059595234,
+              -87.3371301113909
+            ],
+            [
+              101.2516163367292,
+              5.302428399542753,
+              -87.4727282286003
+            ],
+            [
+              103.23585480115717,
+              5.134693627568563,
+              -87.60740378225955
+            ],
+            [
+              105.25897859330796,
+              4.966903972001065,
+              -87.74120545820195
+            ],
+            [
+              107.3217497529964,
+              4.7990605811529115,
+              -87.87418170361327
+            ],
+            [
+              109.42494525381095,
+              4.631164524872518,
+              -88.00638073887227
+            ],
+            [
+              111.56935729577235,
+              4.4632167959920395,
+              -88.13785056957283
+            ],
+            [
+              113.75579360372761,
+              4.295218311672993,
+              -88.26863899871336
+            ],
+            [
+              115.98507773159174,
+              4.127169914650625,
+              -88.39879363903962
+            ],
+            [
+              118.25804937255121,
+              3.959072374378287,
+              -88.52836192552786
+            ],
+            [
+              120.57556467534762,
+              3.7909263880726005,
+              -88.65739112799596
+            ],
+            [
+              122.93849656675843,
+              3.6227325816604887,
+              -88.78592836383064
+            ],
+            [
+              125.34773508039804,
+              3.454491510628872,
+              -88.91402061081929
+            ],
+            [
+              127.80418769196224,
+              3.2862036607776828,
+              -89.04171472007611
+            ],
+            [
+              130.30877966104248,
+              3.117869448876975,
+              -89.1690574290517
+            ],
+            [
+              132.86245437963873,
+              2.949489223228575,
+              -89.29609537461641
+            ],
+            [
+              135.4661737275023,
+              2.781063264132775,
+              -89.42287510620812
+            ],
+            [
+              138.12091843444173,
+              2.612591784260529,
+              -89.54944309903483
+            ],
+            [
+              140.8276884497301,
+              2.4440749289311827,
+              -89.67584576732337
+            ],
+            [
+              143.58750331875032,
+              2.275512776296171,
+              -89.80212947760535
+            ],
+            [
+              146.4014025670223,
+              2.106905337428616,
+              -89.92834056203192
+            ],
+            [
+              149.2704460917558,
+              1.938252556318769,
+              -90.05452533170899
+            ],
+            [
+              152.19571456107644,
+              1.769554309775287,
+              -90.18073009004434
+            ],
+            [
+              155.1783098210757,
+              1.6008104072319764,
+              -90.30700114609866
+            ],
+            [
+              158.21935531083747,
+              1.432020590459763,
+              -90.43338482793233
+            ],
+            [
+              161.3199964855986,
+              1.2631845331833942,
+              -90.55992749593953
+            ],
+            [
+              164.48140124820085,
+              1.09430184060241,
+              -90.68667555616128
+            ],
+            [
+              167.70476038900009,
+              0.9253720488155365,
+              -90.81367547356943
+            ],
+            [
+              170.99128803439456,
+              0.7563946241480275,
+              -90.94097378531248
+            ],
+            [
+              174.34222210414384,
+              0.5873689623808526,
+              -91.068617113915
+            ],
+            [
+              177.75882477765,
+              0.41829438788089846,
+              -91.1966521804211
+            ],
+            [
+              181.24238296937617,
+              0.24917015263101885,
+              -91.32512581747311
+            ],
+            [
+              184.79420881358217,
+              0.07999543515884668,
+              -91.45408498231566
+            ],
+            [
+              188.41564015855946,
+              -0.0892306606370416,
+              -91.58357676971514
+            ],
+            [
+              192.108041070552,
+              -0.2585091067649245,
+              -91.71364842478414
+            ],
+            [
+              195.87280234755121,
+              -0.42784095252316,
+              -91.84434735570008
+            ],
+            [
+              199.71134204316223,
+              -0.5972273259906941,
+              -91.97572114630646
+            ],
+            [
+              203.625106000734,
+              -0.7666694356262271,
+              -92.10781756858489
+            ],
+            [
+              207.61556839795813,
+              -0.9361685719781697,
+              -92.24068459498531
+            ],
+            [
+              211.6842323021399,
+              -1.1057261095071809,
+              -92.37437041060095
+            ],
+            [
+              215.8326302363509,
+              -1.2753435085233695,
+              -92.5089234251742
+            ],
+            [
+              220.06232475667707,
+              -1.4450223172403274,
+              -92.64439228491871
+            ],
+            [
+              224.37490904077845,
+              -1.6147641739482603,
+              -92.78082588414169
+            ],
+            [
+              228.77200748798384,
+              -1.784570809308558,
+              -92.91827337665049
+            ],
+            [
+              233.25527633114402,
+              -1.954444048772261,
+              -93.05678418692533
+            ],
+            [
+              237.82640426047803,
+              -2.124385815125114,
+              -93.1964080210402
+            ],
+            [
+              242.4871130596427,
+              -2.294398131161727,
+              -93.33719487731214
+            ],
+            [
+              247.23915825426843,
+              -2.4644831224916826,
+              -93.47919505665806
+            ],
+            [
+              252.08432977320405,
+              -2.634643020480516,
+              -93.62245917263719
+            ],
+            [
+              257.0244526227204,
+              -2.80488016532844,
+              -93.76703816115607
+            ],
+            [
+              262.0613875739262,
+              -2.9751970092899205,
+              -93.91298328981111
+            ],
+            [
+              267.1970318636552,
+              -3.145596120037264,
+              -94.06034616684305
+            ],
+            [
+              272.43331990908916,
+              -3.3160801841714154,
+              -94.20917874967527
+            ],
+            [
+              277.77222403638393,
+              -3.486652010883222,
+              -94.35953335300705
+            ],
+            [
+              283.2157552235771,
+              -3.6573145357687347,
+              -94.5114626564309
+            ],
+            [
+              288.7659638580519,
+              -3.828070824801764,
+              -94.66501971154106
+            ],
+            [
+              294.42494050884653,
+              -3.9989240784673736,
+              -94.820257948499
+            ],
+            [
+              300.1948167140983,
+              -4.16987763605983,
+              -94.97723118201905
+            ],
+            [
+              306.07776578391923,
+              -4.340934980148659,
+              -95.13599361673604
+            ],
+            [
+              312.07600361900575,
+              -4.512099741216418,
+              -95.29659985191427
+            ],
+            [
+              318.19178954529093,
+              -4.683375702472027,
+              -95.45910488545461
+            ],
+            [
+              324.42742716495377,
+              -4.85476680484323,
+              -95.62356411715508
+            ],
+            [
+              330.78526522410374,
+              -5.026277152152025,
+              -95.79003335117707
+            ],
+            [
+              337.2676984974735,
+              -5.197911016476872,
+              -95.95856879766703
+            ],
+            [
+              343.8771686904449,
+              -5.369672843705255,
+              -96.12922707348109
+            ],
+            [
+              350.6161653587544,
+              -5.541567259280492,
+              -96.30206520195716
+            ],
+            [
+              357.4872268462214,
+              -5.71359907414641,
+              -96.47714061167615
+            ],
+            [
+              364.49294124085327,
+              -5.8857732908935345,
+              -96.65451113415133
+            ],
+            [
+              371.63594734968746,
+              -6.05809511011035,
+              -96.83423500038154
+            ],
+            [
+              378.91893569273793,
+              -6.230569936943256,
+              -97.01637083620086
+            ],
+            [
+              386.3446495164185,
+              -6.403203387868364,
+              -97.20097765635454
+            ],
+            [
+              393.91588582682925,
+              -6.5760012976787605,
+              -97.38811485722708
+            ],
+            [
+              401.6354964432899,
+              -6.748969726690042,
+              -97.57784220814531
+            ],
+            [
+              409.5063890725201,
+              -6.92211496816734,
+              -97.77021984117584
+            ],
+            [
+              417.53152840387077,
+              -7.095443555976485,
+              -97.96530823933243
+            ],
+            [
+              425.71393722601846,
+              -7.268962272462007,
+              -98.16316822310554
+            ],
+            [
+              434.05669756554425,
+              -7.442678156554264,
+              -98.36386093522212
+            ],
+            [
+              442.5629518478249,
+              -7.6165985121077915,
+              -98.56744782354032
+            ],
+            [
+              451.23590408067474,
+              -7.790730916472754,
+              -98.77399062197979
+            ],
+            [
+              460.07882106118143,
+              -7.965083229300841,
+              -98.9835513293841
+            ],
+            [
+              469.0950336061966,
+              -8.139663601587001,
+              -99.19619218620842
+            ],
+            [
+              478.28793780693576,
+              -8.31448048494754,
+              -99.41197564892101
+            ],
+            [
+              487.6609963081678,
+              -8.489542641135126,
+              -99.63096436200347
+            ],
+            [
+              497.2177396124713,
+              -8.66485915179055,
+              -99.85322112743067
+            ],
+            [
+              506.9617674100514,
+              -8.84043942843082,
+              -100.0788088715071
+            ],
+            [
+              516.8967499346169,
+              -9.016293222672415,
+              -100.307790608933
+            ],
+            [
+              527.0264293458287,
+              -9.192430636688316,
+              -100.54022940396864
+            ],
+            [
+              537.35462113884,
+              -9.368862133896643,
+              -100.77618832856298
+            ],
+            [
+              547.8852155814595,
+              -9.545598549878175,
+              -101.01573041730751
+            ],
+            [
+              558.6221791794802,
+              -9.722651103519594,
+              -101.25891861907378
+            ],
+            [
+              569.5695561707196,
+              -9.900031408378334,
+              -101.50581574518887
+            ],
+            [
+              580.7314700483468,
+              -10.077751484264823,
+              -101.75648441400052
+            ],
+            [
+              592.112125114055,
+              -10.255823769036482,
+              -102.01098699167973
+            ],
+            [
+              603.7158080616753,
+              -10.434261130597873,
+              -102.26938552910643
+            ],
+            [
+              615.5468895918242,
+              -10.613076879100355,
+              -102.53174169468122
+            ],
+            [
+              627.6098260581929,
+              -10.792284779333926,
+              -102.79811670290329
+            ],
+            [
+              639.9091611460998,
+              -10.971899063303512,
+              -103.06857123855347
+            ],
+            [
+              652.4495275839375,
+              -11.151934442980904,
+              -103.34316537631892
+            ],
+            [
+              665.2356488881597,
+              -11.3324061232235,
+              -103.6219584956952
+            ],
+            [
+              678.2723411424618,
+              -11.513329814849815,
+              -103.90500919100018
+            ],
+            [
+              691.5645148118344,
+              -11.694721747861912,
+              -104.19237517633434
+            ],
+            [
+              705.1171765921614,
+              -11.876598684803717,
+              -104.48411318532071
+            ],
+            [
+              718.9354312960667,
+              -12.058977934244622,
+              -104.78027886545956
+            ],
+            [
+              733.0244837757189,
+              -12.241877364377006,
+              -105.08092666693246
+            ],
+            [
+              747.3896408833158,
+              -12.425315416716533,
+              -105.38610972569198
+            ],
+            [
+              762.0363134699908,
+              -12.609311119894189,
+              -105.69587974067504
+            ],
+            [
+              776.9700184238893,
+              -12.793884103529184,
+              -106.01028684497942
+            ],
+            [
+              792.1963807481897,
+              -12.979054612172632,
+              -106.32937947084554
+            ],
+            [
+              807.7211356798399,
+              -13.164843519312509,
+              -106.65320420828753
+            ],
+            [
+              823.5501308498262,
+              -13.351272341431912,
+              -106.98180565722141
+            ],
+            [
+              839.6893284857671,
+              -13.538363252113662,
+              -107.31522627293917
+            ],
+            [
+              856.1448076576761,
+              -13.726139096186813,
+              -107.6535062047817
+            ],
+            [
+              872.9227665677347,
+              -13.9146234039126,
+              -107.99668312786469
+            ],
+            [
+              890.0295248849377,
+              -14.103840405210605,
+              -108.34479206771374
+            ],
+            [
+              907.471526125491,
+              -14.293815043929408,
+              -108.69786521766599
+            ],
+            [
+              925.2553400798583,
+              -14.484572992170218,
+              -109.05593174889484
+            ],
+            [
+              943.3876652873716,
+              -14.67614066467715,
+              -109.41901761291285
+            ],
+            [
+              961.8753315593331,
+              -14.868545233313494,
+              -109.7871453364045
+            ],
+            [
+              980.7253025515699,
+              -15.061814641650482,
+              -110.16033380823333
+            ],
+            [
+              999.9446783873974,
+              -15.255977619702625,
+              -110.53859805845919
+            ],
+            [
+              1019.5406983319857,
+              -15.451063698852941,
+              -110.92194902918752
+            ],
+            [
+              1039.5207435191383,
+              -15.647103227021946,
+              -111.31039333705434
+            ],
+            [
+              1059.8923397315064,
+              -15.844127384145681,
+              -111.70393302712658
+            ],
+            [
+              1080.6631602352866,
+              -16.04216819804187,
+              -112.10256531796595
+            ],
+            [
+              1101.8410286704725,
+              -16.24125856075814,
+              -112.50628233756542
+            ],
+            [
+              1123.4339219977455,
+              -16.441432245513383,
+              -112.91507084981751
+            ],
+            [
+              1145.4499735031127,
+              -16.642723924362468,
+              -113.32891197111256
+            ],
+            [
+              1167.8974758614372,
+              -16.84516918673596,
+              -113.74778087659023
+            ],
+            [
+              1190.784884259993,
+              -17.048804559030184,
+              -114.17164649547573
+            ],
+            [
+              1214.1208195832398,
+              -17.25366752545003,
+              -114.60047119482269
+            ],
+            [
+              1237.914071660007,
+              -17.459796550336115,
+              -115.03421045085179
+            ],
+            [
+              1262.1736025743141,
+              -17.66723110224124,
+              -115.47281250691651
+            ],
+            [
+              1286.9085500410747,
+              -17.87601168005725,
+              -115.91621801693903
+            ],
+            [
+              1312.1282308479538,
+              -18.086179841534044,
+              -116.3643596729367
+            ],
+            [
+              1337.8421443646696,
+              -18.297778234577006,
+              -116.81716181499631
+            ],
+            [
+              1364.0599761210822,
+              -18.51085063175872,
+              -117.27454002174339
+            ],
+            [
+              1390.7916014553864,
+              -18.72544196853497,
+              -117.73640067898887
+            ],
+            [
+              1418.0470892338083,
+              -18.94159838571533,
+              -118.20264052380833
+            ],
+            [
+              1445.8367056431928,
+              -19.159367276804915,
+              -118.67314616080803
+            ],
+            [
+              1474.170918057917,
+              -19.378797340906516,
+              -119.14779354674478
+            ],
+            [
+              1503.060398982584,
+              -19.599938641952903,
+              -119.62644743898232
+            ],
+            [
+              1532.5160300719797,
+              -19.82284267512731,
+              -120.10896080246366
+            ],
+            [
+              1562.5489062298132,
+              -20.0475624414276,
+              -120.59517416894235
+            ],
+            [
+              1593.1703397877718,
+              -20.27415253143632,
+              -121.08491494112009
+            ],
+            [
+              1624.3918647664893,
+              -20.502669219477067,
+              -121.5779966330555
+            ],
+            [
+              1656.2252412200003,
+              -20.733170569466544,
+              -122.07421803670758
+            ],
+            [
+              1688.682459665343,
+              -20.965716553914405,
+              -122.57336230271898
+            ],
+            [
+              1721.7757455989656,
+              -21.200369187678994,
+              -123.07519592147854
+            ],
+            [
+              1755.517564101643,
+              -21.437192678258583,
+              -123.57946758807563
+            ],
+            [
+              1789.9206245336354,
+              -21.67625359458546,
+              -124.08590693190094
+            ],
+            [
+              1824.997885321859,
+              -21.91762105649535,
+              -124.59422308827601
+            ],
+            [
+              1860.7625588408728,
+              -22.16136694726803,
+              -125.10410308550628
+            ],
+            [
+              1897.2281163895098,
+              -22.40756615187741,
+              -125.61521001602694
+            ],
+            [
+              1934.4082932650538,
+              -22.65629682385073,
+              -126.12718095469495
+            ],
+            [
+              1972.3170939368376,
+              -22.907640683915368,
+              -126.63962458059183
+            ],
+            [
+              2010.9687973212374,
+              -23.16168335390738,
+              -127.15211845070998
+            ],
+            [
+              2050.3779621600393,
+              -23.41851472972258,
+              -127.66420586432284
+            ],
+            [
+              2090.559432504208,
+              -23.678229397402003,
+              -128.1753922453362
+            ],
+            [
+              2131.5283433051195,
+              -23.940927096749075,
+              -128.68514095605636
+            ],
+            [
+              2173.3001261153686,
+              -24.206713237155636,
+              -129.19286843905394
+            ],
+            [
+              2215.8905149012926,
+              -24.47569947054496,
+              -129.69793856348528
+            ],
+            [
+              2259.3155519694005,
+              -24.748004326481325,
+              -130.1996560275174
+            ],
+            [
+              2303.5915940089562,
+              -25.02375391449251,
+              -130.69725863835157
+            ],
+            [
+              2348.735318252966,
+              -25.303082698421576,
+              -131.1899082544349
+            ],
+            [
+              2394.7637287599046,
+              -25.586134347050788,
+              -131.6766801291474
+            ],
+            [
+              2441.6941628185527,
+              -25.873062664154418,
+              -132.1565503394751
+            ],
+            [
+              2489.5442974783423,
+              -26.164032599296895,
+              -132.62838091431547
+            ],
+            [
+              2538.3321562076844,
+              -26.459221337753522,
+              -133.09090219181033
+            ],
+            [
+              2588.0761156827753,
+              -26.75881946339629,
+              -133.54269182931637
+            ],
+            [
+              2638.794912709451,
+              -27.06303218154909,
+              -133.98214975808787
+            ],
+            [
+              2690.5076512806736,
+              -27.372080578654987,
+              -134.40746821092858
+            ],
+            [
+              2743.233809772351,
+              -27.686202880649663,
+              -134.81659574686034
+            ],
+            [
+              2796.9932482801496,
+              -28.00565565008604,
+              -135.20719394226506
+            ],
+            [
+              2851.8062161000976,
+              -28.330714830255474,
+              -135.57658510091375
+            ],
+            [
+              2907.6933593557847,
+              -28.66167649837653,
+              -135.92168894158843
+            ],
+            [
+              2964.675728775034,
+              -28.998857122952558,
+              -136.23894573563797
+            ],
+            [
+              3022.774787618972,
+              -29.342593023286657,
+              -136.52422277127258
+            ],
+            [
+              3082.012419766489,
+              -29.693238588271456,
+              -136.77270030256759
+            ],
+            [
+              3142.4109379571305,
+              -30.051162607098835,
+              -136.97873229350768
+            ],
+            [
+              3203.993092195511,
+              -30.41674176760381,
+              -137.13567630629498
+            ],
+            [
+              3266.7820783204634,
+              -30.790349946786854,
+              -137.23568586806255
+            ],
+            [
+              3330.8015467420855,
+              -31.172341292709696,
+              -137.2694577279797
+            ],
+            [
+              3396.0756113500242,
+              -31.56302419282241,
+              -137.22592590053318
+            ],
+            [
+              3462.6288585963307,
+              -31.96262192475091,
+              -137.09189490033089
+            ],
+            [
+              3530.486356756317,
+              -32.371213940226596,
+              -136.851607282125
+            ],
+            [
+              3599.673665370895,
+              -32.78864916239418,
+              -136.48624765297967
+            ],
+            [
+              3670.216844873964,
+              -33.21441921589521,
+              -135.97340052705812
+            ],
+            [
+              3742.142466408449,
+              -33.64747512618651,
+              -135.28650925618766
+            ],
+            [
+              3815.4776218347383,
+              -34.08596611549793,
+              -134.39443837974227
+            ],
+            [
+              3890.2499339352253,
+              -34.52687515390674,
+              -133.2613379754738
+            ],
+            [
+              3966.4875668188456,
+              -34.9655266898455,
+              -131.84716630291416
+            ],
+            [
+              4044.2192365295077,
+              -35.39495572199114,
+              -130.10946299367072
+            ],
+            [
+              4123.474221862423,
+              -35.805169361307904,
+              -128.00726594241812
+            ],
+            [
+              4204.282375392399,
+              -36.18242495723736,
+              -125.50832465853514
+            ],
+            [
+              4286.674134718261,
+              -36.508812621232025,
+              -122.60067533378385
+            ],
+            [
+              4370.680533927628,
+              -36.762645382995956,
+              -119.30862070015158
+            ],
+            [
+              4456.333215286354,
+              -36.920299712613684,
+              -115.71054051062048
+            ],
+            [
+              4543.664441157082,
+              -36.95993388773216,
+              -111.95194413314682
+            ],
+            [
+              4632.707106151332,
+              -36.866675538431174,
+              -108.24427402361363
+            ],
+            [
+              4723.494749519745,
+              -36.63763967677009,
+              -104.84270612907343
+            ],
+            [
+              4816.061567785151,
+              -36.284524724256734,
+              -102.0062889191385
+            ],
+            [
+              4910.442427623199,
+              -35.83249065562302,
+              -99.95468757702815
+            ],
+            [
+              5006.672878995408,
+              -35.31601817507292,
+              -98.8373322514939
+            ],
+            [
+              5104.789168539591,
+              -34.773737241916834,
+              -98.72154804108875
+            ],
+            [
+              5204.828253222704,
+              -34.24389736308512,
+              -99.59572123064127
+            ],
+            [
+              5306.827814261214,
+              -33.761007724965694,
+              -101.3800171995387
+            ],
+            [
+              5410.826271314325,
+              -33.35338745339163,
+              -103.94008616363432
+            ],
+            [
+              5516.862796955296,
+              -33.04134141423988,
+              -107.10322245285093
+            ],
+            [
+              5624.977331426382,
+              -32.83606699235939,
+              -110.677649114266
+            ],
+            [
+              5735.2105976829225,
+              -32.739652462455055,
+              -114.47370365880448
+            ],
+            [
+              5847.604116732251,
+              -32.746351572514925,
+              -118.32315217596319
+            ],
+            [
+              5962.200223273204,
+              -32.8448519298254,
+              -122.09236651741328
+            ],
+            [
+              6079.042081642119,
+              -33.020889859697064,
+              -125.68724276979772
+            ],
+            [
+              6198.17370207133,
+              -33.25955638252859,
+              -129.05078932009224
+            ],
+            [
+              6319.639957266257,
+              -33.54691680785302,
+              -132.1562392107971
+            ],
+            [
+              6443.486599307416,
+              -33.870892222761974,
+              -134.99871259813295
+            ],
+            [
+              6569.760276883604,
+              -34.221556630801125,
+              -137.58752397404425
+            ],
+            [
+              6698.508552862826,
+              -34.5910637561689,
+              -139.94010243505784
+            ],
+            [
+              6829.779922207562,
+              -34.973387705363955,
+              -142.07768094024271
+            ],
+            [
+              6963.62383024112,
+              -35.36400205150516,
+              -144.02249864962457
+            ],
+            [
+              7100.090691271954,
+              -35.759567278336675,
+              -145.7961356198992
+            ],
+            [
+              7239.231907582971,
+              -36.15765835383002,
+              -147.4186231192085
+            ],
+            [
+              7381.099888792971,
+              -36.55654174055758,
+              -148.90805010360884
+            ],
+            [
+              7525.74807159749,
+              -36.95499981593882,
+              -150.28046781651705
+            ],
+            [
+              7673.230939896566,
+              -37.352196034126834,
+              -151.54996122325323
+            ],
+            [
+              7823.604045316895,
+              -37.74757306427122,
+              -152.72880457833185
+            ],
+            [
+              7976.924028136181,
+              -38.140776677581826,
+              -153.82765136755225
+            ],
+            [
+              8133.248638617544,
+              -38.53159929130839,
+              -154.8557301503535
+            ],
+            [
+              8292.636758762024,
+              -38.919938304599675,
+              -155.8210310709425
+            ],
+            [
+              8455.148424487366,
+              -39.30576546379135,
+              -156.73047577205108
+            ],
+            [
+              8620.844848241448,
+              -39.68910440477537,
+              -157.59006806431756
+            ],
+            [
+              8789.788442058838,
+              -40.07001423690434,
+              -158.4050252594233
+            ],
+            [
+              8962.042841069266,
+              -40.44857758183525,
+              -159.17989138885454
+            ],
+            [
+              9137.672927466714,
+              -40.82489189390115,
+              -159.91863411730222
+            ],
+            [
+              9316.744854948276,
+              -41.19906319627405,
+              -160.6247273360098
+            ],
+            [
+              9499.326073631932,
+              -41.571201594807654,
+              -161.3012213768455
+            ],
+            [
+              9685.485355462642,
+              -41.94141809924585,
+              -161.95080263455054
+            ],
+            [
+              9875.292820116334,
+              -42.30982240496843,
+              -162.57584418685295
+            ],
+            [
+              10068.819961411522,
+              -42.67652137929123,
+              -163.1784487955645
+            ],
+            [
+              10266.139674238533,
+              -43.04161806320871,
+              -163.76048547499155
+            ],
+            [
+              10467.32628201643,
+              -43.40521104874702,
+              -164.3236206356589
+            ],
+            [
+              10672.455564688034,
+              -43.76739412846932,
+              -164.8693446545531
+            ],
+            [
+              10881.604787263672,
+              -44.12825614056678,
+              -165.39899458787178
+            ],
+            [
+              11094.852728924023,
+              -44.48788095288635,
+              -165.91377362712817
+            ],
+            [
+              11312.279712693666,
+              -44.84634754402624,
+              -166.41476780226066
+            ],
+            [
+              11533.967635695755,
+              -45.20373015060869,
+              -166.90296035379146
+            ],
+            [
+              11760.0,
+              -45.5600984580131,
+              -167.3792441278259
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "magnetic_measurements": {
+    "dc_single": {
+      "ac_l1_uh": {
+        "model": "rlc",
+        "measurement": {
+          "name": "LTspice_电感复阻抗.csv",
+          "sha256": "df4d6c2016792eaf6e29840769501c7209750b84e79c45d1af330a0f79cdb15f",
+          "points": [
+            [
+              10.0,
+              0.08000000026529497,
+              0.03769911162409946
+            ],
+            [
+              10.59253725177289,
+              0.08000000029766585,
+              0.03993292443178093
+            ],
+            [
+              11.22018454301963,
+              0.08000000033398658,
+              0.04229909897118922
+            ],
+            [
+              11.88502227437018,
+              0.0800000003747391,
+              0.04480547816828712
+            ],
+            [
+              12.58925411794167,
+              0.08000000042046419,
+              0.04746036967167113
+            ],
+            [
+              13.33521432163324,
+              0.08000000047176858,
+              0.05027257338912889
+            ],
+            [
+              14.12537544622754,
+              0.08000000052933305,
+              0.0532514106558421
+            ],
+            [
+              14.96235656094433,
+              0.08000000059392146,
+              0.05640675513091646
+            ],
+            [
+              15.84893192461114,
+              0.08000000066639083,
+              0.05974906552464877
+            ],
+            [
+              16.7880401812256,
+              0.0800000007477028,
+              0.06328942026500982
+            ],
+            [
+              17.78279410038923,
+              0.08000000083893635,
+              0.06703955421824924
+            ],
+            [
+              18.83649089489801,
+              0.08000000094130207,
+              0.07101189758533773
+            ],
+            [
+              19.9526231496888,
+              0.08000000105615829,
+              0.07521961710317364
+            ],
+            [
+              21.13489039836647,
+              0.08000000118502909,
+              0.07967665968712094
+            ],
+            [
+              22.3872113856834,
+              0.08000000132962451,
+              0.0843977986595381
+            ],
+            [
+              23.71373705661656,
+              0.08000000149186325,
+              0.08939868271752807
+            ],
+            [
+              25.1188643150958,
+              0.08000000167389809,
+              0.09469588780222125
+            ],
+            [
+              26.6072505979881,
+              0.08000000187814456,
+              0.1003069720415194
+            ],
+            [
+              28.18382931264454,
+              0.08000000210731285,
+              0.1062505339484164
+            ],
+            [
+              29.8538261891796,
+              0.08000000236444392,
+              0.1125462740678057
+            ],
+            [
+              31.6227766016838,
+              0.08000000265294972,
+              0.1192150602761113
+            ],
+            [
+              33.49654391578277,
+              0.08000000297665855,
+              0.1262789969501911
+            ],
+            [
+              35.48133892335755,
+              0.08000000333986583,
+              0.1337614982347861
+            ],
+            [
+              37.58374042884442,
+              0.08000000374739111,
+              0.1416873656513749
+            ],
+            [
+              39.81071705534973,
+              0.080000004204642,
+              0.150082870305685
+            ],
+            [
+              42.16965034285823,
+              0.08000000471768597,
+              0.1589758399663567
+            ],
+            [
+              44.66835921509632,
+              0.08000000529333073,
+              0.1683957513034026
+            ],
+            [
+              47.31512589614805,
+              0.0800000059392148,
+              0.1783738275922125
+            ],
+            [
+              50.11872336272724,
+              0.08000000666390863,
+              0.1889431422069696
+            ],
+            [
+              53.08844442309884,
+              0.08000000747702851,
+              0.2001387282465396
+            ],
+            [
+              56.23413251903492,
+              0.0800000083893641,
+              0.2119976946562235
+            ],
+            [
+              59.56621435290106,
+              0.08000000941302139,
+              0.2245593492303008
+            ],
+            [
+              63.09573444801934,
+              0.0800000105615838,
+              0.2378653289031036
+            ],
+            [
+              66.83439175686148,
+              0.08000001185029203,
+              0.2519597377605245
+            ],
+            [
+              70.79457843841381,
+              0.08000001329624647,
+              0.2668892932294641
+            ],
+            [
+              74.9894209332456,
+              0.08000001491863434,
+              0.2827034809298345
+            ],
+            [
+              79.43282347242817,
+              0.08000001673898324,
+              0.2994547187024638
+            ],
+            [
+              84.13951416451953,
+              0.08000001878144851,
+              0.3171985303566695
+            ],
+            [
+              89.12509381337458,
+              0.08000002107313232,
+              0.3359937297135083
+            ],
+            [
+              94.40608762859236,
+              0.08000002364444418,
+              0.3559026155548462
+            ],
+            [
+              100.0,
+              0.08000002652950321,
+              0.3769911781245711
+            ],
+            [
+              105.9253725177289,
+              0.08000002976659278,
+              0.3993293178665792
+            ],
+            [
+              112.2018454301964,
+              0.08000003339866782,
+              0.4229910771247709
+            ],
+            [
+              118.8502227437019,
+              0.08000003747392295,
+              0.4480548855732751
+            ],
+            [
+              125.8925411794168,
+              0.0800000420464355,
+              0.4746038201906909
+            ],
+            [
+              133.3521432163324,
+              0.0800000471768781,
+              0.5027258806403935
+            ],
+            [
+              141.2537544622755,
+              0.08000005293333075,
+              0.5325142809700651
+            ],
+            [
+              149.6235656094434,
+              0.08000005939217801,
+              0.5640677585978002
+            ],
+            [
+              158.4893192461114,
+              0.08000006663912408,
+              0.5974909016095045
+            ],
+            [
+              167.8804018122561,
+              0.08000007477033363,
+              0.6328944954531073
+            ],
+            [
+              177.8279410038923,
+              0.08000008389370056,
+              0.6703958901795409
+            ],
+            [
+              188.3649089489801,
+              0.08000009413028893,
+              0.7101193894486716
+            ],
+            [
+              199.526231496888,
+              0.08000010561593289,
+              0.7521966625907003
+            ],
+            [
+              211.3489039836648,
+              0.08000011850303983,
+              0.7967671810901807
+            ],
+            [
+              223.872113856834,
+              0.08000013296261592,
+              0.8439786809409929
+            ],
+            [
+              237.1373705661656,
+              0.08000014918652962,
+              0.893987652406672
+            ],
+            [
+              251.1886431509581,
+              0.08000016739006956,
+              0.9469598588116722
+            ],
+            [
+              266.072505979881,
+              0.08000018781478357,
+              1.003070886085801
+            ],
+            [
+              281.8382931264455,
+              0.0800002107316994,
+              1.062506724886478
+            ],
+            [
+              298.5382618917961,
+              0.08000023644491162,
+              1.12546438723206
+            ],
+            [
+              316.227766016838,
+              0.08000026529562485,
+              1.192152559694569
+            ],
+            [
+              334.9654391578278,
+              0.0800002976666783,
+              1.262792295322158
+            ],
+            [
+              354.8133892335756,
+              0.08000033398761705,
+              1.337617746591038
+            ],
+            [
+              375.8374042884443,
+              0.08000037474041521,
+              1.416876941823767
+            ],
+            [
+              398.1071705534974,
+              0.08000042046584163,
+              1.500832607656253
+            ],
+            [
+              421.6965034285824,
+              0.0800004717706613,
+              1.589763040290156
+            ],
+            [
+              446.6835921509633,
+              0.08000052933567432,
+              1.683963028431069
+            ],
+            [
+              473.1512589614807,
+              0.08000059392475357,
+              1.783744830986468
+            ],
+            [
+              501.1872336272725,
+              0.08000066639499434,
+              1.889439212781833
+            ],
+            [
+              530.8844442309886,
+              0.0800007477080465,
+              2.001396541748876
+            ],
+            [
+              562.3413251903493,
+              0.08000083894292853,
+              2.119987951247613
+            ],
+            [
+              595.6621435290107,
+              0.08000094131036367,
+              2.245606571404545
+            ],
+            [
+              630.9573444801935,
+              0.08000105616873937,
+              2.378668833583614
+            ],
+            [
+              668.3439175686149,
+              0.08000118504224456,
+              2.519615852355637
+            ],
+            [
+              707.9457843841383,
+              0.08000132964107651,
+              2.668914889596676
+            ],
+            [
+              749.8942093324561,
+              0.08000149188410485,
+              2.827060905627448
+            ],
+            [
+              794.3282347242819,
+              0.08000167392434164,
+              2.994578202605545
+            ],
+            [
+              841.3951416451955,
+              0.08000187817759755,
+              3.172022165701216
+            ],
+            [
+              891.2509381337459,
+              0.08000210735444739,
+              3.359981107927448
+            ],
+            [
+              944.0608762859239,
+              0.0800023644962923,
+              3.559078224857294
+            ],
+            [
+              1000.0,
+              0.08000265301563221,
+              3.76997366584794
+            ],
+            [
+              1059.253725177289,
+              0.08000297674152425,
+              3.993366728803683
+            ],
+            [
+              1122.018454301964,
+              0.08000333997032007,
+              4.229998185950844
+            ],
+            [
+              1188.502227437019,
+              0.08000374752266007,
+              4.480652748569402
+            ],
+            [
+              1258.925411794168,
+              0.08000420480756164,
+              4.746161679131101
+            ],
+            [
+              1333.521432163325,
+              0.08000471789439716,
+              5.027405559835211
+            ],
+            [
+              1412.537544622755,
+              0.08000529359314605,
+              5.325317227114417
+            ],
+            [
+              1496.235656094434,
+              0.08000593954521658,
+              5.640884882307972
+            ],
+            [
+              1584.893192461114,
+              0.08000666432456036,
+              5.975155389372058
+            ],
+            [
+              1678.804018122561,
+              0.08000747755214496,
+              6.329237771222621
+            ],
+            [
+              1778.279410038924,
+              0.08000839002329656,
+              6.704306917089899
+            ],
+            [
+              1883.649089489802,
+              0.08000941385130492,
+              7.101607514112278
+            ],
+            [
+              1995.262314968881,
+              0.08001056262861636,
+              7.522458217317687
+            ],
+            [
+              2113.489039836648,
+              0.0800118516074091,
+              7.968256073141658
+            ],
+            [
+              2238.721138568341,
+              0.08001329790252654,
+              8.440481212722087
+            ],
+            [
+              2371.373705661656,
+              0.08001492071889268,
+              8.940701832402898
+            ],
+            [
+              2511.886431509582,
+              0.08001674160788239,
+              9.470579480185018
+            ],
+            [
+              2660.725059798811,
+              0.08001878475278439,
+              10.03187466829843
+            ],
+            [
+              2818.382931264455,
+              0.08002107729206787,
+              10.62645283365102
+            ],
+            [
+              2985.382618917961,
+              0.08002364968099115,
+              11.25629066965866
+            ],
+            [
+              3162.277660168381,
+              0.08002653609625963,
+              11.92348285490076
+            ],
+            [
+              3349.654391578279,
+              0.08002977489347435,
+              12.63024920620357
+            ],
+            [
+              3548.133892335757,
+              0.08003340911788571,
+              13.37894228616303
+            ],
+            [
+              3758.374042884444,
+              0.08003748707891463,
+              14.17205549781836
+            ],
+            [
+              3981.071705534975,
+              0.08004206299892909,
+              15.01223170222163
+            ],
+            [
+              4216.965034285825,
+              0.08004719773103999,
+              15.90227239807121
+            ],
+            [
+              4466.835921509634,
+              0.08005295958457805,
+              16.84514750645051
+            ],
+            [
+              4731.512589614807,
+              0.08005942523088691,
+              17.84400580811319
+            ],
+            [
+              5011.872336272726,
+              0.08006668073805147,
+              18.90218608576871
+            ],
+            [
+              5308.844442309887,
+              0.08007482272568088,
+              20.02322902955367
+            ],
+            [
+              5623.413251903495,
+              0.08008395966325992,
+              21.21088997044777
+            ],
+            [
+              5956.621435290109,
+              0.08009421333708364,
+              22.4691525139561
+            ],
+            [
+              6309.573444801937,
+              0.0801057204955452,
+              23.80224315510743
+            ],
+            [
+              6683.439175686151,
+              0.08011863469091615,
+              25.21464696591929
+            ],
+            [
+              7079.457843841384,
+              0.08013312837408405,
+              26.71112445820549
+            ],
+            [
+              7498.942093324563,
+              0.08014939523741857,
+              28.29672973824728
+            ],
+            [
+              7943.282347242821,
+              0.08016765285714579,
+              29.97683008577213
+            ],
+            [
+              8413.951416451957,
+              0.08018814566707129,
+              31.75712710831234
+            ],
+            [
+              8912.50938133746,
+              0.0802111483366946,
+              33.64367964386071
+            ],
+            [
+              9440.60876285924,
+              0.08023696953874854,
+              35.64292861042093
+            ],
+            [
+              10000.00000000001,
+              0.08026595625403157,
+              37.76172403130732
+            ],
+            [
+              10592.5372517729,
+              0.08029849858445184,
+              40.00735450078084
+            ],
+            [
+              11220.18454301964,
+              0.08033503524501998,
+              42.38757939689887
+            ],
+            [
+              11885.02227437019,
+              0.08037605974913982,
+              44.91066419862266
+            ],
+            [
+              12589.25411794168,
+              0.0804221274177686,
+              47.58541932386467
+            ],
+            [
+              13335.21432163325,
+              0.08047386336069755,
+              50.42124297621871
+            ],
+            [
+              14125.37544622755,
+              0.08053197149398555,
+              53.42816857297788
+            ],
+            [
+              14962.35656094434,
+              0.08059724485666818,
+              56.61691742862696
+            ],
+            [
+              15848.93192461115,
+              0.08067057728088586,
+              59.99895748988799
+            ],
+            [
+              16788.04018122562,
+              0.08075297683180827,
+              63.58656906502574
+            ],
+            [
+              17782.79410038924,
+              0.08084558102414026,
+              67.39291866697697
+            ],
+            [
+              18836.49089489802,
+              0.08094967441627517,
+              71.43214230377535
+            ],
+            [
+              19952.62314968881,
+              0.0810667086080638,
+              75.7194398092332
+            ],
+            [
+              21134.89039836648,
+              0.08119832556421266,
+              80.27118212261695
+            ],
+            [
+              22387.21138568341,
+              0.08134638414287322,
+              85.10503381161718
+            ],
+            [
+              23713.73705661657,
+              0.08151299120639917,
+              90.24009360537505
+            ],
+            [
+              25118.86431509582,
+              0.0817005374908865,
+              95.6970562855176
+            ],
+            [
+              26607.25059798812,
+              0.08191173942963832,
+              101.4984000010356
+            ],
+            [
+              28183.82931264456,
+              0.08214968835599994,
+              107.6686039634999
+            ],
+            [
+              29853.82618917962,
+              0.08241790782654218,
+              114.2344025894049
+            ],
+            [
+              31622.77660168382,
+              0.08272042180618004,
+              121.2250835475585
+            ],
+            [
+              33496.54391578279,
+              0.08306183516673471,
+              128.6728389220017
+            ],
+            [
+              35481.33892335757,
+              0.08344742953121935,
+              136.6131809217519
+            ],
+            [
+              37583.74042884445,
+              0.08388327861843414,
+              145.0854364004943
+            ],
+            [
+              39810.71705534976,
+              0.08437638691109473,
+              154.1333380844947
+            ],
+            [
+              42169.65034285826,
+              0.08493485753497092,
+              163.805735106788
+            ],
+            [
+              44668.35921509635,
+              0.08556809789608401,
+              174.1574515683724
+            ],
+            [
+              47315.12589614809,
+              0.08628707279906912,
+              185.2503298886589
+            ],
+            [
+              50118.72336272727,
+              0.08710461653080129,
+              197.1545063612539
+            ],
+            [
+              53088.44442309888,
+              0.08803582408734681,
+              209.9499805774132
+            ],
+            [
+              56234.13251903496,
+              0.0890985445662476,
+              223.7285596194122
+            ],
+            [
+              59566.21435290109,
+              0.09031400638420302,
+              238.5962841872285
+            ],
+            [
+              63095.73444801939,
+              0.09170762237088387,
+              254.6764800769579
+            ],
+            [
+              66834.39175686153,
+              0.0933100335532113,
+              272.1136290974819
+            ],
+            [
+              70794.57843841385,
+              0.0951584790023637,
+              291.0783252624943
+            ],
+            [
+              74989.42093324565,
+              0.09729861738953055,
+              311.7736851579308
+            ],
+            [
+              79432.82347242822,
+              0.09978698013299898,
+              334.4437317297936
+            ],
+            [
+              84139.51416451958,
+              0.1026943207453158,
+              359.3844937752236
+            ],
+            [
+              89125.09381337464,
+              0.1061102747171287,
+              386.9589004371726
+            ],
+            [
+              94406.08762859243,
+              0.1101499341189941,
+              417.6170696339446
+            ],
+            [
+              100000.0000000001,
+              0.1149633351224273,
+              451.9244086055254
+            ],
+            [
+              105925.372517729,
+              0.1207494310448838,
+              490.6012687451345
+            ],
+            [
+              112201.8454301964,
+              0.127777189421084,
+              534.5800965315979
+            ],
+            [
+              118850.222743702,
+              0.1364183532090441,
+              585.0897922345798
+            ],
+            [
+              125892.5411794168,
+              0.1471999582779072,
+              643.7836808601114
+            ],
+            [
+              133352.1432163325,
+              0.1608916727774396,
+              712.9398710099911
+            ],
+            [
+              141253.7544622756,
+              0.1786574597623826,
+              795.7867371591238
+            ],
+            [
+              149623.5656094435,
+              0.2023327423775369,
+              897.055272230853
+            ],
+            [
+              158489.3192461115,
+              0.2349631348098379,
+              1023.967048968722
+            ],
+            [
+              167880.4018122562,
+              0.2819342428085799,
+              1188.119245369712
+            ],
+            [
+              177827.9410038925,
+              0.3535802367294985,
+              1409.386491971263
+            ],
+            [
+              188364.9089489802,
+              0.4720166633729274,
+              1724.903398853987
+            ],
+            [
+              199526.2314968882,
+              0.692444387649423,
+              2212.985435691814
+            ],
+            [
+              211348.9039836649,
+              1.189308705023681,
+              3072.086183178623
+            ],
+            [
+              223872.1138568342,
+              2.801529479225808,
+              4994.403846133234
+            ],
+            [
+              237137.3705661658,
+              17.5138853810795,
+              13227.47638567855
+            ],
+            [
+              251188.6431509583,
+              37.50266435642921,
+              -20502.95503585998
+            ],
+            [
+              266072.5059798813,
+              2.647212339494234,
+              -5770.061876192723
+            ],
+            [
+              281838.2931264457,
+              0.7957528905184439,
+              -3351.006186662646
+            ],
+            [
+              298538.2618917963,
+              0.3504602215858794,
+              -2355.62134722479
+            ],
+            [
+              316227.7660168383,
+              0.1847203434664739,
+              -1811.521463134047
+            ],
+            [
+              334965.439157828,
+              0.1080631262293094,
+              -1467.658055596915
+            ],
+            [
+              354813.3892335759,
+              0.06765477614021675,
+              -1230.085673716946
+            ],
+            [
+              375837.4042884446,
+              0.04441275257705961,
+              -1055.69866022955
+            ],
+            [
+              398107.1705534977,
+              0.03018796932836941,
+              -921.9409044458605
+            ],
+            [
+              421696.5034285827,
+              0.02107003557286683,
+              -815.8658610745659
+            ],
+            [
+              446683.5921509636,
+              0.01501390326403988,
+              -729.5128226909517
+            ],
+            [
+              473151.258961481,
+              0.01087696512542839,
+              -657.7183866872393
+            ],
+            [
+              501187.2336272729,
+              0.007986532697794715,
+              -596.9875466358934
+            ],
+            [
+              530884.444230989,
+              0.005929450223015859,
+              -544.8705533522135
+            ],
+            [
+              562341.3251903497,
+              0.004442953959283125,
+              -499.5995551129199
+            ],
+            [
+              595662.1435290112,
+              0.00335499620979457,
+              -459.8668785760514
+            ],
+            [
+              630957.344480194,
+              0.002550119437053064,
+              -424.6844677825875
+            ],
+            [
+              668343.9175686154,
+              0.001949205252790631,
+              -393.2918190212395
+            ],
+            [
+              707945.7843841386,
+              0.001497052491619924,
+              -365.0939561165335
+            ],
+            [
+              749894.2093324567,
+              0.001154544644041022,
+              -339.6186040254996
+            ],
+            [
+              794328.2347242824,
+              0.0008935867546230741,
+              -316.4859718321523
+            ],
+            [
+              841395.1416451961,
+              0.0006937621214647555,
+              -295.3870200426933
+            ],
+            [
+              891250.9381337465,
+              0.0005400806137443037,
+              -276.0675606280595
+            ],
+            [
+              944060.8762859245,
+              0.0004214361732117339,
+              -258.3164448731632
+            ],
+            [
+              1000000.0,
+              0.0003295359968794459,
+              -241.9566662014815
+            ]
+          ]
+        },
+        "min_hz": null,
+        "max_hz": null,
+        "temperature_c": null,
+        "bias_a": null,
+        "fixture": "LTspice AC 1 A，端口电压直接读取复阻抗。解析样品参数为 80 mΩ、600 µH 和 700 pF。"
+      }
+    }
+  },
+  "current_chain": {}
+}

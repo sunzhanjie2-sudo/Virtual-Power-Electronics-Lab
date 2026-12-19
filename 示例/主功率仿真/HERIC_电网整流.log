@@ -1,0 +1,40 @@
+LTspice 24.1.9 for Windows
+Circuit: HERIC_电网整流.net
+Start Time: Fri Nov 27 23:33:07 2026
+Options: method=gear reltol=.003
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = Gear
+reltol = 0.003
+Per .tran options, skipping operating point for transient analysis.
+Total elapsed time: 2.625 seconds.
+
+Files loaded:
+HERIC_电网整流.net
+standard.dio
+pcs_bench_3c2881832c4c0e5e.inc
+
+vbus_avg: AVG(V(DC_P))=423.063013625 FROM 0.04 TO 0.06
+vbus_pp: PP(V(DC_P))=17.5608825684 FROM 0.04 TO 0.06
+i_pv1_avg: AVG(I(L_PV1))=-4.23049565744e-06 FROM 0.04 TO 0.06
+i_lpv1_pp: PP(I(L_PV1))=1.75593868335e-07 FROM 0.04 TO 0.06
+i_str1_avg: AVG(-I(V_PV1))=0 FROM 0.04 TO 0.06
+i_str1_pp: PP(-I(V_PV1))=0 FROM 0.04 TO 0.06
+v_pv1_avg: AVG(V(PV1_P))=0.00449639767296 FROM 0.04 TO 0.06
+i_cin1_rms: RMS(I(C_IN1))=4.23089298406e-06 FROM 0.04 TO 0.06
+i_pv2_avg: AVG(I(L_PV2))=-4.23049565744e-06 FROM 0.04 TO 0.06
+i_lpv2_pp: PP(I(L_PV2))=1.75593868335e-07 FROM 0.04 TO 0.06
+i_str2_avg: AVG(-I(V_PV2))=0 FROM 0.04 TO 0.06
+i_str2_pp: PP(-I(V_PV2))=0 FROM 0.04 TO 0.06
+v_pv2_avg: AVG(V(PV2_P))=0.00449639767296 FROM 0.04 TO 0.06
+i_cin2_rms: RMS(I(C_IN2))=4.23089298406e-06 FROM 0.04 TO 0.06
+pbat_avg: AVG(-V(BAT_P)*I(V_BAT))=-5871.83413748 FROM 0.04 TO 0.06
+i_bdc1_avg: AVG(I(L_BDC1))=-14.6396292763 FROM 0.04 TO 0.06
+i_bdc2_avg: AVG(I(L_BDC2))=-14.7195413364 FROM 0.04 TO 0.06
+i_grid_l_rms: RMS(I(L2_L))=26.1020361215 FROM 0.04 TO 0.06
+p_pcs_l: AVG(V(GRID_L,GRID_N)*I(L2_L))=-6001.96805687 FROM 0.04 TO 0.06
+p_pcc_l: AVG(V(GRID_L,GRID_N)*I(V_GRID_L))=-6001.96805693 FROM 0.04 TO 0.06
+iinv_pk_neg: MIN(I(L1_L))=-39.8058052063 FROM 0.04 TO 0.06
+iinv_pk_pos: MAX(I(L1_L))=39.747428894 FROM 0.04 TO 0.06

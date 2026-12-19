@@ -1,0 +1,8 @@
+# Native GUI and report stack shared by the existing power-supply calculator.
+numpy==2.3.2
+matplotlib==3.10.5
+Pillow==11.3.0
+python-docx==1.2.0
+openpyxl==3.1.5
+tkinterweb==4.25.5
+tkinterweb-tkhtml==2.2.2

@@ -1,0 +1,101 @@
+{
+  "format": "pcs-engineering-study-v1",
+  "project": "6kW虚拟样机.json",
+  "cases": [
+    {
+      "name": "冷启动 → 运行 → 停机",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "cycle"
+      }
+    },
+    {
+      "name": "冷启动 → 持续运行",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run"
+      }
+    },
+    {
+      "name": "电网失压 → 复位再启动",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "recovery"
+      }
+    },
+    {
+      "name": "预充支路拒合",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "precharge"
+      }
+    },
+    {
+      "name": "电池接触器拒合",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "battery"
+      }
+    },
+    {
+      "name": "并网继电器拒合",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "grid"
+      }
+    },
+    {
+      "name": "停机时并网触点粘连",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "weld"
+      }
+    },
+    {
+      "name": "运行时 BMS 中断",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "bms"
+      }
+    },
+    {
+      "name": "运行时辅助电源跌落",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "aux"
+      }
+    },
+    {
+      "name": "运行时硬件 Trip",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "trip"
+      }
+    },
+    {
+      "name": "母线采样中断",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "adc"
+      }
+    },
+    {
+      "name": "电池限流 → 母线欠压",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "undervoltage"
+      }
+    },
+    {
+      "name": "6 kW 整流充电 · 关闭 PV",
+      "kind": "prototype",
+      "power": {
+        "power_w": -6000,
+        "pv_power_w": 0
+      },
+      "settings": {
+        "scenario": "run"
+      }
+    }
+  ]
+}

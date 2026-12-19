@@ -1,0 +1,350 @@
+{
+  "project": "../双DSP/01-6kW并网.json",
+  "format": "pcs-lab-v1",
+  "cases": [
+    {
+      "name": "基准",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 0,
+        "dsp.inv_dead_ns": 0,
+        "dsp.gate_ns": 0
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "BDC 死区",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 220,
+        "dsp.inv_dead_ns": 0,
+        "dsp.gate_ns": 0
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "逆变死区",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 0,
+        "dsp.inv_dead_ns": 250,
+        "dsp.gate_ns": 0
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "BDC 死区 + 逆变死区",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 220,
+        "dsp.inv_dead_ns": 250,
+        "dsp.gate_ns": 0
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "驱动延时",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 0,
+        "dsp.inv_dead_ns": 0,
+        "dsp.gate_ns": 120
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "BDC 死区 + 驱动延时",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 220,
+        "dsp.inv_dead_ns": 0,
+        "dsp.gate_ns": 120
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "逆变死区 + 驱动延时",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 0,
+        "dsp.inv_dead_ns": 250,
+        "dsp.gate_ns": 120
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "BDC 死区 + 逆变死区 + 驱动延时",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "set": {
+        "power.phases": 4,
+        "dsp.bdc_dead_ns": 220,
+        "dsp.inv_dead_ns": 250,
+        "dsp.gate_ns": 120
+      },
+      "windows": {
+        "link": {
+          "ms": [
+            1300,
+            1800
+          ],
+          "mode": "overview",
+          "probes": [
+            "bus_v",
+            "branch_a",
+            "grid_w",
+            "ac_enabled",
+            "dc_enabled",
+            "grid_relay"
+          ]
+        },
+        "pwm": {
+          "ms": [
+            1450,
+            1450.2
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "pwm.overlap_us": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

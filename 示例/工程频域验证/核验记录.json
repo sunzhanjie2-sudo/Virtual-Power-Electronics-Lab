@@ -1,0 +1,249 @@
+{
+  "format": "pcs-engineering-example-evidence-v1",
+  "scope": "单相 HERIC 并网控制采用固定母线平均功率级。双 DAB 单独按整机耦合工作点计算。阻抗参考来自独立线性 LTspice 台架，仪器文件来自参考项目。",
+  "exe_sha256": "b0d6deb45e37e739496bb9a56dd03fcc07f604bdc66e9d2fb32b8fecb852fbd6",
+  "project_sha256": "2dd2383d588cda48667ceadd9de5c942c262c806dce65ba2f84798d44f899c66",
+  "plan_sha256": "0ee763cd3021da781354059ee11055906260eb8849fcc4eda78ee9451cce34fc",
+  "batch": [
+    {
+      "name": "基波 PR",
+      "kind": "controller",
+      "status": "ok"
+    },
+    {
+      "name": "基波加五次 PR",
+      "kind": "controller",
+      "status": "ok"
+    },
+    {
+      "name": "IINV 频响",
+      "kind": "fra",
+      "status": "ok"
+    },
+    {
+      "name": "IINV 目标 800 Hz",
+      "kind": "fra",
+      "status": "ok"
+    },
+    {
+      "name": "桥侧电感复阻抗",
+      "kind": "magnetic",
+      "status": "ok"
+    },
+    {
+      "name": "两路 DAB 交错 180°",
+      "kind": "power",
+      "status": "ok"
+    },
+    {
+      "name": "两路 DAB 交错 90°",
+      "kind": "power",
+      "status": "ok"
+    }
+  ],
+  "operating_point": {
+    "bus_v": 420.0,
+    "grid_v": 230.0,
+    "line_hz": 50.0,
+    "sample_hz": 24000.0,
+    "pwm_hz": 24000.0
+  },
+  "controls": {
+    "grid_h5_pct": 4.0,
+    "base": {
+      "h5_a_rms": 1.7485441715899104,
+      "i_thd_2_25_pct": 6.706369022104835,
+      "pf": 0.9944948488656712,
+      "dpf": 0.9999125426817035,
+      "v_thd_2_25_pct": 4.000000002029097,
+      "grid_active_w": 5981.961920062408,
+      "front_clips": 0,
+      "modulation_limit_hits": 5
+    },
+    "fundamental_plus_fifth": {
+      "h5_a_rms": 0.2210204236292081,
+      "i_thd_2_25_pct": 0.8481182829513597,
+      "pf": 0.9987862642008313,
+      "dpf": 0.999911964230369,
+      "v_thd_2_25_pct": 4.000000002029097,
+      "grid_active_w": 5994.387778485513,
+      "front_clips": 0,
+      "modulation_limit_hits": 5
+    },
+    "fifth_rms_reduction_pct": 87.35974605501447
+  },
+  "loop_from_engineering_lcl": {
+    "original": {
+      "gain_db": 0.0,
+      "delay_us": 38.666667,
+      "gain_crossings": [
+        {
+          "hz": 952.1914090859323,
+          "margin": 45.02109610976055,
+          "phase_deg": -134.97890389023945
+        }
+      ],
+      "negative_real_crossings": [
+        {
+          "hz": 2899.5761148360975,
+          "margin": 14.041378610703534,
+          "phase_deg": -180.0
+        },
+        {
+          "hz": 4456.886348654634,
+          "margin": 22.361052456480813,
+          "phase_deg": -180.0
+        },
+        {
+          "hz": 5384.087500231018,
+          "margin": 18.900929637600203,
+          "phase_deg": -180.0
+        }
+      ],
+      "smallest_pm_deg": 45.02109610976055,
+      "smallest_gm_db": 14.041378610703534
+    },
+    "tuned_to_800_hz": {
+      "gain_db": -1.7915038565547392,
+      "delay_us": 38.666667,
+      "gain_crossings": [
+        {
+          "hz": 799.9999999999999,
+          "margin": 47.82571348395089,
+          "phase_deg": -132.1742865160491
+        }
+      ],
+      "negative_real_crossings": [
+        {
+          "hz": 2899.5761148360975,
+          "margin": 15.832882467258273,
+          "phase_deg": -180.0
+        },
+        {
+          "hz": 4456.886348654634,
+          "margin": 24.152556313035554,
+          "phase_deg": -180.0
+        },
+        {
+          "hz": 5384.087500231018,
+          "margin": 20.692433494154944,
+          "phase_deg": -180.0
+        }
+      ],
+      "smallest_pm_deg": 47.82571348395089,
+      "smallest_gm_db": 15.832882467258273
+    }
+  },
+  "instrument_file_check": {
+    "source": {
+      "name": "bode100_real_264vac_190v_90pct.csv",
+      "format": "Bode 100 CSV",
+      "sha256": "87f031e14f960e1349eb2b1b1877d578fde1d1b93a850b42b144dbb21d46ecc2"
+    },
+    "points": 101,
+    "band_hz": [
+      10.0,
+      100000.0
+    ],
+    "unity_hz": 296.59103982069365,
+    "independent_complex_columns_unity_hz": 296.59103982069354,
+    "purpose": "参考项目的仪器文件用于验证数据读取及 0 dB 交越。"
+  },
+  "impedance": {
+    "fit": {
+      "model": "rlc",
+      "fit_count": 161,
+      "validation_count": 40,
+      "r_ohm": 0.08000000000000042,
+      "l_uh": 599.9999999999992,
+      "cp_pf": 700.0000000000011,
+      "validation_rms_pct": 3.440605648216694e-11
+    },
+    "spice": {
+      "version": "LTspice 24.1.9 for Windows",
+      "points": 201,
+      "band_hz": [
+        10.0,
+        1000000.0
+      ],
+      "model_sha256": "aca84af665d40dd26572bf9ea3ce75abb77c795b5f5b7b8fa36101acef9bf521",
+      "reference_sha256": "1bba79326e0c3ed1bd52a207786b5ba0a9b6685b3b1e6ad21bd79d8f22c390cd",
+      "max_relative_complex_error_pct": 8.871844397015016e-10,
+      "rms_relative_complex_error_pct": 1.0689394093674563e-10,
+      "max_magnitude_error_db": 9.836140158843473e-14,
+      "max_phase_error_deg": 5.083192385417508e-10
+    }
+  },
+  "coupled_capacitor": {
+    "deg180": {
+      "dab_hv_port_current_rms_a": 6.2044325634622695,
+      "bus_capacitor_current_rms_a": 16.813388481886076
+    },
+    "deg90": {
+      "dab_hv_port_current_rms_a": 4.190923752332196,
+      "bus_capacitor_current_rms_a": 16.204550563619044
+    }
+  },
+  "compiled_controller": {
+    "package": "HERIC_多谐波电流环_C99.zip",
+    "package_sha256": "31904eb243ca06905cdb39dd4297151a614034a11a48c0e59fde7af07751d02b",
+    "compiler": "gcc.exe (tdm64-1) 5.1.0",
+    "flags": [
+      "-std=c99",
+      "-pedantic",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-ffp-contract=off"
+    ],
+    "scope": "F9 IINV 逐次中断，使用同一批 ADC 码、给定及同步电网前馈。",
+    "runs": [
+      {
+        "precision": "binary64",
+        "defines": [],
+        "exact_match_exit_code": 0,
+        "rows": 2880,
+        "mismatches": 0,
+        "max_error_counts": 0,
+        "rms_error_counts": 0
+      },
+      {
+        "precision": "binary32",
+        "defines": [
+          "-DPCS_REAL32"
+        ],
+        "exact_match_exit_code": 1,
+        "rows": 2880,
+        "mismatches": 33,
+        "max_error_counts": 1,
+        "rms_error_counts": 0.107043605
+      }
+    ]
+  },
+  "regression": {
+    "tests": 220,
+    "elapsed_s": 16.774,
+    "result": "OK",
+    "reports_checked": [
+      "docx",
+      "xlsx"
+    ],
+    "ui_topologies": [
+      "dc_single",
+      "dc_three",
+      "ac_single",
+      "ac_three"
+    ],
+    "routes": 24,
+    "new_ui": {
+      "power_quality": true,
+      "f9_gain_applied": true,
+      "instrument_import": true,
+      "inductance_applied": true,
+      "spice_library": true,
+      "project_reopened": true
+    },
+    "callback_errors": []
+  }
+}

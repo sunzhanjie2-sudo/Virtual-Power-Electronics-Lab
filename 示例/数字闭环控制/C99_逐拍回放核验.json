@@ -1,0 +1,37 @@
+{
+  "package": "HERIC_6kW_电流环_C99.zip",
+  "package_sha256": "7f87b330ff247c2dffdbbf3992451b44ae513c123b03e7663f38548d91487e22",
+  "compiler": "gcc.exe (tdm64-1) 5.1.0",
+  "flags": [
+    "-std=c99",
+    "-pedantic",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-ffp-contract=off"
+  ],
+  "scope": "F9 IINV 逐次中断，使用同一批 ADC 码、给定及同步电网前馈。",
+  "runs": [
+    {
+      "precision": "binary64",
+      "defines": [],
+      "exact_match_exit_code": 0,
+      "rows": 2880,
+      "mismatches": 0,
+      "max_error_counts": 0,
+      "rms_error_counts": 0
+    },
+    {
+      "precision": "binary32",
+      "defines": [
+        "-DPCS_REAL32"
+      ],
+      "exact_match_exit_code": 1,
+      "rows": 2880,
+      "mismatches": 21,
+      "max_error_counts": 1,
+      "rms_error_counts": 0.0853912564
+    }
+  ]
+}

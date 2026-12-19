@@ -1,0 +1,38 @@
+SAR multiplexed acquisition - IINV, ADC A, rank 3
+* Isolated test of this ADC pin: constant Thevenin drive and a shared hold capacitor.
+* ADJ uses the magnitude of the estimated preceding-voltage step; FULL uses one Vref.
+* All steps are translated to a 0 V previous sample. Input span and op-amp clipping are checked in the application.
+* Run and open View > SPICE Error Log. PREV and LAST are frames 31 and 32.
+* The pin starts at its target. Warm-up estimate for <0.001 LSB initial-state error: 32 frames.
+* The bench is capped at 512 frames; compare PREV and LAST and extend the transient for longer recovery.
+* App periodic prediction (LSB): ADJ=0.620976317 FULL=0.674051888
+.param QLSB=0.0008056640625 VADJ=3.0401544460082 VFULL=3.3
+.model MTRACK SW(Ron=500 Roff=1e15 Vt=0.5 Vh=0)
+.model MPRE SW(Ron=1m Roff=1e15 Vt=0.5 Vh=0)
+VRESET RESET 0 PULSE(0 1 2.7928125e-07 5.625e-10 5.625e-10 2.806875e-07 0.0001)
+VTRACK TRACK 0 PULSE(0 1 5.6221875e-07 5.625e-10 5.625e-10 1.9994375e-06 0.0001)
+VDRIVE_ADJ SOURCE_ADJ 0 {VADJ}
+RS_ADJ SOURCE_ADJ PIN_ADJ 100
+CPIN_ADJ PIN_ADJ 0 10n
+.ic V(HOLD_ADJ)=0 V(PIN_ADJ)={VADJ}
+CH_ADJ HOLD_ADJ 0 12p
+SMUX_ADJ PIN_ADJ HOLD_ADJ TRACK 0 MTRACK
+SPRE_ADJ HOLD_ADJ 0 RESET 0 MPRE
+.meas TRAN PINREAD_ADJ_PREV FIND V(HOLD_ADJ) AT=0.003002563625
+.meas TRAN ERR_ADJ_PREV PARAM abs(VADJ-PINREAD_ADJ_PREV)/QLSB
+.meas TRAN PINREAD_ADJ_LAST FIND V(HOLD_ADJ) AT=0.003102563625
+.meas TRAN ERR_ADJ_LAST PARAM abs(VADJ-PINREAD_ADJ_LAST)/QLSB
+VDRIVE_FULL SOURCE_FULL 0 {VFULL}
+RS_FULL SOURCE_FULL PIN_FULL 100
+CPIN_FULL PIN_FULL 0 10n
+.ic V(HOLD_FULL)=0 V(PIN_FULL)={VFULL}
+CH_FULL HOLD_FULL 0 12p
+SMUX_FULL PIN_FULL HOLD_FULL TRACK 0 MTRACK
+SPRE_FULL HOLD_FULL 0 RESET 0 MPRE
+.meas TRAN PINREAD_FULL_PREV FIND V(HOLD_FULL) AT=0.003002563625
+.meas TRAN ERR_FULL_PREV PARAM abs(VFULL-PINREAD_FULL_PREV)/QLSB
+.meas TRAN PINREAD_FULL_LAST FIND V(HOLD_FULL) AT=0.003102563625
+.meas TRAN ERR_FULL_LAST PARAM abs(VFULL-PINREAD_FULL_LAST)/QLSB
+.options plotwinsize=0 numdgt=15 trtol=1 reltol=1e-8 vntol=1e-11 abstol=1e-16 chgtol=1e-20
+.tran 0 0.003102719875 0 6.6666666666667e-07
+.end

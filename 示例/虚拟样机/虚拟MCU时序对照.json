@@ -1,0 +1,162 @@
+{
+  "format": "pcs-engineering-study-v1",
+  "project": "6kW虚拟MCU.json",
+  "cases": [
+    {
+      "name": "冷启动 → 运行 → 停机",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "cycle",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "冷启动 → 持续运行",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "电网失压 → 复位再启动",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "recovery",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "预充支路拒合",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "precharge",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "电池接触器拒合",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "battery",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "并网继电器拒合",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "grid",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "停机时并网触点粘连",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "weld",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "运行时 BMS 中断",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "bms",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "运行时辅助电源跌落",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "aux",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "运行时硬件 Trip",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "trip",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "母线采样中断",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "adc",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "电池限流 → 母线欠压",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "undervoltage",
+        "mcu": {}
+      }
+    },
+    {
+      "name": "6 kW 整流充电",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "mcu": {}
+      },
+      "power": {
+        "power_w": -6000,
+        "pv_power_w": 0
+      }
+    },
+    {
+      "name": "延迟 4.99 µs",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "mcu": {
+          "irq_delay": 4.99
+        }
+      }
+    },
+    {
+      "name": "延迟 5 µs",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "mcu": {
+          "irq_delay": 5
+        }
+      }
+    },
+    {
+      "name": "延迟 6 µs",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "mcu": {
+          "irq_delay": 6
+        }
+      }
+    },
+    {
+      "name": "预充 95% 对照",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "pre_pct": 95,
+        "mcu": {}
+      }
+    },
+    {
+      "name": "预充 90% 对照",
+      "kind": "prototype",
+      "settings": {
+        "scenario": "run",
+        "pre_pct": 90,
+        "mcu": {}
+      }
+    }
+  ]
+}

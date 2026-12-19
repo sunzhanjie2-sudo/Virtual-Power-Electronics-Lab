@@ -1,0 +1,7 @@
+* PCS fitted impedance, SI units; small signal at the recorded operating point
+* Measurement SHA256 df4d6c2016792eaf6e29840769501c7209750b84e79c45d1af330a0f79cdb15f
+.subckt PCS_MEASURED_L P N
+Rs P winding 0.08000000000000042
+Ls winding N 0.0005999999999999992 Rser=0
+Cp P N 7.000000000000011e-10
+.ends PCS_MEASURED_L

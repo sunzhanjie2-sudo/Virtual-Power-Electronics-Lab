@@ -1,0 +1,30 @@
+LTspice 24.1.9 for Windows
+Circuit: iinv_7200.net
+Start Time: Fri Nov 27 19:19:49 2026
+Options: method=gear reltol=.003
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = Gear
+reltol = 0.003
+Per .tran options, skipping operating point for transient analysis.
+Warning: Simulation tolerance relaxed to achieve convergence from 2.7218347723283246e-02 to 2.7218347723283347e-02 seconds.
+Total elapsed time: 2.169 seconds.
+
+Files loaded:
+iinv_7200.net
+standard.dio
+
+vbus_avg: AVG(V(DC_P))=418.701786557 FROM 0.04 TO 0.06
+vbus_pp: PP(V(DC_P))=21.1437988281 FROM 0.04 TO 0.06
+i_grid_l_rms: RMS(I(L2_L))=31.0283948226 FROM 0.04 TO 0.06
+p_pcs_l: AVG(V(GRID_L,GRID_N)*I(L2_L))=7134.72467013 FROM 0.04 TO 0.06
+p_pcc_l: AVG(V(GRID_L,GRID_N)*I(V_GRID_L))=7134.72467155 FROM 0.04 TO 0.06
+iinv_pk_neg: MIN(I(L1_L))=-46.3323097229 FROM 0.04 TO 0.06
+iinv_pk_pos: MAX(I(L1_L))=46.4898147583 FROM 0.04 TO 0.06
+i_pv1_avg: AVG(I(L_PV1))=3.38116025229 FROM 0.04 TO 0.06
+i_pv2_avg: AVG(I(L_PV2))=3.38979436521 FROM 0.04 TO 0.06
+pbat_avg: AVG(-V(BAT_P)*I(V_BAT))=5304.94965059 FROM 0.04 TO 0.06
+i_bdc1_avg: AVG(I(L_BDC1))=13.3047023201 FROM 0.04 TO 0.06
+i_bdc2_avg: AVG(I(L_BDC2))=13.2200441204 FROM 0.04 TO 0.06

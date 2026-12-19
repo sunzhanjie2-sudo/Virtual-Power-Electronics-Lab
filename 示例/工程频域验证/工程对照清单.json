@@ -1,0 +1,75 @@
+{
+  "format": "pcs-engineering-study-v1",
+  "project": "6kW_HERIC_谐波与扫频.json",
+  "cases": [
+    {
+      "name": "基波 PR",
+      "kind": "controller",
+      "control": {
+        "algorithm": "pr",
+        "grid_h5_pct": 4
+      }
+    },
+    {
+      "name": "基波加五次 PR",
+      "kind": "controller",
+      "control": {
+        "algorithm": "multi_pr",
+        "grid_h5_pct": 4
+      }
+    },
+    {
+      "name": "IINV 频响",
+      "kind": "fra",
+      "plane": "iinv"
+    },
+    {
+      "name": "IINV 目标 800 Hz",
+      "kind": "fra",
+      "plane": "iinv",
+      "tune": true,
+      "config": {
+        "target_hz": 800
+      }
+    },
+    {
+      "name": "桥侧电感复阻抗",
+      "kind": "magnetic",
+      "component": "ac_l1_uh"
+    },
+    {
+      "name": "两路 DAB 交错 180°",
+      "kind": "power",
+      "power": {
+        "battery_topology": 1,
+        "power_w": 6000,
+        "pv_power_w": 0,
+        "bus_v": 400,
+        "low_v": 200,
+        "dc_fs_khz": 50,
+        "dc_turns_ratio": 2,
+        "dab_leakage_uh": 50,
+        "phases": 2,
+        "bdc_interleave": 2,
+        "bdc_phase_step_deg": 180
+      }
+    },
+    {
+      "name": "两路 DAB 交错 90°",
+      "kind": "power",
+      "power": {
+        "battery_topology": 1,
+        "power_w": 6000,
+        "pv_power_w": 0,
+        "bus_v": 400,
+        "low_v": 200,
+        "dc_fs_khz": 50,
+        "dc_turns_ratio": 2,
+        "dab_leakage_uh": 50,
+        "phases": 2,
+        "bdc_interleave": 2,
+        "bdc_phase_step_deg": 90
+      }
+    }
+  ]
+}

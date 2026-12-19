@@ -1,0 +1,334 @@
+{
+  "project": "6kW_HERIC_C在环.json",
+  "project_file_sha256": "84084cd289aa997977af9a1ea221978ff04d3baf6356f601911ecf84a448467d",
+  "executable_sha256": "d611113dabb182fc6835dffd667c2ccab320be5cfb78390ba4f47ff108a922ed",
+  "input": "6 kW, 230 V, 50 Hz, 420 V DC, 4% grid-voltage fifth harmonic, 24 kHz sampling and switching",
+  "environment": {
+    "model": "switching",
+    "precision": 32,
+    "source_mohm": 250.0,
+    "path_mohm": 30.0,
+    "dead_ns": 250.0,
+    "grid_r_mohm": 80.0,
+    "grid_l_uh": 100.0,
+    "gain_pct": 0.0,
+    "offset_lsb": 0.0,
+    "noise_lsb": 0.25,
+    "jitter_us": 0.5,
+    "seed": 42
+  },
+  "final_cycle_integration_samples": 15360,
+  "c_define_ENABLE_FIFTH_0": {
+    "controller": {
+      "source": "基波与五次电流环.c",
+      "settings_algorithm": "multi_pr",
+      "precision_bits": 32,
+      "compiler": "gcc.exe 5.1.0",
+      "source_sha256": "b01a9a2c569f572f0a4b249131b00230d3c4c42e88f3e9e8439ccaffd8f0e553",
+      "settings_sha256": "02fc3d7e13d9d0096dcb2649cd10b2dede033d038a9f836ac1c097e879c36b28",
+      "executable_sha256": "7bd2b8b4eb81e0b4f6001bf9b7fecd164944abdd937b5c44c690e276f7f63a7d",
+      "abi": "pcs_current_step / 1"
+    },
+    "target_w": 6000.0,
+    "pcc_w": 6053.634055030138,
+    "i1_tracking_rms_a": 2.4846823208291697,
+    "i2_h5_rms_a": 1.8051832707949467,
+    "i2_thd_2_25_pct": 6.947456050861124,
+    "i2_rms_a": 26.211962082600067,
+    "total_pf": 0.9943210987072526,
+    "bus_pp_v": 6.932577747480821,
+    "adc_clipped": 0,
+    "limited": 6,
+    "native_isr_calls": 2880,
+    "pwm_applied": 2880,
+    "missed_samples": 0,
+    "sample_to_pwm_us": [
+      38.666666,
+      38.666667
+    ]
+  },
+  "c_define_ENABLE_FIFTH_1": {
+    "controller": {
+      "source": "添加五次补偿.c",
+      "settings_algorithm": "multi_pr",
+      "precision_bits": 32,
+      "compiler": "gcc.exe 5.1.0",
+      "source_sha256": "f2b37fccc3e9154b33da0f602d86cea1a3e3d469881f48bcabd3e60a63631762",
+      "settings_sha256": "02fc3d7e13d9d0096dcb2649cd10b2dede033d038a9f836ac1c097e879c36b28",
+      "executable_sha256": "feab56619370a3637dbdca5acd5e16b5fdb48689db0f69aeb31b63a636835c86",
+      "abi": "pcs_current_step / 1"
+    },
+    "target_w": 6000.0,
+    "pcc_w": 6066.570035070341,
+    "i1_tracking_rms_a": 1.7551211638139435,
+    "i2_h5_rms_a": 0.2132047865290325,
+    "i2_thd_2_25_pct": 1.1585669817717543,
+    "i2_rms_a": 26.14993843144273,
+    "total_pf": 0.9988081451264209,
+    "bus_pp_v": 7.071749970273629,
+    "adc_clipped": 0,
+    "limited": 7,
+    "native_isr_calls": 2880,
+    "pwm_applied": 2880,
+    "missed_samples": 0,
+    "sample_to_pwm_us": [
+      38.666666,
+      38.666667
+    ]
+  },
+  "improvement": {
+    "i2_h5_reduction_pct": 88.18929966954857,
+    "i2_thd_reduction_percentage_points": 5.78888906908937
+  },
+  "causality": {
+    "event_columns": [
+      "采样 / µs",
+      "就绪 / µs",
+      "ISR 完成 / µs",
+      "生效 / µs",
+      "ADC 码",
+      "比较计数",
+      "结果",
+      "错过首沿"
+    ],
+    "first_different_compare_1_based": 3,
+    "compare_pair": [
+      [
+        86.333333,
+        86.958333,
+        90.095848,
+        125.0,
+        2049,
+        68,
+        "已装载",
+        "否"
+      ],
+      [
+        86.333333,
+        86.958333,
+        90.095848,
+        125.0,
+        2049,
+        69,
+        "已装载",
+        "否"
+      ]
+    ],
+    "first_different_adc_1_based": 5,
+    "adc_pair": [
+      [
+        169.666667,
+        170.291667,
+        173.659903,
+        208.333333,
+        2042,
+        128,
+        "已装载",
+        "否"
+      ],
+      [
+        169.666667,
+        170.291667,
+        173.659903,
+        208.333333,
+        2043,
+        129,
+        "已装载",
+        "否"
+      ]
+    ]
+  },
+  "rectifier_minus_3kw": {
+    "controller": {
+      "source": "内置 pcs_current.c",
+      "settings_algorithm": "multi_pr",
+      "precision_bits": 32,
+      "compiler": "gcc.exe 5.1.0",
+      "source_sha256": "d184603f660eeefdbbd6a290a85e0c6f8871dea7f07407c56941bbcd22b83f15",
+      "settings_sha256": "02fc3d7e13d9d0096dcb2649cd10b2dede033d038a9f836ac1c097e879c36b28",
+      "executable_sha256": "8c2858170b0924e2cb86673d7f13f79768f25c21f0869f5c68f5fe84e2d5eca9",
+      "abi": "pcs_current_step / 1"
+    },
+    "target_w": -3000.0,
+    "pcc_w": -2923.9404002889587,
+    "i1_tracking_rms_a": 1.8262707629873496,
+    "i2_h5_rms_a": 0.19581738684915267,
+    "i2_thd_2_25_pct": 2.1964758728930587,
+    "i2_rms_a": 12.769069599025684,
+    "total_pf": -0.9991703282787326,
+    "bus_pp_v": 3.3855170293217043,
+    "adc_clipped": 0,
+    "limited": 0,
+    "native_isr_calls": 2880,
+    "pwm_applied": 2880,
+    "missed_samples": 0,
+    "sample_to_pwm_us": [
+      38.666666,
+      38.666667
+    ]
+  },
+  "isr_overrun_with_44us_added": {
+    "controller": {
+      "source": "内置 pcs_current.c",
+      "settings_algorithm": "multi_pr",
+      "precision_bits": 32,
+      "compiler": "gcc.exe 5.1.0",
+      "source_sha256": "d184603f660eeefdbbd6a290a85e0c6f8871dea7f07407c56941bbcd22b83f15",
+      "settings_sha256": "02fc3d7e13d9d0096dcb2649cd10b2dede033d038a9f836ac1c097e879c36b28",
+      "executable_sha256": "8c2858170b0924e2cb86673d7f13f79768f25c21f0869f5c68f5fe84e2d5eca9",
+      "abi": "pcs_current_step / 1"
+    },
+    "target_w": 6000.0,
+    "pcc_w": 6241.367339048499,
+    "i1_tracking_rms_a": 2.943173367870991,
+    "i2_h5_rms_a": 1.8866077374039032,
+    "i2_thd_2_25_pct": 7.039857224525897,
+    "i2_rms_a": 27.04538965634916,
+    "total_pf": 0.9930753233830718,
+    "bus_pp_v": 7.250946849314232,
+    "adc_clipped": 0,
+    "limited": 4,
+    "native_isr_calls": 1440,
+    "pwm_applied": 1440,
+    "missed_samples": 1440,
+    "sample_to_pwm_us": [
+      80.333333,
+      80.333334
+    ]
+  },
+  "builtin_switching_matches_custom_enabled_all_events": true,
+  "double_precision_F9_average": {
+    "compared_conversions": 2880,
+    "different_adc_or_pwm": 0,
+    "grid_w": 5994.387778485513
+  },
+  "release_checks": {
+    "built_in_uses_no_compiler": true,
+    "custom_source_compiled_locally": true,
+    "compiler_error_is_reported": true,
+    "unittest_passed": 235,
+    "unittest_skipped": 0,
+    "gui_errors": [],
+    "gui_executed_c_interrupts": 1200,
+    "gui": {
+      "executed_c_interrupts": 1200,
+      "switching_view": true,
+      "exported": true
+    },
+    "source_editor_and_recompilation": {
+      "executed_c_interrupts": 2880,
+      "switching_view": true,
+      "exported": true,
+      "custom_h5_rms": [
+        1.8051832707949467,
+        0.2132047865290325
+      ],
+      "compiler": "gcc.exe 5.1.0"
+    },
+    "word_and_xlsx_export_bytes": {
+      "split_bus.docx": 302624,
+      ".docx": 493979,
+      ".xlsx": 1747509
+    },
+    "ltspice_comparisons": 15
+  },
+  "dc_link": {
+    "bus_v": 420.0,
+    "bus_cap_uf": 2720.0,
+    "bus_esr_mohm": 20.0
+  },
+  "emulated_isr_runtime_us": [
+    3.000203,
+    3.499954
+  ],
+  "ltspice_reference": {
+    "solver": "LTspice 24.1.9 for Windows",
+    "file": "HERIC_母线与LCL交叉核验.cir",
+    "sha256": "ad1f8d3504575e934681bcbb9bee29079a4757924f0ac2305b50e5adf771ab2b",
+    "states_at_us": {
+      "0": 1,
+      "20": 0,
+      "45": -1,
+      "85": 0,
+      "102": 1
+    },
+    "columns": [
+      "bridge_current_A",
+      "grid_current_A",
+      "bus_terminal_V"
+    ],
+    "max_absolute_error": [
+      4.413291623706073e-06,
+      5.371291343259088e-06,
+      9.869046380117652e-08
+    ],
+    "samples": [
+      {
+        "time_us": 15,
+        "ltspice": [
+          10.0868090316,
+          0.652091796439,
+          419.789159066
+        ],
+        "f12": [
+          10.086809075907563,
+          0.652091723319881,
+          419.7891590659236
+        ]
+      },
+      {
+        "time_us": 35,
+        "ltspice": [
+          11.5442393721,
+          3.92577720707,
+          419.958653945
+        ],
+        "f12": [
+          11.544242501163977,
+          3.925777725906757,
+          419.95865392440504
+        ]
+      },
+      {
+        "time_us": 75,
+        "ltspice": [
+          -12.4251799763,
+          8.15714802485,
+          419.715218921
+        ],
+        "f12": [
+          -12.425175563008377,
+          8.15715219841308,
+          419.71521901969044
+        ]
+      },
+      {
+        "time_us": 96,
+        "ltspice": [
+          -16.2845923038,
+          2.17209300828,
+          419.899128568
+        ],
+        "f12": [
+          -16.284592022027027,
+          2.1720983795713433,
+          419.8991285660817
+        ]
+      },
+      {
+        "time_us": 120,
+        "ltspice": [
+          1.51166389302,
+          -7.58831770905,
+          419.911136233
+        ],
+        "f12": [
+          1.511661376102829,
+          -7.588313445638924,
+          419.9111362728498
+        ]
+      }
+    ]
+  },
+  "scope": "Single-phase differential HERIC current control with ideal grid phase and a bidirectional Thevenin source. No bench measurements."
+}

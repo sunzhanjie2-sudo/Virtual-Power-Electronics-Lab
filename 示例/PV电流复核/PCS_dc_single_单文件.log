@@ -1,0 +1,44 @@
+LTspice 24.1.9 for Windows
+Circuit: PCS_dc_single_单文件.net
+Start Time: Fri Nov 27 20:35:03 2026
+Options: method=gear reltol=.003
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = Gear
+reltol = 0.003
+Per .tran options, skipping operating point for transient analysis.
+Warning: Simulation tolerance relaxed to achieve convergence from 1.2781098467548610e-02 to 1.2781098467548711e-02 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 2.2781103737858320e-02 to 2.2781103737858421e-02 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 4.6863431248581944e-02 to 4.6863431248582041e-02 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 4.7592118945441582e-02 to 4.7592118945441679e-02 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 5.2781113054097724e-02 to 5.2781113054097821e-02 seconds.
+Total elapsed time: 9.365 seconds.
+
+Files loaded:
+PCS_dc_single_单文件.net
+standard.dio
+
+vbus_avg: AVG(V(DC_P))=420.58367631 FROM 0.04 TO 0.06
+vbus_pp: PP(V(DC_P))=16.6732788086 FROM 0.04 TO 0.06
+i_pv1_avg: AVG(I(L_PV1))=3.33461596183 FROM 0.04 TO 0.06
+i_lpv1_pp: PP(I(L_PV1))=3.6282556057 FROM 0.04 TO 0.06
+i_str1_avg: AVG(-I(V_PV1))=3.33467105287 FROM 0.04 TO 0.06
+i_str1_pp: PP(-I(V_PV1))=0.0319652220607 FROM 0.04 TO 0.06
+v_pv1_avg: AVG(V(PV1_P))=299.861133323 FROM 0.04 TO 0.06
+i_cin1_rms: RMS(I(C_IN1))=0.994946240569 FROM 0.04 TO 0.06
+i_pv2_avg: AVG(I(L_PV2))=3.33471577566 FROM 0.04 TO 0.06
+i_lpv2_pp: PP(I(L_PV2))=3.6239413023 FROM 0.04 TO 0.06
+i_str2_avg: AVG(-I(V_PV2))=3.33484639857 FROM 0.04 TO 0.06
+i_str2_pp: PP(-I(V_PV2))=0.0321967601776 FROM 0.04 TO 0.06
+v_pv2_avg: AVG(V(PV2_P))=299.844808904 FROM 0.04 TO 0.06
+i_cin2_rms: RMS(I(C_IN2))=0.995032723486 FROM 0.04 TO 0.06
+pbat_avg: AVG(-V(BAT_P)*I(V_BAT))=4088.96656291 FROM 0.04 TO 0.06
+i_bdc1_avg: AVG(I(L_BDC1))=10.230442291 FROM 0.04 TO 0.06
+i_bdc2_avg: AVG(I(L_BDC2))=10.214389706 FROM 0.04 TO 0.06
+i_grid_l_rms: RMS(I(L2_L))=25.9075248147 FROM 0.04 TO 0.06
+p_pcs_l: AVG(V(GRID_L,GRID_N)*I(L2_L))=5956.88358514 FROM 0.04 TO 0.06
+p_pcc_l: AVG(V(GRID_L,GRID_N)*I(V_GRID_L))=5956.88358563 FROM 0.04 TO 0.06
+iinv_pk_neg: MIN(I(L1_L))=-38.9377670288 FROM 0.04 TO 0.06
+iinv_pk_pos: MAX(I(L1_L))=39.3991012573 FROM 0.04 TO 0.06

@@ -1,0 +1,87 @@
+﻿主功率和采样保护计算器　｜　LTspice 联合仿真测量记录
+
+LTspice 24.1.9 for Windows　　工况为 6 kW、50 Hz　　常规测量窗为 40–60 ms
+SRC 按物理单位 V 或 A 记录，ADC 为引脚电压 V，CODE 为无符号码，READ 为反算 V 或 A。
+电池支路放电为正。ALARM 为带回差的采样码比较结果，取值 0 或 1。
+
+HERIC_逆变_母线与电流.asc
+共 41 项测量，3 个时间步局部放宽求解容差。
+vbus_avg: AVG(V(DC_P))=420.601514663 FROM 0.04 TO 0.06
+p_pcs_l: AVG(V(GRID_L,GRID_N)*I(L2_L))=5956.67765434 FROM 0.04 TO 0.06
+src_vbus_avg: AVG(V(DC_P))=420.601514663 FROM 0.04 TO 0.06
+adc_vbus_avg: AVG(V(ADC_VBUS))=2.70150100975 FROM 0.04 TO 0.06
+code_vbus_min: MIN(V(CODE_VBUS))=3328 FROM 0.04 TO 0.06
+code_vbus_max: MAX(V(CODE_VBUS))=3377 FROM 0.04 TO 0.06
+read_vbus_avg: AVG(V(READ_VBUS))=420.595312501 FROM 0.04 TO 0.06
+alarm_vbus_max: MAX(V(ALARM_VBUS))=0 FROM 0.04 TO 0.06
+src_iinv_avg: AVG(I(L1_L))=0.00503245738727 FROM 0.04 TO 0.06
+adc_iinv_avg: AVG(V(ADC_IINV))=1.65003900931 FROM 0.04 TO 0.06
+code_iinv_min: MIN(V(CODE_IINV))=661 FROM 0.04 TO 0.06
+code_iinv_max: MAX(V(CODE_IINV))=3421 FROM 0.04 TO 0.06
+read_iinv_avg: AVG(V(READ_IINV))=-0.000870278322383 FROM 0.04 TO 0.06
+alarm_iinv_max: MAX(V(ALARM_IINV))=0 FROM 0.04 TO 0.06
+src_ib1_avg: AVG(I(L_PV1))=3.33494923276 FROM 0.04 TO 0.06
+adc_ib1_avg: AVG(V(ADC_IB1))=1.78665753946 FROM 0.04 TO 0.06
+code_ib1_min: MIN(V(CODE_IB1))=2212 FROM 0.04 TO 0.06
+code_ib1_max: MAX(V(CODE_IB1))=2223 FROM 0.04 TO 0.06
+read_ib1_avg: AVG(V(READ_IB1))=3.32680311441 FROM 0.04 TO 0.06
+alarm_ib1_max: MAX(V(ALARM_IB1))=0 FROM 0.04 TO 0.06
+
+HERIC_整流_电池充电.asc
+共 41 项测量，0 个时间步局部放宽求解容差。
+vbus_avg: AVG(V(DC_P))=423.065045311 FROM 0.04 TO 0.06
+p_pcs_l: AVG(V(GRID_L,GRID_N)*I(L2_L))=-5996.20290164 FROM 0.04 TO 0.06
+src_ibat_avg: AVG(-I(V_BAT))=-29.3675741654 FROM 0.04 TO 0.06
+adc_ibat_avg: AVG(V(ADC_IBAT))=0.915790508719 FROM 0.04 TO 0.06
+code_ibat_min: MIN(V(CODE_IBAT))=895 FROM 0.04 TO 0.06
+code_ibat_max: MAX(V(CODE_IBAT))=1475 FROM 0.04 TO 0.06
+read_ibat_avg: AVG(V(READ_IBAT))=-29.3659554011 FROM 0.04 TO 0.06
+alarm_ibat_max: MAX(V(ALARM_IBAT))=0 FROM 0.04 TO 0.06
+src_vbus_avg: AVG(V(DC_P))=423.065045311 FROM 0.04 TO 0.06
+adc_vbus_avg: AVG(V(ADC_VBUS))=2.70766009613 FROM 0.04 TO 0.06
+code_vbus_min: MIN(V(CODE_VBUS))=3335 FROM 0.04 TO 0.06
+code_vbus_max: MAX(V(CODE_VBUS))=3387 FROM 0.04 TO 0.06
+read_vbus_avg: AVG(V(READ_VBUS))=423.067089806 FROM 0.04 TO 0.06
+alarm_vbus_max: MAX(V(ALARM_VBUS))=0 FROM 0.04 TO 0.06
+src_vg_avg: AVG(V(GRID_L,GRID_N))=-3.39079574572e-09 FROM 0.04 TO 0.06
+adc_vg_avg: AVG(V(ADC_VG))=1.64999834975 FROM 0.04 TO 0.06
+code_vg_min: MIN(V(CODE_VG))=886 FROM 0.04 TO 0.06
+code_vg_max: MAX(V(CODE_VG))=3210 FROM 0.04 TO 0.06
+read_vg_avg: AVG(V(READ_VG))=6.01986793786e-07 FROM 0.04 TO 0.06
+alarm_vg_max: MAX(V(ALARM_VG))=0 FROM 0.04 TO 0.06
+
+独立校核
+200 V 单端分压，两个 100 kΩ 高侧电阻串联，下臂 1 kΩ。3.3 V 参考，12 bit。
+手算分压 0.995024876 V，LTspice 引脚 0.995024860 V，均为 1235 码。
+VBUS 保持电容电压独立量化　200 个样本，0 个码不一致。
+IINV 保持电容电压独立量化　200 个样本，0 个码不一致。
+IB1 保持电容电压独立量化　200 个样本，0 个码不一致。
+
+步长复核
+最大步长从 0.556 µs 减至 0.278 µs，电路、时钟相位、初值和测量窗相同。
+默认步长　母线真值均值 420.601515 V，反算均值 420.595313 V，Boost 第一路 2212–2223 码。
+半步长　母线真值均值 420.685755 V，反算均值 420.696826 V，Boost 第一路 2212–2223 码。
+
+原生瞬态回归
+每个工况均从导出的 ASC 生成网表，运行瞬态并核对全部预期测量项。
+
+单相逆变常用三路　41 项测量，3 个局部容差提示。
+单相整流与充电　41 项测量，0 个局部容差提示。
+三相平衡桥与半母线　54 项测量，13 个局部容差提示。
+独立电池分压算例　12 项测量，0 个局部容差提示。
+Boost 反馈电容 0.05 nF　41 项测量，2 个局部容差提示。
+同一 L1 上两个不同阻值的分流器　37 项测量，5 个局部容差提示。
+独立 PV 内嵌模型与霍尔　21 项测量，0 个局部容差提示。
+逆变电流上下限越限　29 项测量，5 个局部容差提示。
+CLLC 隔离电池　21 项测量，4 个局部容差提示。
+DAB 隔离电池　33 项测量，12 个局部容差提示。
+交流耦合三相的浮地分压　40 项测量，15 个局部容差提示。
+原有纯功率模式　23 项测量，3 个局部容差提示。
+直流耦合单相全选　99 项测量，0 个局部容差提示。
+直流耦合三相全选　115 项测量，0 个局部容差提示。
+交流耦合单相全选　63 项测量，0 个局部容差提示。
+交流耦合三相全选　79 项测量，3 个局部容差提示。
+独立 H4 全选　20 项测量，0 个局部容差提示。
+电池 PCS 全选　23 项测量，0 个局部容差提示。
+独立 HERIC 全选　20 项测量，5 个局部容差提示。
+逆变示例最大步长减半　41 项测量，4 个局部容差提示。

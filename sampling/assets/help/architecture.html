@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件功能架构 · 虚拟电力电子实验室</title>
+<style>
+html {background:#eef2f6; color:#152332}
+body {margin:0; font:16px/1.78 Cambria,"SimSun","Songti SC",serif}
+.book {max-width:940px; margin:0 auto; padding:14px}
+.page {background:#fff; padding:22px 29px; margin-bottom:14px; border:1px solid #d7e1ed}
+.cover {border-top:5px solid #173757}
+h1,h2,h3,.series,.sub,.caption,.note,.back,th,a,b,code {font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+h1,h2,h3 {color:#102033; line-height:1.42; font-weight:700}
+h1 {font-size:34px; margin:4px 0}
+h2 {font-size:24px; margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid #c5d3e2}
+h3 {font-size:17px; margin:18px 0 5px}
+.series {font-size:13px; color:#386389; font-weight:700; letter-spacing:1px}
+.sub {font-size:18px; color:#42617c; margin:0 0 17px}
+p {margin:8px 0 10px}
+b {color:#122f4b; font-size:15px}
+a {color:#145eac; text-decoration:none; font-size:14px}
+a:hover {text-decoration:underline}
+table {width:100%; border-collapse:collapse; margin:6px 0 15px; font-size:15px; line-height:1.65}
+td,th {border:1px solid #cfdae6; padding:7px 10px; text-align:left; vertical-align:top}
+th {background:#e5ebf2; color:#1d3651; font-size:14px}
+td:first-child {width:24%}
+.toc td {width:50%; padding:10px}
+.caption {color:#4b617b; margin:17px 0 4px; font-size:13px}
+.note {background:#eef5fc; border-left:3px solid #346fa7; color:#214566; padding:10px 14px; margin:13px 0; font-size:14px}
+.equation {background:#f5f7fa; color:#182e4a; font-family:Cambria,SimSun,serif; padding:9px 13px; margin:10px 0}
+.back {margin-top:13px; color:#58728e; font-size:13px; text-align:right}
+code {font-size:14px; color:#144c81}
+.map {margin:14px 0 20px; break-inside:avoid}
+.map svg {display:block; width:100%; height:auto; border:1px solid #cfdae6}
+.map svg a:hover, .map svg a:focus {filter:drop-shadow(0 2px 3px #66849e); text-decoration:none}
+@page {size:A4; margin:20mm 19mm; @bottom-center { content:counter(page) }}
+@media print {html {background:#fff} .book {padding:0} .page {padding:0; border:0; break-before:page} .cover {break-before:auto} .back {display:none} tr, .note, .equation {break-inside:avoid} h2,h3,.caption {break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="book">
+<div class="page cover" id="top">
+<div class="series">虚拟电力电子实验室　 /　 工作台手册　 02</div>
+<h1>软件功能架构</h1>
+<div class="sub">功率级、采样保护和数字控制之间的数据关系</div>
+<p>从要解决的工程问题进入第 2 章，或按第 1 章的信号方向阅读。每个模块列出输入、判断依据和后续需要重新计算的对象。</p>
+<p class="caption">2026 年 12 月修订　　适用版本 v0.10.1　　离线阅读</p>
+<h3 id="contents">目录</h3>
+<table class="toc">
+<tr><td><a href="#overview">1　工作台全图</a></td>
+<td><a href="#paths">2　按问题选择入口</a></td></tr>
+<tr><td><a href="#power">3　主功率与母线耦合</a></td>
+<td><a href="#analog">4　模拟采样与专项检测</a></td></tr>
+<tr><td><a href="#timing">5　MCU、扫描和工况联检</a></td>
+<td><a href="#control">6　数字控制与 C 闭环</a></td></tr>
+<tr><td><a href="#lab">7　扫频与磁件实测</a></td>
+<td><a href="#data">8　数据边界、交付与版本</a></td></tr>
+</table>
+</div>
+<div class="page">
+<h2 id="overview">1　工作台全图</h2>
+<p>默认 6 kW 工程从「PCS 实验台」开始。左侧电源、主电路、事件表和右侧示波器共享一次整机 C 仿真记录。单击测点看波形，双击改参数，右键在游标时刻操作。F5 打开试验详情，Ctrl+Home 返回仿真台。</p>
+<h3>从一根导线核对整机模型</h3><p>按 Ctrl+G 打开「电路模型与接线」。同一工程的主功率参数先生成有方向的引脚连接表，包含器件位号、类型、端子、标称值、绕组电阻、磁耦合及测点。电路模型窗口按此表绘制器件并校核连接。总览保留预充和继电器等运行状态，引用相同的支路配置。图纸平移或缩放不会改变电气连接。</p>
+<p>单相 HERIC 的 C 模型从接线提取并联电感、母线和 LCL 参数，再按既有状态方程和固件时序求解。从引脚直接生成的 LTspice CIR 包含自身的激励和模型。ASC 导出时逐脚比较图纸连接与模型，识别断线、短接、引脚接反与标签冲突。联合仿真的取样电阻按实际插入位置拆分网络。</p>
+<p>工程生成的连接表保留采样代号、测量方向、MCU 分配和功率模型 SHA-256。可用同一编号核对整机记录、网表和图纸。编号覆盖主功率参数、接线及测点定义，采样配置和固件须另行核对。引脚一致只说明图纸表达了预定接线，不能由此推断开关应力、保护时序或收敛精度。</p>
+<p><strong>模型适用范围。</strong>当前支持在九种既有拓扑内修改器件和可选支路。双 DSP 整机 C 仿真覆盖直流耦合、单相 HERIC、同步 Buck/Boost。开关级 CIR 采用独立的门极激励，电池和并网触点按闭合处理，EPS 断开。整机启动、预充与保护时序请到实验台验证。带采样电路时使用「功率与采样」ASC。</p>
+<h3>整机求解与示波器</h3><p>双 DSP 用 C 代码更新比较寄存器。装载值 D 转成 m = 2D − 1，以 |m| 决定 HERIC 有功脉宽，以 m 的符号决定极性。其余区间按旁路、死区或封锁通路积分。BDC 各相和两路 Boost 分别保留电流状态，按通断向同一母线交换能量。PWM 边沿、ADC 锁存、ISR 写回、装载和驱动传播都会切分时间步，正常开关时最大步长 2 µs。</p><p>器件测点按实际相数连接。各路电感电流从对应的 C 积分状态读取。驱动逻辑从延时、死区和封锁之后的开关状态解码。母线电容电流由电荷增量与步长相除得到，内核为每个总览区间保存电流极值和时间加权均方值。</p><p>总览同时保留瞬时值和各时间段的极值。双 DSP 示波器在 500 µs/div 及更短时基自动载入开关事件。内置固件每 50 ms 保存一次求解状态，放大时从邻近状态复算，自编固件从启动时刻复算。程序逐点核对复算结果与原整机记录。核对通过后，当前窗口内的波形、游标、测量和 CSV 共用同一时间轴。</p>
+<h3>分辨逆变电感电流与并网电流</h3><p>单相 HERIC 双 DSP 的整机 C 模型独立求解 L1 电流、Cf 电压和 L2 电流。绕组总电阻均分，Cf 与 Rd 串联接在两电感的中点 X。取从桥向电网和从 X 指向 INV_N 为正，iCf = iL1 − iL2，uX = uCf + Rd × iCf。EPS 断开。触点闭合且电网有电时，即使逆变桥未使能，仍计算网侧对电容的充放电。</p><p>RSH_INV、IINV 调理、ADC、过流保护和驱动死区方向都使用 L1 电流。桥端功率回到直流母线计算。L2 电流与电网电压计算并网功率。周期表按积分步累计电流平方和功率。示波器每 100 µs 记录一次，拓扑、信号库和波形导出共享相同的时间戳。测点来自逐开关求解。器件级换流和过压需单独验证。</p><h3>从总图追踪 BDC 电流</h3><p>总图上方放置主功率电路，右下按六组展开 23 路采样与保护，左下展开双 DSP、PWM、驱动和继电器。沿电池支路电流 IBAT 进入调理与锁存，读取 ADC 码和工程量。主 DSP 计算比较值，PWM 计数器装载，再经驱动回到电池桥。辅助 DSP 的许可、核间消息和硬件 Trip 分路显示。</p><p>各图页共用一份整机记录和一套示波器接线。切换层级只改变视图。元件值或驱动时序改变时，后台重新求解。默认双 DSP 工况记录 154 个观测量，其中 9 路有完整的五级采样记录，其余 14 个电路用于设计计算。保护封锁会撤销等待生效的驱动指令。死区按各相电流判定续流路径，整机记录间隔为 100 µs。</p><h3>实验台的数据从哪里来</h3><p>电池、光伏和电网的动作按时刻进入事件表。C 模型求出功率级、调理电路、ADC 与双 DSP 的时序。电路端子和 CH1 至 CH8 读取同一记录，D0 至 D15 显示逻辑状态。保持或单次触发后，示波器继续引用这次记录。设备加入新动作重算时，已保持的波形仍可测量。点「跟随」重新对齐。</p><p>双 DSP 整机按开关事件积分。修改输入会重新求解并按仿真时间回放。总览每 100 µs 记录一次，最高 10 kS/s。降低采样率会跳过部分记录，短脉冲可能漏检。触发源选 CH 时使用探头处理后的读数，选信号名时用原始记录。探头不加载电路。按 Ctrl+D 查看逐帧 ADC 和 PWM 时刻，双击同一段波形查看开关纹波。</p>
+<p>整机支持直流耦合单相 HERIC 与同步 Buck/Boost。其他组合从「独立开关工况」进入独立功率分析。「采样架构」用于设计测量通道和引脚。点采样架构中的器件进入功率级，点彩色测点进入模拟通道，点芯片进入引脚配置。</p>
+<p><b>读图方法。</b> 在浏览器中，点图中节点可阅读相应章节。在软件中按 F3 打开交互图，单击节点看说明，双击进入功能。选中采样节点后可在图下方指定测点。</p>
+<div class="map"><div class="caption">图 1-1　从工程工况到采样校核与控制验证</div>
+<!-- map:flow -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 646" width="1240" height="646" role="group" aria-label="设计流程图" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<title>虚拟电力电子实验室 · 设计流程图</title>
+<rect x="0" y="0" width="1240" height="646" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1240" height="58" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="7" height="58" rx="0" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="32" y="35.46" fill="#155fba" font-size="19" font-weight="700" text-anchor="start">01</text>
+<text x="78" y="36.82" fill="#122f49" font-size="23" font-weight="700" text-anchor="start">设计流程图</text>
+<text x="229" y="35.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">从功率工况到采样、控制与交付</text>
+<polyline points="850,29 893,29" fill="none" stroke="#66849e" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="900,29 890,24 890,34" fill="#66849e" stroke="none" stroke-width="0"/>
+<text x="911" y="34.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">设计与校核</text>
+<polyline points="1040,29 1083,29" fill="none" stroke="#b45718" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="1090,29 1080,24 1080,34" fill="#b45718" stroke="none" stroke-width="0"/>
+<text x="1101" y="34.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">修正或回填</text>
+<polyline points="0,58 1240,58" fill="none" stroke="#dbe5ed" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="276,120 348,120" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="348,120 337,115 337,125" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="584,120 656,120" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="656,120 645,115 645,125" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="892,120 964,120" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="964,120 953,115 953,125" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="1082,163 1082,221" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1082,221 1087,210 1077,210" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="964,264 892,264" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="892,264 903,269 903,259" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="774,163 774,221" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="774,221 779,210 769,210" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="782" y="180" width="46" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="805" y="197.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">电路</text>
+<polyline points="466,163 466,221" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="466,221 471,210 461,210" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="584,264 656,264" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="656,264 645,259 645,269" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="597" y="233" width="46" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="620" y="250.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">极值</text>
+<polyline points="158,221 158,192 396,192 396,163" fill="none" stroke="#b45718" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="396,163 391,174 401,174" fill="#b45718" stroke="none" stroke-width="0"/>
+<rect x="254" y="180" width="46" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="277" y="197.1" fill="#b45718" font-size="15" font-weight="700" text-anchor="middle">回填</text>
+<polyline points="774,307 774,352" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="774,352 779,341 769,341" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="888,408 964,408" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="964,408 953,403 953,413" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="911" y="377" width="30" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="926" y="394.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">否</text>
+<polyline points="1082,365 1082,336 850,336 850,307" fill="none" stroke="#b45718" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="850,307 845,318 855,318" fill="#b45718" stroke="none" stroke-width="0"/>
+<rect x="927" y="324" width="78" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="966" y="341.1" fill="#b45718" font-size="15" font-weight="700" text-anchor="middle">重新联检</text>
+<polyline points="660,408 584,408" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="584,408 595,413 595,403" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="583" y="377" width="78" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="622" y="394.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">可选 *</text>
+<polyline points="348,389 276,389" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="276,389 287,394 287,384" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="289" y="359" width="46" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="312" y="376.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">时延</text>
+<polyline points="276,431 348,431" fill="none" stroke="#b45718" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="348,431 337,426 337,436" fill="#b45718" stroke="none" stroke-width="0"/>
+<rect x="289" y="437" width="46" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="312" y="454.1" fill="#b45718" font-size="15" font-weight="700" text-anchor="middle">增益</text>
+<polyline points="466,451 466,481 158,481 158,509" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="158,509 163,498 153,498" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="273" y="469" width="78" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="312" y="486.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">控制验证</text>
+<polyline points="774,464 774,509" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="774,509 779,498 769,498" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="783" y="472" width="30" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="798" y="489.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">是</text>
+<polyline points="964,552 892,552" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="892,552 903,557 903,547" fill="#66849e" stroke="none" stroke-width="0"/>
+<rect x="905" y="521" width="46" height="24" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<text x="928" y="538.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="middle">对照</text>
+<polyline points="656,552 584,552" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="584,552 595,557 595,547" fill="#66849e" stroke="none" stroke-width="0"/>
+<polyline points="276,552 348,552" fill="none" stroke="#66849e" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="348,552 337,547 337,557" fill="#66849e" stroke="none" stroke-width="0"/>
+<a href="#data"><title>从系统画布新建工程、打开 JSON 或载入示例副本。确认工程名称后再选择功率拓扑。</title>
+<rect x="40" y="80" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="40" y="77" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="41" y="85" width="5" height="70" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="56" y="111.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">建立工程</text>
+<text x="56" y="141.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">新建 · 示例 · 已有工程</text>
+</a>
+<a href="#power"><title>选择直流或交流耦合、相数和器件。核对端口功率方向、公共母线和工作点。</title>
+<rect x="348" y="80" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="348" y="77" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="349" y="85" width="5" height="70" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="364" y="111.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">主功率计算</text>
+<text x="364" y="141.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">拓扑 · 功率 · 开关频率</text>
+</a>
+<a href="#analog"><title>选择当前工程的测点。核对信号方向、模拟量程、偏置、噪声与保护阈值。</title>
+<rect x="656" y="80" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="656" y="77" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="657" y="85" width="5" height="70" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="672" y="111.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">采样与保护</text>
+<text x="672" y="141.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">测点 · 调理 · 保护门限</text>
+</a>
+<a href="#timing"><title>将测点绑定到主、辅 MCU 的物理引脚，检查引脚冲突与 ADC 位数、参考电压。</title>
+<rect x="964" y="80" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="964" y="77" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="965" y="85" width="5" height="70" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="980" y="111.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">主辅 MCU 配置</text>
+<text x="980" y="141.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">引脚复用 · ADC 规格</text>
+</a>
+<a href="#timing"><title>按 MCU 和 ADC 检查扫描顺序、残差、结果就绪时间与帧预算。改变采集窗后应重算整帧。</title>
+<rect x="964" y="224" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="964" y="221" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="965" y="229" width="5" height="70" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="980" y="255.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">ADC 扫描与时序</text>
+<text x="980" y="285.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">采集窗 · 帧余量 · 首样</text>
+<rect x="1158" y="237" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="1174" y="253.76" fill="#096e8e" font-size="14" font-weight="700" text-anchor="middle">F7</text>
+</a>
+<a href="#timing"><title>汇总功率工况和采样电路。检查量程、门限码距与首样残差，补齐缺少的温度等工况。</title>
+<rect x="656" y="224" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="656" y="221" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="657" y="229" width="5" height="70" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="672" y="255.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">工况与采样联检</text>
+<text x="672" y="285.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">量程 · 门限码距 · 首样</text>
+<rect x="850" y="237" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="866" y="253.76" fill="#027664" font-size="14" font-weight="700" text-anchor="middle">F8</text>
+</a>
+<a href="#power"><title>在主功率拓扑上选择要观察的波形。用电压、电流极值检查量程，另查损耗和温度边界。</title>
+<rect x="348" y="224" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="348" y="221" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="349" y="229" width="5" height="70" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="364" y="255.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">波形与损耗</text>
+<text x="364" y="285.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">电压电流极值 · 纹波</text>
+</a>
+<a href="#lab"><title>导入复阻抗，结合实测频段选取等效电感。确认回填后重新核对功率波形与采样范围。</title>
+<rect x="40" y="224" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="40" y="221" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="41" y="229" width="5" height="70" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="56" y="255.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">磁件实测</text>
+<text x="56" y="285.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">阻抗拟合 · 电感回填</text>
+<rect x="227" y="237" width="39" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="246.5" y="253.76" fill="#155fba" font-size="14" font-weight="700" text-anchor="middle">F11</text>
+</a>
+<a href="#timing"><title>由工程师结合设计指标判断。修正未通过项并补齐缺失工况，通过后按需继续验证。</title>
+<polygon points="774,352 888,408 774,464 660,408" fill="#e8f7f3" stroke="#027664" stroke-width="2"/>
+<text x="774" y="414.46" fill="#027664" font-size="19" font-weight="700" text-anchor="middle">满足要求？</text>
+</a>
+<a href="#timing"><title>从联检双击相应测点，调整模拟前端或采集窗。采用后返回联检，必要时重新检查 F7。</title>
+<rect x="964" y="368" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="964" y="365" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="965" y="373" width="5" height="70" rx="2" fill="#b45718" stroke="none" stroke-width="0"/>
+<text x="980" y="399.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">修正参数</text>
+<text x="980" y="429.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">定位测点 · 修改 · 重算</text>
+</a>
+<a href="#control"><title>在单相 HERIC 下比较控制器方案，检查采样至 PWM 生效的时延、跟踪误差与限幅。</title>
+<rect x="348" y="368" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="348" y="365" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="349" y="373" width="5" height="70" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="364" y="399.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">数字控制 *</text>
+<text x="364" y="429.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">采样中断 · PWM 更新</text>
+<rect x="542" y="381" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="558" y="397.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F9</text>
+</a>
+<a href="#lab"><title>导入扫频曲线并检查交越。仅在适用的单相控制器下将增益作为候选回写，再跑闭环。</title>
+<rect x="40" y="368" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="40" y="365" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="41" y="373" width="5" height="70" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="56" y="399.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">扫频与补偿</text>
+<text x="56" y="429.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">频响 · 交越 · 稳定裕量</text>
+<rect x="227" y="381" width="39" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="246.5" y="397.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F10</text>
+</a>
+<a href="#control"><title>用工程的采样与功率参数运行可信的本地 C 控制器，核对 ADC 码、比较值与生效时刻。</title>
+<rect x="40" y="512" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="40" y="509" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="41" y="517" width="5" height="70" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="56" y="543.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">C 代码闭环 *</text>
+<text x="56" y="573.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">逐拍回放 · 跟踪误差</text>
+<rect x="227" y="525" width="39" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="246.5" y="541.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F12</text>
+</a>
+<a href="#power"><title>从主功率页导出纯功率或联合仿真原理图。在 LTspice 中运行，按相同工况对照波形。</title>
+<rect x="964" y="512" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="964" y="509" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="965" y="517" width="5" height="70" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="980" y="543.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">LTspice 仿真</text>
+<text x="980" y="573.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">纯功率 · 功率与采样</text>
+</a>
+<a href="#data"><title>对照测点极性、工况和时间窗，记录假设与未验证项。需要时返回联检或补做独立仿真。</title>
+<rect x="656" y="512" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="656" y="509" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="657" y="517" width="5" height="70" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="672" y="543.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">结果复核</text>
+<text x="672" y="573.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">同工况 · 同方向 · 同窗口</text>
+</a>
+<a href="#data"><title>保存工程 JSON，在主窗口右上角导出所需的报告。扫频、C 源码和仿真记录需另存。</title>
+<rect x="348" y="512" width="236" height="86" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="348" y="509" width="236" height="86" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="349" y="517" width="5" height="70" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="364" y="543.8" fill="#122f49" font-size="20" font-weight="700" text-anchor="start">报告与归档</text>
+<text x="364" y="573.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">工程 JSON · Word · Excel</text>
+</a>
+<text x="32" y="627.1" fill="#475f76" font-size="15" font-weight="400" text-anchor="start">* 单相 HERIC 可选控制验证　 ·　箭头表示设计顺序或复核关系</text>
+<text x="1208" y="627.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="end">PCS   /   虚拟电力电子实验室</text>
+</svg>
+<!-- /map -->
+</div>
+<p>先沿实线走到 F8。功率波形提供电压、电流极值，测点电路决定量程和阈值，F7 提供扫描时序。结合设计指标人工判断是否满足要求。若需修改，沿橙色虚线返回，采用新参数后重新计算。F10、F11 和 LTspice 可按需开展，图中连线不代表自动执行或自动写回。</p>
+<div class="map"><div class="caption">图 1-2　工作台功能分组与各模块入口</div>
+<!-- map:tree -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 646" width="1240" height="646" role="group" aria-label="软件功能树" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<title>虚拟电力电子实验室 · 软件功能树</title>
+<rect x="0" y="0" width="1240" height="646" rx="0" fill="#f6f9fc" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1240" height="58" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="7" height="58" rx="0" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="32" y="35.46" fill="#155fba" font-size="19" font-weight="700" text-anchor="start">02</text>
+<text x="78" y="36.82" fill="#122f49" font-size="23" font-weight="700" text-anchor="start">软件功能树</text>
+<text x="229" y="35.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="start">模块归属与功能入口</text>
+<text x="1208" y="34.44" fill="#475f76" font-size="16" font-weight="400" text-anchor="end">5 个功能组　 /　 26 个功能入口</text>
+<polyline points="0,58 1240,58" fill="none" stroke="#dbe5ed" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="620,140 620,168 136,168 136,197" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,253 32,287 45,287" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,253 32,342 45,342" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,253 32,397 45,397" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,253 32,452 45,452" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="32,253 32,507 45,507" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="620,140 620,168 378,168 378,197" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="274,253 274,287 287,287" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="274,253 274,342 287,342" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="274,253 274,397 287,397" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="274,253 274,452 287,452" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="274,253 274,507 287,507" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="620,140 620,168 620,168 620,197" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516,253 516,287 529,287" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516,253 516,342 529,342" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516,253 516,397 529,397" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516,253 516,452 529,452" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516,253 516,507 529,507" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="620,140 620,168 862,168 862,197" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="758,253 758,287 771,287" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="758,253 758,342 771,342" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="758,253 758,397 771,397" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="758,253 758,452 771,452" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="758,253 758,507 771,507" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="620,140 620,168 1104,168 1104,197" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,253 1000,287 1013,287" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,253 1000,342 1013,342" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,253 1000,397 1013,397" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,253 1000,452 1013,452" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,253 1000,507 1013,507" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1000,253 1000,562 1013,562" fill="none" stroke="#9ab0c2" stroke-width="2" stroke-linejoin="round"/>
+<a href="#overview"><title>回到系统画布，点功率器件、采样流或 MCU 进入相应的设计页面。</title>
+<rect x="437" y="82" width="366" height="58" rx="8" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="620" y="118.48" fill="#ffffff" font-size="22" font-weight="700" text-anchor="middle">虚拟电力电子实验室</text>
+</a>
+<a href="#data"><title>从系统画布新建工程、打开 JSON 或载入示例副本。确认工程名称后再选择功率拓扑。</title>
+<rect x="25" y="197" width="222" height="56" rx="8" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="136" y="231.8" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">工程与交付</text>
+</a>
+<a href="#paths"><title>按名称、测点编号、引脚或快捷键定位当前工程的功能。</title>
+<rect x="45" y="265" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="45" y="262" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="46" y="270" width="5" height="34" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="61" y="292.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">功能与测点</text>
+<rect x="179" y="275" width="58" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="208" y="291.76" fill="#23496b" font-size="14" font-weight="700" text-anchor="middle">Ctrl+K</text>
+</a>
+<a href="#paths"><title>按教程从 6 kW 示例开始，练习修改反馈电容、复核 ADC 采集窗和保存工程。</title>
+<rect x="45" y="320" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="45" y="317" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="46" y="325" width="5" height="34" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="61" y="347.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">使用教程</text>
+<rect x="205" y="330" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="221" y="346.76" fill="#23496b" font-size="14" font-weight="700" text-anchor="middle">F2</text>
+</a>
+<a href="#analog"><title>查阅各采样方法的传递函数、器件误差、噪声来源与算例。</title>
+<rect x="45" y="375" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="45" y="372" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="46" y="380" width="5" height="34" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="61" y="402.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">采样计算方法</text>
+<rect x="205" y="385" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="221" y="401.76" fill="#23496b" font-size="14" font-weight="700" text-anchor="middle">F1</text>
+</a>
+<a href="#data"><title>核对软件版本和历史改动。复现计算时应同时保存工程文件、输入数据和版本信息。</title>
+<rect x="45" y="430" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="45" y="427" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="46" y="435" width="5" height="34" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="61" y="457.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">版本与更新记录</text>
+</a>
+<a href="#data"><title>保存工程 JSON，在主窗口右上角导出所需的报告。扫频、C 源码和仿真记录需另存。</title>
+<rect x="45" y="485" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="45" y="482" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="46" y="490" width="5" height="34" rx="2" fill="#23496b" stroke="none" stroke-width="0"/>
+<text x="61" y="512.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">报告与归档</text>
+</a>
+<a href="#power"><title>选择直流或交流耦合、相数和器件。核对端口功率方向、公共母线和工作点。</title>
+<rect x="267" y="197" width="222" height="56" rx="8" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="378" y="231.8" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">主功率计算</text>
+</a>
+<a href="#power"><title>查看直流耦合的 PV 端与升压级，核对每路输入、占空比和电感电流。</title>
+<rect x="287" y="265" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="287" y="262" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="288" y="270" width="5" height="34" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="303" y="292.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">光伏 Boost</text>
+</a>
+<a href="#power"><title>核对电池充放电方向、并联支路和交错方式，比较 Buck/Boost、DAB 与 CLLC。</title>
+<rect x="287" y="320" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="287" y="317" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="288" y="325" width="5" height="34" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="303" y="347.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">电池双向变换</text>
+</a>
+<a href="#power"><title>查看并网桥和滤波器。并网点向电网送电为正，交流耦合时还要核对 PCS 支路。</title>
+<rect x="287" y="375" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="287" y="372" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="288" y="380" width="5" height="34" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="303" y="402.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">逆变与整流</text>
+</a>
+<a href="#power"><title>在主功率页核对耦合母线的纹波与储能。三相下可启用平衡桥，检查上下半母线偏差。</title>
+<rect x="287" y="430" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="287" y="427" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="288" y="435" width="5" height="34" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="303" y="457.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">母线与平衡桥</text>
+</a>
+<a href="#power"><title>在主功率拓扑上选择要观察的波形。用电压、电流极值检查量程，另查损耗和温度边界。</title>
+<rect x="287" y="485" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="287" y="482" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="288" y="490" width="5" height="34" rx="2" fill="#155fba" stroke="none" stroke-width="0"/>
+<text x="303" y="512.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">波形与损耗</text>
+</a>
+<a href="#analog"><title>选择当前工程的测点。核对信号方向、模拟量程、偏置、噪声与保护阈值。</title>
+<rect x="509" y="197" width="222" height="56" rx="8" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="620" y="231.8" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">采样与保护</text>
+</a>
+<a href="#analog"><title>选择电压测点，检查电阻串数、反馈比、共模电压和运放输出摆幅。</title>
+<rect x="529" y="265" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="529" y="262" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="530" y="270" width="5" height="34" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="545" y="292.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">电压采样</text>
+</a>
+<a href="#analog"><title>核对电流正方向、零点偏置、满量程和过流时的削顶。</title>
+<rect x="529" y="320" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="529" y="317" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="530" y="325" width="5" height="34" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="545" y="347.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">电流采样</text>
+</a>
+<a href="#analog"><title>为各位置分别填写温度范围。检查传感器激励、自热和温度换算。</title>
+<rect x="529" y="375" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="529" y="372" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="530" y="380" width="5" height="34" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="545" y="402.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">温度检测</text>
+</a>
+<a href="#analog"><title>选择漏电流、绝缘阻抗或地线检测。绝缘与地线检测需另排激励、建立和读回时间。</title>
+<rect x="529" y="430" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="529" y="427" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="530" y="435" width="5" height="34" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="545" y="457.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">漏电、绝缘与 PE</text>
+</a>
+<a href="#analog"><title>按开关状态核对斜采的两端节点、极性与量程，结合继电器动作时刻解释读数。</title>
+<rect x="529" y="485" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="529" y="482" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="530" y="490" width="5" height="34" rx="2" fill="#027664" stroke="none" stroke-width="0"/>
+<text x="545" y="512.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">继电器斜采</text>
+</a>
+<a href="#timing"><title>将测点绑定到主、辅 MCU 的物理引脚，检查引脚冲突与 ADC 位数、参考电压。</title>
+<rect x="751" y="197" width="222" height="56" rx="8" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="862" y="231.8" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">MCU 与联检</text>
+</a>
+<a href="#timing"><title>查看主 MCU 的封装、引脚、ADC 规格及测点绑定。</title>
+<rect x="771" y="265" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="771" y="262" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="772" y="270" width="5" height="34" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="787" y="292.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">主 MCU 引脚</text>
+</a>
+<a href="#timing"><title>在辅 MCU 页面检查通道分工和物理引脚占用。</title>
+<rect x="771" y="320" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="771" y="317" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="772" y="325" width="5" height="34" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="787" y="347.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">辅 MCU 引脚</text>
+</a>
+<a href="#timing"><title>按 MCU 和 ADC 检查扫描顺序、残差、结果就绪时间与帧预算。改变采集窗后应重算整帧。</title>
+<rect x="771" y="375" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="771" y="372" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="772" y="380" width="5" height="34" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="787" y="402.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">ADC 扫描与时序</text>
+<rect x="931" y="385" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="947" y="401.76" fill="#096e8e" font-size="14" font-weight="700" text-anchor="middle">F7</text>
+</a>
+<a href="#timing"><title>汇总功率工况和采样电路。检查量程、门限码距与首样残差，补齐缺少的温度等工况。</title>
+<rect x="771" y="430" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="771" y="427" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="772" y="435" width="5" height="34" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="787" y="457.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">工况与采样联检</text>
+<rect x="931" y="440" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="947" y="456.76" fill="#096e8e" font-size="14" font-weight="700" text-anchor="middle">F8</text>
+</a>
+<a href="#control"><title>查看 IINV 到比较器、ADC 判定和驱动关断的路径，比较硬件与软件保护动作时间。</title>
+<rect x="771" y="485" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="771" y="482" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="772" y="490" width="5" height="34" rx="2" fill="#096e8e" stroke="none" stroke-width="0"/>
+<text x="787" y="512.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">逆变过流保护 *</text>
+</a>
+<a href="#control"><title>单相 HERIC 可以验证电流环和 C 控制器。扫频分析也可独立导入测量数据。</title>
+<rect x="993" y="197" width="222" height="56" rx="8" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1104" y="231.8" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">控制与验证</text>
+</a>
+<a href="#control"><title>在单相 HERIC 下比较控制器方案，检查采样至 PWM 生效的时延、跟踪误差与限幅。</title>
+<rect x="1013" y="265" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="1013" y="262" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="1014" y="270" width="5" height="34" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1029" y="292.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">数字控制 *</text>
+<rect x="1173" y="275" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="1189" y="291.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F9</text>
+</a>
+<a href="#lab"><title>导入扫频曲线并检查交越。仅在适用的单相控制器下将增益作为候选回写，再跑闭环。</title>
+<rect x="1013" y="320" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="1013" y="317" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="1014" y="325" width="5" height="34" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1029" y="347.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">扫频与补偿</text>
+<rect x="1166" y="330" width="39" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="1185.5" y="346.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F10</text>
+</a>
+<a href="#lab"><title>导入复阻抗，结合实测频段选取等效电感。确认回填后重新核对功率波形与采样范围。</title>
+<rect x="1013" y="375" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="1013" y="372" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="1014" y="380" width="5" height="34" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1029" y="402.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">磁件实测</text>
+<rect x="1166" y="385" width="39" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="1185.5" y="401.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F11</text>
+</a>
+<a href="#control"><title>用工程的采样与功率参数运行可信的本地 C 控制器，核对 ADC 码、比较值与生效时刻。</title>
+<rect x="1013" y="430" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="1013" y="427" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="1014" y="435" width="5" height="34" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1029" y="457.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">C 代码闭环 *</text>
+<rect x="1166" y="440" width="39" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="1185.5" y="456.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F12</text>
+</a>
+<a href="#control"><title>运行 F7、F9 与 F12 共同决定的闭环，查看扫频和验收。也可对读 PWR_SIM_YS 的 WFS 波形。</title>
+<rect x="1013" y="485" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="1013" y="482" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="1014" y="490" width="5" height="34" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1029" y="512.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">联合仿真与整定</text>
+<rect x="1173" y="495" width="32" height="24" rx="5" fill="#e9eff7" stroke="none" stroke-width="0"/>
+<text x="1189" y="511.76" fill="#5c50a7" font-size="14" font-weight="700" text-anchor="middle">F6</text>
+</a>
+<a href="#power"><title>从主功率页导出纯功率或联合仿真原理图。在 LTspice 中运行，按相同工况对照波形。</title>
+<rect x="1013" y="540" width="202" height="50" rx="8" fill="#e4ecf3" stroke="none" stroke-width="0"/>
+<rect x="1013" y="537" width="202" height="50" rx="8" fill="#ffffff" stroke="#c4d4e2" stroke-width="1.3"/>
+<rect x="1014" y="545" width="5" height="34" rx="2" fill="#5c50a7" stroke="none" stroke-width="0"/>
+<text x="1029" y="567.78" fill="#122f49" font-size="17" font-weight="700" text-anchor="start">LTspice 仿真</text>
+</a>
+<text x="32" y="627.1" fill="#475f76" font-size="15" font-weight="400" text-anchor="start">* 仅适用于单相 HERIC　 ·　具体测点与可用功能随工程拓扑变化</text>
+<text x="1208" y="627.1" fill="#475f76" font-size="15" font-weight="700" text-anchor="end">PCS   /   虚拟电力电子实验室</text>
+</svg>
+<!-- /map -->
+</div>
+<p>功能树列出全部入口。灰色节点表示当前工程不适用，仍可阅读原理与条件。方向键依次选取节点，回车进入，Ctrl+Tab 切换两张图。滚轮缩放，拖动空白处平移，Home 恢复全图。「导出 SVG」保存完整矢量图，含其他拓扑的功能。</p>
+<div class="note">主画布显示当前工程。首页计数与 F8 复用同一组计算。首样风险是独立筛选条件，同一测点可能同时计入工况和首样两类，不能把四个计数直接相加。</div>
+<p>工程分析窗口保留各自的试验条件。修改主工程或回填参数后，按下文的依赖关系重新运行对应分析，避免用旧结果解释新参数。</p>
+<div class="back">第 1 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="paths">2　按问题选择入口</h2>
+<table><tr><th>工程问题</th><th>入口与输入</th><th>输出与下一步</th></tr>
+<tr><td>电池支路如何选型</td><td>主功率 → 电池。拓扑、端口电压、相移、开关频率</td><td>端口纹波、器件应力、工作边界。再看共用母线</td></tr>
+<tr><td>正常工作会误动作吗</td><td>F8，输入主功率和补充工况</td><td>量程裕量、模拟裕量、门限码距。进采样通道检查容差</td></tr>
+<tr><td>低通会延误保护吗</td><td>采样电路 → 试配反馈电容。设定整链截止</td><td>幅度、相位、群延迟、阶跃筛查。单相还可进逆变过流保护</td></tr>
+<tr><td>采样来得及吗</td><td>主辅 MCU IO → F7。时钟、采集窗、顺序和虚采</td><td>残差、就绪时刻与帧余量。F9 再查 PWM 装载</td></tr>
+<tr><td>控制响应为什么变差</td><td>F9 逐拍事件 → F10 频域裕量 → F12 开关波形</td><td>区分延迟、限幅、采样误差、控制代码和功率级的影响</td></tr>
+<tr><td>怎样接入实测数据</td><td>F10 导入扫频，F11 导入复阻抗</td><td>核对单位、方向和频带，判断是否回写，保存新工程</td></tr>
+<tr><td>怎样复核局部结果</td><td>F1 通道公式、主功率「计算方法说明」、导出报告</td><td>留存工程、图纸、曲线和软件版本</td></tr></table>
+<h3>2.1　导航约定</h3>
+<p>Ctrl+K 全局查找支持名称、快捷键、测点编号、物理引脚和多个关键词。Ctrl+F 在架构页查测点，在参数页查字段，在手册查章节。F2 打开使用教程。由联检进入通道时，Alt+← 返回原筛选条件。命令因相制而不可用时，先检查第 3 章。</p>
+<div class="back">第 2 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="power">3　主功率与母线耦合</h2>
+<p>功率级先确定各端口的方向与功率分配，再由开关工况估算电流、电压、损耗与纹波。公共直流母线把各支路连接在一起。PCC 有功向公共电网送电为正，电池电流放电为正。</p>
+<table><tr><th>可选配置</th><th>参与计算的对象</th><th>重点核对</th></tr>
+<tr><td>直流耦合</td><td>PV Boost、双向电池支路、共用母线和并网桥</td><td>各路 PV 输入与总功率，电池充放电，电容纹波</td></tr>
+<tr><td>交流耦合</td><td>交流端光伏、PCS、电池与并网点</td><td>PCC 总功率与 PCS 支路功率。直流 PV 测点随拓扑移除</td></tr>
+<tr><td>单相 HERIC</td><td>逆变桥、交流旁路、LCL、继电器及相关采样</td><td>二倍工频能量、桥侧与网侧电流，F9 和 F12 电流环</td></tr>
+<tr><td>三相 T 型三电平</td><td>分裂母线、上下半母线测量和可选有源平衡桥</td><td>两半电压、总压和中点偏差，平衡桥电流与损耗</td></tr>
+<tr><td>电池端</td><td>同步 Buck/Boost、DAB 或 CLLC，支路交错和器件类型</td><td>支路与总端口电流、变比、换流、器件模型的适用域</td></tr></table>
+<h3>3.1　为什么不能直接加各路 RMS</h3>
+<div class="equation">（3-1）　i<sub>C</sub>(t) = Σ i<sub>j</sub>(t)　　I<sub>C,rms</sub> = √[Σ i<sub>C</sub>(t<sub>k</sub>)² / n]</div>
+<p>以各支路流入同一母线节点为正，i<sub>j</sub> 是该时刻各支路的带符号电流。n 为同一观察窗内等间隔的采样点数。相位会改变交叉项。对分裂母线应分别列节点电流。电容端纹波同时受储能电压与 ESR 压降影响。</p>
+<div class="note">出现调制限幅、损耗迭代未收敛或母线电压越界时，先修正工作点，再使用下游量程结果。「独立电路示例」提供简化拓扑，适合单级验算。</div>
+<div class="back">第 3 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="analog">4　模拟采样与专项检测</h2>
+<table><tr><th>测点类别</th><th>关键输入</th><th>边界条件</th></tr>
+<tr><td>VBUS、VBAT、VPV、上下半母线</td><td>高侧串数、单只电阻、反馈比、参考偏置、共模与极性</td><td>单只耐压和功耗、共模与输出摆幅。隔离分压的原边电容不会给次级 ADC 回充</td></tr>
+<tr><td>VG、VINV、VEPS、VR1、VR2</td><td>相线和参考端、正负峰值、继电器状态</td><td>斜采使用触点两端的实际电位差，需区分并网、离网与切换</td></tr>
+<tr><td>IINV、IBAT、IB1、IB2、IEPS</td><td>分流器或磁传感器、偏置、灵敏度和测量方向</td><td>桥侧、网侧、电池总电流和单相支路有不同的峰值与 RMS</td></tr>
+<tr><td>ILEAK、VDC1、IL1DC</td><td>剩余电流、基波、采样率和整周期窗口</td><td>前端峰值决定削顶，数字平均的基波泄漏影响直流判据</td></tr>
+<tr><td>RISO、PE</td><td>注入网络、泄漏路径、稳定时间和读回</td><td>按专项序列检查，另排激励与读回时间</td></tr>
+<tr><td>TCAP、TINV、TBDC、TAIR</td><td>传感器、环境范围、接线、激励与自热</td><td>各位置单独补充工况。测点温度和功率管结温不同</td></tr></table>
+<h3>4.1　同一通道的两套参数</h3>
+<p>电路和结果页跟随当前有效输入。修改方法、试用运放、试配 CFB 时，计算器保留已采用值，按同名同单位指标列出差值。点「采用方案」才写入工程。主功率页则自动应用有效值。</p>
+<p>信号幅度、相位与群延迟使用模拟传递函数。噪声按来源单独积分，再做方和根。静态最坏误差来自参数端点与输入网格。噪声 RMS 和确定性上界有不同含义。公式、符号、独立算例见 F1。</p>
+<div class="back">第 4 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="timing">5　MCU、扫描和工况联检</h2>
+<p>每条采样流通过测点标识绑定到主或辅 MCU 的物理引脚。名称、引脚和 ADC 规格可编辑。修改芯片后先核对绑定与复用能力，再决定哪些通道应采用新位数和参考电压。规格不一致时，不能把两套码值直接比较。</p>
+<div class="caption">表 5-1　按时间尺度区分三个问题</div>
+<table><tr><th>入口</th><th>计算条件</th><th>判据和下一步</th></tr>
+<tr><td>通道与 F8 首样列</td><td>引脚已稳、保持电容初始差满量程。源阻和保持电容取高端，引脚电容取低、中、高三点</td><td>残差大于 ½ LSB 时可试配窗口，按 F7 时钟向上取整。单独标记，允许与待补工况重叠</td></tr>
+<tr><td>F7 多通道扫描</td><td>按 A/B 核、换路顺序、前态记忆、虚采和两次访问间的回充计算标称残差</td><td>看相邻跳变和异常满幅两列，核对实际采样率、转换完成、固件和帧截止时间</td></tr>
+<tr><td>F8 工况</td><td>主功率波形极值与附加边界取并集，结合已应用通道、IO 和已配置扫描帧</td><td>逐路检查量程、模拟摆幅和触发码。打开相应电路修改后可返回原位置</td></tr></table>
+<h3>5.1　四种工况状态</h3>
+<p><b>超限</b> 表示工况越过模型边界或有明确失败项。<b>需复核</b> 表示存在告警，例如正常码值触及门限。<b>待补工况</b> 表示缺少输入上下界。<b>满足</b> 表示已计入的工况检查通过。查看完整说明时还要读首样列和专项判据。</p>
+<p>F7 未配置时，F8 无法证明整帧时序成立。主辅 MCU 并行工作时分别检查最后就绪时刻。多路延长采集窗后，重新核对 IINV 在载波内的位置。</p>
+<div class="back">第 5 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="control">6　数字控制与 C 闭环</h2>
+<p>F9、F12 和逆变过流保护面向直流或交流耦合的单相 HERIC。控制链由 IINV 采样、ADC 转换、控制计算、比较值装载和功率级响应构成。</p>
+<div class="caption">图 6-1　一次控制更新的时间顺序</div>
+<table><tr><th>采集触发</th><th>转换就绪</th><th>中断完成</th><th>装载生效</th></tr>
+<tr><td>引脚建立与保持 →</td><td>量化码、给定值 →</td><td>控制律与限幅 →</td><td>PWM 作用于功率级</td></tr></table>
+<p><b>F9 控制器软件配置。</b> 比较已采用与候选算法。观察采样到 PWM 生效之间的拍数，再检查跟踪误差、限幅、波形和电流谐波。可导出 C99 与逐拍回放数据。</p>
+<p><b>F12 C 代码闭环。</b> 调用内置或本机编译的控制器。用实际 ADC 码和参考量驱动控制函数，将返回的 PWM 值施加到仿真对象。可对照同一扰动下的电流、母线、开关细节和中断时刻。仅运行可信的本地源码。</p>
+<p><b>逆变过流保护。</b> 沿桥侧电流到比较器、ADC 判定和关断的路径评估延迟。在规定初值和斜率下比较动作时刻，区分硬件路径与软件连续确认。群延迟描述局部小信号特性，保护动作还取决于实际阈值与故障形状。</p>
+<div class="note">C 函数在本机执行。调度器使用设定的中断时间和抖动。目标芯片的指令耗时、寄存器更新和中断抢占要用目标板记录核对。三相主功率和采样核算不包含这套单相 C 闭环。</div>
+<h3>F5　PCS 虚拟样机</h3>
+<p>主功率端口、母线电容、VBUS 调理和 F7 扫描共同生成试验输入。环境按 0.1 ms 更新电源、继电器、母线能量和可用的 ADC 读数，C 状态机每 1 ms 更新一次使能与功率给定。每个时刻记录状态、命令、反馈及首个故障。导出工程、脚本和波形后可用同版程序复算。</p>
+<p>F5 关注秒级启停与故障恢复，F12 可单独核对电流环的逐拍控制。F5 独立时序校验采用平均功率，双 DSP 工作台采用逐开关模型，未调用外部求解器。</p>
+<p>启用虚拟 MCU 后，IBAT 与 VBUS 按 F7 的各自锁存时刻进入整帧中断。C 代码计算 PWM 影子比较值，下一次计数归零再用于电池电感方程。电池桥导通时用不超过 2 µs 的子步积分，并网端仍按平均功率更新。可导出逐帧记录，与整机记录按时间对应。</p>
+<h3>主辅 DSP 与共享母线</h3>
+<table><tr><th>对象</th><th>更新条件</th><th>观测入口</th></tr>
+<tr><td>整机任务 supervise</td><td>每 1 ms 读取电源、BMS、接触器与故障，计算状态和功率命令</td><td>仿真台事件表与 F5</td></tr>
+<tr><td>主核 ADC_ISR</td><td>按 F7 扫描表锁存 8 路反馈，整帧就绪后计入响应延迟与执行预算，分别写入四路 PWM</td><td>逐帧调试、主核 Watch 0 / 1</td></tr>
+<tr><td>辅核 AUX_ISR</td><td>按独立扫描表读取 ILEAK，更新连续计数与 GPIO 许可，经延迟邮箱发心跳</td><td>漏电联锁、心跳与超时</td></tr>
+<tr><td>功率级</td><td>定时器归零装载，电感电流与输入电容状态改变，各端口给同一母线充放电</td><td>电路测点与母线功率平衡</td></tr></table>
+<p>单独的时序校验、电池桥虚拟 MCU 和双 DSP 共用工程与整机任务。进入双 DSP 后，F7 仍决定引脚、队列与转换时刻。计算时间改用各核的周期数除以时钟频率。按 Ctrl+D 可编辑模板和查看外设接口。回到仿真台，双击示波器波形检查驱动时刻。</p><p>双 DSP 支持直流耦合、单相 HERIC、同步 Buck/Boost 与双路光伏。时钟和周期数为配置量，C 代码由本机执行。模型覆盖采样、控制、命令、触点反馈、互锁与逐开关功率交换。未实现特定 DSP 的指令、寄存器地址、抢占机制或 CAN 位时序。器件过冲、EMC 与实机保护时间需另行验证。</p>
+<h3>从 L1 电流追到 ADC 和控制器</h3><p>仿真台用同一条整机记录驱动拓扑、事件、信号库和游标。C 模型给出端口量、连续调理电压、发布转换所用的锁存电压、ADC 码、回读、已装载 PWM 和数字 IO。按 Ctrl+L 可检索通道代码、物理量和采样引脚。选择「采样链 → IINV」查看从一次量到回读的完整过程。</p>
+<p>整机试验按 0.1 ms 记录。显示全程时按像素保留每段最小值和最大值，游标和 CSV 直接读取原数组。移动游标只更新读数与标记，切换信号、时间范围和窗口尺寸时重绘底图。虚拟 MCU 和双 DSP 在后台求解，仅当前请求与工程匹配时才更新记录。</p><table><tr><th>观测目的</th><th>分类</th><th>建议对照</th></tr>
+<tr><td>查看端口工况</td><td>功率大信号</td><td>电网瞬时电压、并网电流、并网有功</td></tr>
+<tr><td>定位误差来源</td><td>采样小信号、ADC 原码、采样回读</td><td>同一通道的引脚电压、锁存电压、原码及换算结果</td></tr>
+<tr><td>追踪中断执行结果</td><td>给定与控制、PWM 输出</td><td>内置主核 Watch 0 记录电流给定，Watch 1 记录误差。并网 CMP 和占空比表示已装载的输出</td></tr>
+<tr><td>看命令是否执行</td><td>数字 IO 输出、数字 IO 输入</td><td>点 Kgrid 看线圈命令和触点反馈，二者的边沿间隔是动作时间</td></tr>
+<tr><td>追查第一次封锁</td><td>状态与保护、通信与时序</td><td>对照 DSP 封锁原因、辅核许可、心跳年龄和看门狗状态</td></tr></table>
+<h3>F6　联合仿真与整定</h3>
+<p>输入来自主功率、IINV 调理、F7 扫描、F9 离散控制和 F12 环境。内置 C 执行中断，补偿设计使用正交小信号模型，输出包括 WFS、扫频、事件、约束与复验清单。候选只能修改控制带宽。写入 F10 的原曲线标记为仿真，并保存测量所用控制器的快照。</p>
+<p>外部接口按需启动独立安装的 PWR_SIM_YS。工程 PV 网表将单路磁件与母线参数映射至开关模型。功率波形经本机前端模型和采样时序回放，输出 ADC 原码。外部四个参考拓扑使用各自示例参数。两种引擎共用示波器、幅值测量与台架波形叠加。</p>
+<div class="back">第 6 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="lab">7　扫频与磁件实测</h2>
+<h3>7.1　F10 环路扫频与补偿</h3>
+<p>先检查扫频曲线测的是什么、激励从哪里施加、反馈在哪里取。若测量从桥压到反馈电流，被控对象单位为 A/V，串联的控制器单位为 V/A，得到的开环比值无量纲。已有开环曲线时不要重复串入控制器。</p>
+<p>将工作频段限制在可信的实测区间，检查相位展开和所有交越。读取 F9 时延前先确认调度稳定。若延时已含在实测链路里，不应再叠加。把候选增益应用到 F9 后重新试算阶跃与限幅。</p>
+<h3>7.2　F11 磁件阻抗与模型回填</h3>
+<p>导入频率、阻抗实部和虚部，选择对应功率级电感。以感性频带中的一个点手算量级。f 是频率，单位 Hz，Im(Z) 是阻抗虚部，单位 Ω。</p>
+<div class="equation">（7-1）　L = Im(Z) / (2πf)<br>f = 1000 Hz，Im(Z) = 2.82743 Ω，得到 L ≈ 450 µH</div>
+<p>若样品在该频带接近串联 RL，读数应与拟合的等效电感接近。跨越自谐振、直流偏置或温度明显变化时要重新选取频带。核对拟合残差后，再将电感值回填主功率。需要复阻抗模型时单独导出 SPICE 库。</p>
+<div class="note">回填电感会改变纹波、谐振点和控制对象。重新核对主功率 → F8 → F9 / F10。记录样品编号、测试温度、偏置和测试夹具，便于对照。</div>
+<div class="back">第 7 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+<div class="page">
+<h2 id="data">8　数据边界、交付与版本</h2>
+<table><tr><th>对象</th><th>保存和传递方式</th><th>需要复核的边界</th></tr>
+<tr><td>工程 JSON</td><td>保存已应用的拓扑、功率、通道、IO、时序和试验配置。各拓扑保留自己的功率输入</td><td>相制切换后复查共享测点与自定义量程。外部 C 文件或编译器需单独保留</td></tr>
+<tr><td>示例与撤销</td><td>从示例菜单打开的是内存副本。最近 20 步工程历史保存在本次会话</td><td>撤销不改变已保存文件。切换工程清空历史，另存新基线便于跨会话对照</td></tr>
+<tr><td>Word 与 Excel</td><td>右上角导出当前页计算结果或整机 Word。Excel 可复查数值和曲线数据</td><td>导出时确认候选已采用，工况来源齐全，查看超限和未覆盖条件</td></tr>
+<tr><td>LTspice</td><td>主功率页可导出纯功率或功率加采样的 ASC 图，配套 PLT 和可选 INC</td><td>核对选中测点、激励、模型来源、稳态观察窗和仿真步长</td></tr>
+<tr><td>版本记录</td><td>帮助 → 版本与更新记录。EXE 属性和软件内版本对应本次发布</td><td>软件版本、工程文件格式版本与自定义方案修订号分别记录</td></tr></table>
+<h3>8.1　变更后重算哪些项目</h3>
+<p>改母线、电池或调制后重新查看功率波形、F8、控制与保护。改分压比、运放、CFB 后核对幅相、噪声、工况码和保护延迟。改 ADC、引脚或时钟后重查 F7、F8 和 F9。改控制器后重新生成 C99 回放包，并对照 F12 的实际执行结果。</p>
+<p>将校核结论和原始证据分开归档。估算结果适用于输入参数与模型覆盖的工作区间。温升、器件偏差、寄生、EMC、安规和故障响应仍需相应的实测或专项验证。</p>
+<div class="back">第 8 章　　<a href="#contents">返回目录 ↑</a></div>
+</div>
+</div>
+</body>
+</html>

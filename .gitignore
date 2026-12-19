@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.build/
+.venv/
+_internal/
+*.exe
+*.spec
+
+.ruff_cache/
+output/
+发行版/
+*.db
+*.emf

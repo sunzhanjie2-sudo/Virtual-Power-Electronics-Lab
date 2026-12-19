@@ -1,0 +1,75 @@
+{
+  "project": "../双DSP/01-6kW并网.json",
+  "format": "pcs-lab-v1",
+  "cases": [
+    {
+      "name": "母线容量扫描",
+      "scenario": "dsp_run",
+      "duration_ms": 2100,
+      "windows": {
+        "bus": {
+          "ms": [
+            1983.3,
+            2003.3
+          ],
+          "probes": [
+            "bus_v",
+            "bus_ripple_v",
+            "cap_a",
+            "cap_rms",
+            "bridge_a",
+            "grid_a"
+          ]
+        },
+        "legs": {
+          "ms": [
+            1983.3,
+            2003.3
+          ],
+          "probes": [
+            "@phases"
+          ]
+        },
+        "drive": {
+          "ms": [
+            2003.2,
+            2003.4
+          ],
+          "probes": [
+            "@gates"
+          ]
+        }
+      },
+      "limits": {
+        "dsp.measured_w": [
+          5820,
+          6180
+        ],
+        "bus.bus_v.mean": [
+          411.6,
+          428.4
+        ],
+        "bus.bus_ripple_v.pp": [
+          0,
+          20
+        ],
+        "bus.cap_a.rms": [
+          0,
+          20
+        ],
+        "drive.overlap_us": [
+          0,
+          0
+        ]
+      },
+      "sweep": {
+        "power.bus_cap_uf": [
+          2200,
+          2720,
+          3300
+        ]
+      },
+      "minimize": "bus.bus_ripple_v.pp"
+    }
+  ]
+}

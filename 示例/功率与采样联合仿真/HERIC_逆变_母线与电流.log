@@ -1,0 +1,61 @@
+LTspice 24.1.9 for Windows
+Circuit: HERIC_逆变_母线与电流.net
+Start Time: Sat Nov 28 08:37:54 2026
+Options: method=gear reltol=.003
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = Gear
+reltol = 0.003
+Per .tran options, skipping operating point for transient analysis.
+Warning: Simulation tolerance relaxed to achieve convergence from 6.8634430239774237e-03 to 6.8634430239774341e-03 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 2.7592118327275362e-02 to 2.7592118327275462e-02 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 4.2781107529318491e-02 to 4.2781107529318588e-02 seconds.
+Total elapsed time: 13.264 seconds.
+
+Files loaded:
+HERIC_逆变_母线与电流.net
+standard.dio
+pcs_bench_23aa17b7fda8ef8e.inc
+
+vbus_avg: AVG(V(DC_P))=420.601514663 FROM 0.04 TO 0.06
+vbus_pp: PP(V(DC_P))=16.7955932617 FROM 0.04 TO 0.06
+i_pv1_avg: AVG(I(L_PV1))=3.33494923276 FROM 0.04 TO 0.06
+i_lpv1_pp: PP(I(L_PV1))=3.63461589813 FROM 0.04 TO 0.06
+i_str1_avg: AVG(-I(V_PV1))=3.33469959684 FROM 0.04 TO 0.06
+i_str1_pp: PP(-I(V_PV1))=0.0326795578003 FROM 0.04 TO 0.06
+v_pv1_avg: AVG(V(PV1_P))=299.857652529 FROM 0.04 TO 0.06
+i_cin1_rms: RMS(I(C_IN1))=0.995087874253 FROM 0.04 TO 0.06
+i_pv2_avg: AVG(I(L_PV2))=3.33475985943 FROM 0.04 TO 0.06
+i_lpv2_pp: PP(I(L_PV2))=3.6429245472 FROM 0.04 TO 0.06
+i_str2_avg: AVG(-I(V_PV2))=3.33485698065 FROM 0.04 TO 0.06
+i_str2_pp: PP(-I(V_PV2))=0.0325253009796 FROM 0.04 TO 0.06
+v_pv2_avg: AVG(V(PV2_P))=299.84323751 FROM 0.04 TO 0.06
+i_cin2_rms: RMS(I(C_IN2))=0.99515616547 FROM 0.04 TO 0.06
+pbat_avg: AVG(-V(BAT_P)*I(V_BAT))=4083.29048615 FROM 0.04 TO 0.06
+i_bdc1_avg: AVG(I(L_BDC1))=10.2124027405 FROM 0.04 TO 0.06
+i_bdc2_avg: AVG(I(L_BDC2))=10.2040489162 FROM 0.04 TO 0.06
+i_grid_l_rms: RMS(I(L2_L))=25.9076219131 FROM 0.04 TO 0.06
+p_pcs_l: AVG(V(GRID_L,GRID_N)*I(L2_L))=5956.67765434 FROM 0.04 TO 0.06
+p_pcc_l: AVG(V(GRID_L,GRID_N)*I(V_GRID_L))=5956.677655 FROM 0.04 TO 0.06
+iinv_pk_neg: MIN(I(L1_L))=-39.3993988037 FROM 0.04 TO 0.06
+iinv_pk_pos: MAX(I(L1_L))=39.4595718384 FROM 0.04 TO 0.06
+src_vbus_avg: AVG(V(DC_P))=420.601514663 FROM 0.04 TO 0.06
+adc_vbus_avg: AVG(V(ADC_VBUS))=2.70150100975 FROM 0.04 TO 0.06
+code_vbus_min: MIN(V(CODE_VBUS))=3328 FROM 0.04 TO 0.06
+code_vbus_max: MAX(V(CODE_VBUS))=3377 FROM 0.04 TO 0.06
+read_vbus_avg: AVG(V(READ_VBUS))=420.595312501 FROM 0.04 TO 0.06
+alarm_vbus_max: MAX(V(ALARM_VBUS))=0 FROM 0.04 TO 0.06
+src_iinv_avg: AVG(I(L1_L))=0.00503245738727 FROM 0.04 TO 0.06
+adc_iinv_avg: AVG(V(ADC_IINV))=1.65003900931 FROM 0.04 TO 0.06
+code_iinv_min: MIN(V(CODE_IINV))=661 FROM 0.04 TO 0.06
+code_iinv_max: MAX(V(CODE_IINV))=3421 FROM 0.04 TO 0.06
+read_iinv_avg: AVG(V(READ_IINV))=-0.000870278322383 FROM 0.04 TO 0.06
+alarm_iinv_max: MAX(V(ALARM_IINV))=0 FROM 0.04 TO 0.06
+src_ib1_avg: AVG(I(L_PV1))=3.33494923276 FROM 0.04 TO 0.06
+adc_ib1_avg: AVG(V(ADC_IB1))=1.78665753946 FROM 0.04 TO 0.06
+code_ib1_min: MIN(V(CODE_IB1))=2212 FROM 0.04 TO 0.06
+code_ib1_max: MAX(V(CODE_IB1))=2223 FROM 0.04 TO 0.06
+read_ib1_avg: AVG(V(READ_IB1))=3.32680311441 FROM 0.04 TO 0.06
+alarm_ib1_max: MAX(V(ALARM_IB1))=0 FROM 0.04 TO 0.06

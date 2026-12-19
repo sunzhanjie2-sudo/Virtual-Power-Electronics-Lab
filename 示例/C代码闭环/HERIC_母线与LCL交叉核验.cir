@@ -1,0 +1,39 @@
+HERIC differential bridge and finite DC link - independent reference transient
+* Gate state s=+1,0,-1,0,+1. Supply-side current is s*iL1, positive out of DC link.
+* Finite 1 ns transitions centre on 20, 45, 85 and 102 us. No feedback controller.
+Vsource supply 0 420
+Rsource supply bus 250m
+Resr bus vc 20m
+Cdc vc 0 2720u IC=420
+Vstate s 0 PWL(0 1 19.9995u 1 20.0005u 0 44.9995u 0 45.0005u -1 84.9995u -1 85.0005u 0 101.9995u 0 102.0005u 1)
+Bdc bus 0 I=V(s)*I(Vsense)
+Bpole pole 0 V=V(s)*V(bus)
+Rpath pole sense 30m
+Vsense sense bridge 0
+L1 bridge w1 600u Rser=0 IC=0
+Rw1 w1 star 22.5m
+Rd star cf 2.2
+Cf cf 0 4.7u IC=0
+L2 star w2 250u Rser=0 IC=0
+Rw2 w2 pcc 22.5m
+Rg pcc wg 80m
+Lg wg grid 100u Rser=0 IC=0
+Bgrid grid 0 V=230*sqrt(2)*(sin(2*pi*50*time)+0.04*sin(2*pi*250*time))
+.options plotwinsize=0 reltol=1e-7 vntol=1e-8 abstol=1e-9 numdgt=12 DampInductors=0 Gfarad=0
+.tran 0 125u 0 10n uic
+.meas tran l1_15 FIND I(L1) AT=15u
+.meas tran l2_15 FIND I(L2) AT=15u
+.meas tran bus_15 FIND V(bus) AT=15u
+.meas tran l1_35 FIND I(L1) AT=35u
+.meas tran l2_35 FIND I(L2) AT=35u
+.meas tran bus_35 FIND V(bus) AT=35u
+.meas tran l1_75 FIND I(L1) AT=75u
+.meas tran l2_75 FIND I(L2) AT=75u
+.meas tran bus_75 FIND V(bus) AT=75u
+.meas tran l1_96 FIND I(L1) AT=96u
+.meas tran l2_96 FIND I(L2) AT=96u
+.meas tran bus_96 FIND V(bus) AT=96u
+.meas tran l1_120 FIND I(L1) AT=120u
+.meas tran l2_120 FIND I(L2) AT=120u
+.meas tran bus_120 FIND V(bus) AT=120u
+.end
