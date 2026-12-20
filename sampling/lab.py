@@ -27,6 +27,11 @@ POWER = """power_w bus_v bus_cap_uf pv_power_w pv1_share_pct pv_low_v pv2_low_v
 pv_fs_khz pv_l_uh pv_dcr_mohm pv_peak_i_limit pv_input_cap_uf pv_voc_ratio
 low_v dc_i_limit dc_fs_khz dc_l_uh dc_dcr_mohm phases grid_v grid_hz grid_limit_a
 ac_fs_khz ac_l1_uh ac_l2_uh ac_cf_uf ac_rd_ohm ac_copper_mohm""".split()
+NETWORK_POWER = frozenset(
+    """switch_device bus_esr_mohm mos_r_mohm dc_mos_r_mohm
+pv_mos_r_mohm pv_input_esr_mohm pv_rectifier_v igbt_vce_v igbt_r_mohm
+igbt_diode_v igbt_diode_mohm""".split()
+)
 ALIASES = {
     **signal_catalog.DRIVE_PINS,
     "Cdc.current": "cap_a",
@@ -49,10 +54,13 @@ def number(x, name):
 def parameters():
     result = {
         "power." + x["key"]: dict(
-            label=x["label"], unit=x["unit"], low=x["minimum"], high=x["maximum"]
+            label=x["label"] + ("（网络闭环）" if x["key"] in NETWORK_POWER else ""),
+            unit=x["unit"],
+            low=x["minimum"],
+            high=x["maximum"],
         )
         for x in power_model.POWER_FIELDS["dc_single"]
-        if x["key"] in POWER
+        if x["key"] in POWER or x["key"] in NETWORK_POWER
     }
     for prefix, fields in (("dsp", dsp.FIELDS), ("trial", prototype.FIELDS)):
         for key, (label, u, _, low, high) in fields.items():
@@ -122,6 +130,7 @@ class Lab:
         self.power = self.data["power"]["dc_single"]
         self.trial = None
         self.probes = []
+        self.network_fields = set()
 
     @classmethod
     def open(cls, path):
@@ -136,6 +145,8 @@ class Lab:
             self.power.update(
                 power_model.finite_values("dc_single", {**self.power, field: value})
             )
+            if field in NETWORK_POWER:
+                self.network_fields.add(field)
         else:
             cfg = deepcopy(self.cfg)
             (cfg["dsp"] if group == "dsp" else cfg)[field] = value
@@ -173,6 +184,10 @@ class Lab:
         if events is not None:
             cfg["events"] = events
         cfg = prototype.normalize(cfg)
+        if self.network_fields and not cfg["dsp"]["network_ns"]:
+            raise ValueError(
+                "器件参数试验需要网络闭环。请设置 dsp.network_ns 为 250 至 2000 ns。"
+            )
         tr = Trial.solve(self.data, cfg, source=source, compiler=compiler)
         for k in self.probes:
             resolve(tr, k)

@@ -68,7 +68,11 @@ CATEGORY = {
 HINTS={
  "grid_v":"电网 L 对 N 的瞬时电压，与有效值分开记录。",
  "grid_rms":"电网源有效值。失压时为零。",
- "cap_a":"流入 Cdc 正端为正。逐开关档显示各积分步的 C·ΔV/Δt，总览显示 100 µs 区间均值及峰谷带。有效值请选 Cdc 周期有效值。",
+ "net_bdc_a":"从电池桥高侧注入 DC+ 为正，包括关断后的反并联二极管电流。",
+ "net_inv_a":"从 DC+ 进入 HERIC 桥为正，整流回灌为负。",
+ "storage_v":"电容介质两端的电压，不含 ESR 压降。母线端电压与它的差值等于支路电流乘以 ESR。",
+ "net_kcl_a":"预充与 BDC、PV 注入之和减去逆变取流、电容电流与泄放电流。只反映数值平衡。",
+ "cap_a":"流入 Cdc 正端为正。网络闭环直接取电容支路，快速模型按 C·ΔV/Δt 计算。总览保留峰谷带。有效值请选 Cdc 周期有效值。",
  "cap_rms":"母线电容电流按各步时长累积平方，取最近一个电网周期的有效值，包含净充放电。启动未满一周期按已有区间计算。",
  "bus_ripple_v":"母线瞬时电压减去最近一个电网周期的均值。均值由 100 µs 记录梯形积分，启动斜坡也会产生偏差。",
  **{f"pv{i}_diode_a":f"DPV{i} 向直流母线为正。升压开关导通时为零，关断续流时等于电感电流。" for i in (1,2)},
@@ -197,6 +201,9 @@ def entries(tr):
     pins=tr.r.get("mcu",{}).get("pins",{})
     result={}
     for group,subgroups in CATEGORY.items():
+        if group == "功率大信号" and "storage_v" in tr.signals:
+            from .network_bridge import LABELS
+            subgroups = {**subgroups, "网络闭环": tuple(LABELS)}
         for kind,keys in subgroups.items():
             for k in keys:
                 if k not in tr.signals:continue

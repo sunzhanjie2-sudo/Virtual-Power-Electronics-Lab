@@ -70,9 +70,13 @@ def methods(r):
             "一　从电池到母线",
             f"电池 {p['battery']:g} V，母线设定 {p['target']:g} V，C = {p['capacitance'] * 1e6:g} µF。预充只充到电池电压附近，由双向 DC/DC 继续升压。若带残压重启，单向预充支路不向电池倒灌。",
             f"预充导通后，τ = (Rpre ∥ Rbleed) C = {1000 * tau:.3f} ms，渐近电压 V∞ = {vinf:.3f} V。转接阈值为电池的 {p['pre_pct']:g}%，即 {p['pre_pct'] * p['battery'] / 100:.2f} V。",
+            "以上为忽略 ESR 的预充参考值。网络闭环按 D_PRE 支路电流累计 i²R 热量，转接按 ADC 实际回读判断，超时含触点动作时间。"
+            if "network" in r else
             "V(t) = V∞ + (V₀ − V∞) exp(−t/τ)。电阻热量对各段 i²R 精确积分。预充超时从命令发出开始计，包含触点动作时间。转接按 ADC 实际回读判断。",
             "二　运行与测量",
             f"额定电池端双向限流 {p['current_limit']:g} A。试验可把上限收紧到 25%。运行时母线回读小于 {p['target'] * 0.82:.2f} V（目标 82%）触发欠压。过压沿用 VBUS 上限 {p['overvolt']:g} V。",
+            "交流端正功率为向电网送电，电池正电流为放电。网络解出母线各支路电流，电容储能 E = C × uC² / 2，uC 为扣除 ESR 压降后的内部电压。"
+            if "network" in r else
             "交流端正功率为向电网送电，电池正电流为放电。母线储能按 E = CV²/2 更新，增量由 BDC、PV、逆变级和泄放功率共同决定。BDC 使用前馈与母线电压反馈，受电池电流上限约束。"
             + (
                 "并网桥、分相电池桥与两路 Boost 按开关状态向同一母线交换能量。"
@@ -159,7 +163,7 @@ def html(a, r, title):
     <h2 id="spec">3　试验参数</h2><table>{inputs}</table><h2 id="calc">4　计算方法与边界</h2>{notes}</html>"""
 
 
-def write(path, data, a, r, *, frames=None, source=None, aux=None):
+def write(path, data, a, r, *, frames=None, source=None, aux=None, ports=None):
     cfg = r["settings"]
     if native_controller.plant_digest(source) != r["firmware"]:
         raise ValueError("记录与当前固件不一致。")
@@ -242,6 +246,11 @@ def write(path, data, a, r, *, frames=None, source=None, aux=None):
                     indent=2,
                 ),
             )
+            if ports is not None:
+                from .network_bridge import MEASURED
+                with z.open("network_ports.csv", "w") as f:
+                    np.savetxt(f, np.column_stack((a[:, 0], ports)), fmt="%.15g", delimiter=",",
+                               comments="", header=",".join((COLUMNS[0], *MEASURED)))
             with z.open("waveforms.csv", "w") as f:
                 extra = tuple(extra_channels) if "dsp" in r else ()
                 np.savetxt(f, a, fmt="%.12g", delimiter=",", comments="", header=",".join(COLUMNS + extra))

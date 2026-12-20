@@ -14,7 +14,8 @@ enum { GATE_COUNT=16, FIRST_GATE=16, CAP_I=FIRST_GATE+GATE_COUNT,
        CAP_MS, N_ENVELOPE };
 static struct {
     Carrier ac, solar[2], leg[4];
-    int count, error;
+    int count, error, network;
+    double terminal;
     double amps[4], capture_at;
     FILE *envelope, *detail;
     double start, stop, low[N_ENVELOPE], high[N_ENVELOPE];
@@ -93,6 +94,7 @@ static double filter_ramp(double y,double a,double b,double h,double fc){
     return y+gain*(a-y)+(b-a)*(x<1.e-5?x*(.5-x/6.):1.-gain/x);
 }
 static double terminal_v(int state,double bus,double current,double vx){
+    if(sw.network)return sw.terminal;
     if(state==PWM_OFF || state==BLANK)
         return current>0.?-bus:current<0.?bus:vx;
     return state*bus;

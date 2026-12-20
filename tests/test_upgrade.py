@@ -200,7 +200,9 @@ class DesktopTools(unittest.TestCase):
 
     def test_bundled_projects_and_worked_examples(self):
         samples = [project.read(example_path(i)) for i in range(len(EXAMPLES))]
-        self.assertEqual(len(samples), 18)
+        self.assertEqual(len(samples), 19)
+        self.assertEqual(samples[-2]["power"]["dc_single"]["phases"], 4)
+        self.assertEqual(samples[-2]["prototype"]["dsp"]["bdc_dead_ns"], 220)
         self.assertTrue(all("dsp" in d["prototype"] for d in samples[9:]))
         self.assertEqual(samples[10]["power"]["dc_single"]["power_w"],-5000)
         self.assertEqual(samples[-1]["prototype"]["dsp"]["aux_cycles"],1380)

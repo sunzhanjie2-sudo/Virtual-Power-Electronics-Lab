@@ -1,0 +1,40 @@
+* Independent LTspice benches for the native event solver. SI suffixes.
+.options plotwinsize=0 reltol=1e-7 abstol=1e-10 vntol=1e-8 numdgt=12
+Vdc in 0 24
+Vclock pwm 0 pulse(0 1 2.4999u 0.2n 0.2n 4.9998u 10u)
+.model sw4 SW(Ron=.004 Roff=100Meg Vt=.5 Vh=0)
+.model rect D(Ron=.01 Roff=100Meg Vfwd=.35)
+Sb in bx pwm 0 sw4
+Db 0 bx rect
+Lb bx bo 100u Rser=.015 IC=2
+Cb bo 0 100u Rser=.02 IC=12
+Rb bo 0 6
+Lu in sx 100u Rser=.015 IC=4
+Su sx 0 pwm 0 sw4
+Du sx so rect
+Cu so 0 100u Rser=.02 IC=48
+Ru so 0 24
+* Two equal-duty 40 kHz legs. Leg 2 has 10 percent extra inductance.
+Vbat bat 0 200
+Vrail fix 0 420
+Rf fix bus .05
+Cdc bus 0 2720u Rser=.02 IC=420
+Lleg1 bat leg1 330u Rser=.012 IC=15.625
+Lleg2 bat leg2 363u Rser=.012 IC=15.625
+.param duty=0.4739955357142857 period=25u
+Vt1 g1 0 pulse(-1 1 {(1-duty)*period/2-.1n} .2n .2n {duty*period-.2n} {period})
+Vt2 g2 0 pulse(1 -1 {duty*period/2-.1n} .2n .2n {(1-duty)*period-.2n} {period})
+.model sw47 SW(Ron=.047 Roff=100Meg Vt=0 Vh=0)
+S1h bus leg1 g1 0 sw47
+S1l leg1 0 0 g1 sw47
+S2h bus leg2 g2 0 sw47
+S2l leg2 0 0 g2 sw47
+.tran 0 500u 0 10n uic
+.meas tran buck_pp PP I(Lb) FROM 140u TO 150u
+.meas tran boost_pp PP I(Lu) FROM 140u TO 150u
+.meas tran buck_out AVG V(bo) FROM 140u TO 150u
+.meas tran boost_out AVG V(so) FROM 140u TO 150u
+.meas tran leg1_pp PP I(Lleg1) FROM 475u TO 500u
+.meas tran leg2_pp PP I(Lleg2) FROM 475u TO 500u
+.meas tran dc_avg AVG V(bus) FROM 475u TO 500u
+.end

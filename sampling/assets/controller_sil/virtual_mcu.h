@@ -126,6 +126,8 @@ static void dispatch(VirtualMCU *m,const Spec *p,double t,double v,int dc,
     schedule_frame(m,p);
 }
 
+#include "network_bridge.h"
+
 /* Transition samples are right-continuous. Record the current state at each
    plant boundary, including ADC acquisition, ISR, timer and gate events. */
 static void sample_switch(VirtualMCU *m,const Spec *p,double t,double bus,int pre) {
@@ -134,6 +136,7 @@ static void sample_switch(VirtualMCU *m,const Spec *p,double t,double bus,int pr
     double pin=m->filtered_i*p->i_gain+p->i_zero;
     extrema(bus,m->actual_i,ub,pin);
     if(!sw.detail || t<sw.start-EPS_US || t>=sw.stop-EPS_US)return;
+    if(sw.network && !port_row())sw.error=1;
     double vals[]={t,ub,d.bridge_i,d.grid_i,d.cap_v,sw.ac.state,bus,dsp_pin(IINV),
         d.adc[IINV].sample*d.adc[IINV].gain+d.adc[IINV].offset,
         d.main.frame?d.main.code[IINV]:-1.,d.main.value[IINV],d.applied[INV],
@@ -173,9 +176,20 @@ static void integrate_mcu(VirtualMCU *m,const Spec *p,double begin,double *v,dou
         }
         double duty=m->driving?(d.active?d.applied[BDC]:m->cmp/p->top):-1.;
         next=fmin(next,next_switch(p,t,m->base,duty));
+        if(sw.network){
+            next=fmin(next,t+maxstep*1e6);
+            if(!network_boundary(m,p,t,v)){m->error=16;return;}
+        }
         if(d.active)sample_switch(m,p,t,*v,pre);
         double dt=(next-t)*1.e-6;
         if(dt<=0) {m->error=1;return;}
+        if(sw.network){
+            if(!propagate_network(m,p,t,&next,v,heat,&energy,&load,&pv)){
+                m->error=16;return;
+            }
+            t=next;
+            continue;
+        }
         double dc_power=0, prev_i=m->actual_i, prev_v=*v;
         if(duty>=0. || m->actual_i!=0. || sw.amps[0]!=0. || sw.amps[1]!=0. || sw.amps[2]!=0. || sw.amps[3]!=0.) {
             double i1=0.,raw=0.,l=p->inductance*sw.count,r=p->resistance*sw.count;

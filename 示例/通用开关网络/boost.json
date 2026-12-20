@@ -1,0 +1,84 @@
+{
+  "format": "pcs-network-v1",
+  "title": "Boost 升压 · 24 → 48 V",
+  "duration_us": 150,
+  "max_step_ns": 50,
+  "parts": [
+    {
+      "ref": "V1",
+      "kind": "voltage",
+      "nodes": [
+        "IN",
+        "0"
+      ],
+      "value": 24
+    },
+    {
+      "ref": "Q1",
+      "kind": "nmos",
+      "nodes": [
+        "SW",
+        "G_Q",
+        "0"
+      ],
+      "value": 0.004
+    },
+    {
+      "ref": "D1",
+      "kind": "diode",
+      "nodes": [
+        "SW",
+        "OUT"
+      ],
+      "value": 0.35,
+      "rd": 0.01
+    },
+    {
+      "ref": "L1",
+      "kind": "ind",
+      "nodes": [
+        "IN",
+        "SW"
+      ],
+      "value": 0.0001,
+      "series_ohm": 0.015,
+      "ic": 4
+    },
+    {
+      "ref": "C1",
+      "kind": "cap",
+      "nodes": [
+        "OUT",
+        "0"
+      ],
+      "value": 0.0001,
+      "series_ohm": 0.02,
+      "ic": 48
+    },
+    {
+      "ref": "R1",
+      "kind": "res",
+      "nodes": [
+        "OUT",
+        "0"
+      ],
+      "value": 24.0
+    }
+  ],
+  "drivers": [
+    {
+      "high": "G_Q",
+      "hz": 100000,
+      "duty": 0.5
+    }
+  ],
+  "probes": [
+    "V(SW)",
+    "I(L1)",
+    "V(OUT)",
+    "G(G_Q)"
+  ],
+  "layout": {
+    "template": "boost"
+  }
+}

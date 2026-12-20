@@ -193,9 +193,10 @@ def windows(case):
             "metrics",
             "dsp",
             "timing",
+            "network",
         ):
             raise ValueError(
-                "窗口名请用英文字母开头的简短标识，避开 metrics、dsp、timing。"
+                "窗口名请用英文字母开头的简短标识，避开 metrics、dsp、timing、network。"
             )
         require(w, {"ms", "probes", "mode"}, "测量窗口")
         span = w.get("ms")
@@ -289,6 +290,7 @@ def assess(case, tr, captures):
             ("metrics", r["metrics"]),
             ("dsp", r["dsp"]),
             ("timing", timings(tr)),
+            ("network", r.get("network", {})),
         )
         for k, v in items.items()
     }
@@ -400,6 +402,7 @@ def experiment(data, case, folder, *, source=None, compiler=None):
         windows=captures,
         metrics=r["metrics"],
         dsp=r["dsp"],
+        **({"network_solver": r["network"]} if "network" in r else {}),
         timing=timings(tr),
         firmware=r["firmware"],
         network=r["power_network_sha256"],

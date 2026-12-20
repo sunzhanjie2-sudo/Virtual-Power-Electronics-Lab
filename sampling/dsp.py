@@ -26,6 +26,10 @@ FIELDS = {
     "gate_ns": ("PWM 至驱动延时", "ns", 0, 0, 5000),
     "bdc_dead_ns": ("BDC 死区", "ns", 0, 0, 5000),
     "inv_dead_ns": ("逆变死区", "ns", 0, 0, 5000),
+    "bdc_comp": ("BDC 死区补偿系数", "倍", 0, 0, 1.5),
+    "inv_comp": ("逆变死区补偿系数", "倍", 0, 0, 4),
+    "network_ns": ("电路步长 (0 快速)", "ns", 0, 0, 2000),
+    "ron_comp": ("桥臂压降前馈", "倍", 1, 0, 1.5),
 }
 ACTIONS = dict(
     leak_on="漏电注入",
@@ -237,6 +241,8 @@ def normalize(raw):
         x = raw.get(k, default)
         if type(x) not in (int, float) or not lo <= x <= hi:
             raise ValueError(f"{name} 应在 {lo:g} 至 {hi:g} {unit} 之间。")
+        if k == "network_ns" and 0 < x < 250:
+            raise ValueError("网络闭环的最大步长为 250 至 2000 ns。填 0 选用原逐开关模型。")
         if k in ("cycles", "aux_cycles", "debounce") and x != int(x):
             raise ValueError(f"{name} 须为整数。")
         cfg[k] = float(x)
@@ -324,6 +330,8 @@ def prepare(data, cfg, scans, spec, pins, plant):
         gate_delay_us=c["gate_ns"]*1e-3,
         bdc_dead_us=c["bdc_dead_ns"]*1e-3,
         inv_dead_us=c["inv_dead_ns"]*1e-3,
+        bdc_comp=c["bdc_comp"],
+        inv_comp=c["inv_comp"],
         # The built-in firmware retains total L for voltage feed-forward only.
         lcl_l1=plant["lcl_l1"],
         lcl_l2=plant["lcl_l2"],
@@ -496,6 +504,12 @@ def describe(r):
     rows = [
         f"主核中断执行 {d['main_calls']} 次，停顿 {d['frozen_frames']} 帧。辅核采样 {d['aux_frames']} 帧，心跳发送 {d['sent']} 帧、收到 {d['received']} 帧。"
     ]
+    if "network" in r:
+        n = r["network"]
+        rows.append(
+            f"双 DSP 网络闭环，最大步长 {n['max_step_ns']:g} ns，共 {n['steps']:,} 步，"
+            f"网络迭代 {n['iterations']:,} 次，节点电流最大残差 {n['kcl_peak_a']:.4g} A。"
+        )
     if "measured_w" in d:
         rows.extend(
             [
@@ -524,7 +538,13 @@ def notes(r):
         f"主核的中断预算按周期数除以主频计算，替代 F7 的固件时间。辅核每 {p['aux_period']:g} µs 一帧，漏电锁存于 {p['ILEAK_capture']:g} µs，中断写回于 {p['aux_irq']:g} µs。时间从各自帧起点算起。",
         f"并网与 Boost 计数上限分别为 {p['inv_top']:.0f}、{p['pv_top']:.0f}。装载占空比 D 生成调制量 m = 2D − 1。HERIC 按 |m| 给出有功脉宽，极性由 m 决定，其余时间旁路。死区内按电流方向判定续流。内置控制器用 L1 + L2 做前馈，IINV 和过流保护取 RSH_INV 处的 L1 电流。",
         f"L1 {p['lcl_l1']*1e6:g} µH，L2 {p['lcl_l2']*1e6:g} µH，Cf {p['lcl_cf']*1e6:g} µF，Rd {p['lcl_rd']:g} Ω。绕组总电阻各分一半。两电感电流以从桥到电网为正，iCf = iL1 − iL2 指向 INV_N。中点电压为 uCf + Rd × iCf。EPS 断开，电网有功取电网电压与 iL2 乘积的工频周期均值。",
+        f"网络闭环由主辅核和保护事件决定开关状态。每次换相重算节点电位，步长上限 {p['closed_graph']['max_step_ns']:g} ns。内置主核按 {p['ron_comp']:g} 倍补偿桥臂压降。MOSFET 取 2 × Ron，IGBT 按有功和旁路区间估算管压降与反并联二极管压降。器件参数保持不变。"
+        if "network" in r else
         "按 PWM 边沿、采样和控制事件分段积分，正常开关时子步不超过 2 µs。封锁后 L1 沿理想二极管续流至零。触点闭合且电网在线时保留 L2 对 Cf 的充放电。电池、两路光伏与逆变桥共用直流母线。未计算开关管寄生、反向恢复、接触电弧和尖峰。",
+        *([
+            "DC+ 电流残差 = 预充 + 电池桥注入 + 两路升压二极管电流 − 逆变级取流 − 电容充电电流 − 泄放电流。端电压 = 内部电压 + ESR × 电容充电电流。残差仅用于检查数值求解。",
+            "光伏在交流使能前隔离，有光照时输入电容初值为开路电压。封锁后保留半导体续流，机械触点断开按理想隔离、串联电感电流归零处理。漏电为外部注入，未模拟电弧、开关瞬态或寄生耦合。",
+        ] if "network" in r else []),
         "示波器总览记录的是 100 µs 间隔的瞬时值。默认直连通道的峰谷带来自子步极值。示波器在 500 µs/div 及以下自动切换到逐开关记录。可对照单个载波周期与 IINV 采样时刻，导出的原始点为非均匀时间序列。驱动后等效占空比仅供估算，实际功率按逐段开关状态积分。",
         f"辅核有独立许可线。心跳采用单报文延时模型，单程延迟 {p['latency_us']:g} µs，超时 {p['timeout_us']:g} µs。未模拟总线仲裁和芯片指令。Watch 由固件定义，内置主核分别记录 L1 电流给定和误差，辅核记录漏电绝对值与连续越限帧数。",
         "固件与宿主源码 SHA-256　" + r["firmware"],

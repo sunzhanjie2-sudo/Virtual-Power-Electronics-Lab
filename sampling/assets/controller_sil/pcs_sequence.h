@@ -169,6 +169,10 @@ static double bdc_isr(const Spec *p, double volts, double amps, double reference
 #define POWER_SCALE 1.0
 
 /* Grid current PI + line voltage and inductance feed-forward. */
+/* Feed-forward gains only. Blanking still runs in the PWM hardware model. */
+#define BDC_COMP(io) ((io)->bdc_comp)
+#define INV_COMP(io) ((io)->inv_comp)
+#define RON_COMP(io) ((io)->ron_comp)
 static void Grid_Current(DspIO *io) {
     double bus=fmax(ADC_Read(io,VBUS),1.);
     double peak=1.41421356237*bound(POWER_SCALE*io->demand_w/io->line_rms,
@@ -179,11 +183,25 @@ static void Grid_Current(DspIO *io) {
     double err=ref-ADC_Read(io,IINV);
     double line=ADC_Read(io,VG)+1.41421356237*io->line_rms*
                  (sin(a)-sin(io->theta-io->omega*io->v_delay));
-    double ff=line+peak*(io->ac_r*sin(a)+io->omega*io->ac_l*cos(a));
+    double series=io->ac_r+2.*RON_COMP(io)*io->switch_r;
+    double offset=0.;
+    if(io->switch_v0>0. || io->diode_v0>0.) {
+        /* HERIC bypass conducts through one IGBT and one diode. During the
+           active interval forward power uses two IGBTs, reverse two diodes.
+           Approximate active fraction from line voltage; smooth at +/-2 A. */
+        double i=peak*sin(a), sign=bound(i/2.,-1.,1.);
+        double devices=1.+sign*bound(line/bus,-1.,1.);
+        series=io->ac_r+RON_COMP(io)*(devices*io->switch_r+(2.-devices)*io->diode_r);
+        offset=RON_COMP(io)*sign*(devices*io->switch_v0+(2.-devices)*io->diode_v0);
+    }
+    double ff=line+peak*(series*sin(a)+io->omega*io->ac_l*cos(a))+offset;
     double raw=ff+io->kp*err+io->mem[0];
     double out=bound(raw,-io->mod_limit*bus,io->mod_limit*bus);
     if((raw-out)*err<=0.) io->mem[0]=bound(io->mem[0]+io->ki*err*io->dt,-80.,80.);
-    PWM_SetDuty(io,INV,.5+.5*out/bus);
+    if(INV_COMP(io)>0. && io->inv_blank>0.) {
+        double trim=INV_COMP(io)*io->inv_blank*bound(ADC_Read(io,IINV)/2.,-1.,1.);
+        PWM_SetDuty(io,INV,.5+.5*bound(out/bus+trim,-io->mod_limit,io->mod_limit));
+    } else PWM_SetDuty(io,INV,.5+.5*out/bus);
     Watch(io,0,ref);
     Watch(io,1,err);
 }
@@ -238,11 +256,19 @@ static void ADC_ISR(DspIO *io,const Spec *p,double reference,double load_w,
         if(io->enabled) io->mem[22]=bound(io->mem[22]+io->dt*error/.06,-10.,10.);
         double target=reference+io->mem[22]+v-io->mem[20];
         double w=io->enabled?POWER_SCALE*io->demand_w:0.;
-        w+=io->ac_r*(w/io->line_rms)*(w/io->line_rms);
+        w+=(io->ac_r+2.*RON_COMP(io)*io->switch_r)*(w/io->line_rms)*(w/io->line_rms);
         double raw=bdc_isr(p,v,ADC_Read(io,IBAT),target,
                            w>=0?w/p->ac_eff:w*p->ac_eff,
                            p->eta_pv*io->mem[21],available_a,command_a);
-        PWM_SetDuty(io,BDC,raw/p->top);
+        double duty=raw/p->top;
+        if(BDC_COMP(io)>0. && io->bdc_blank>0.) {
+            /* Smooth the sign over the estimated combined phase ripple.
+               L is the equivalent inductance; the ADC measures total current. */
+            double on=bound(1.-p->battery/p->target,0.,1.);
+            double knee=fmax(2.,.7*p->battery*on*p->top*1e-6/(p->timer_mhz*p->inductance));
+            duty-=BDC_COMP(io)*io->bdc_blank*bound(ADC_Read(io,IBAT)/knee,-1.,1.);
+        }
+        PWM_SetDuty(io,BDC,duty);
     }
     if(!io->enabled) {
         for(int j=0;j<16;j++) io->mem[j]=0.;

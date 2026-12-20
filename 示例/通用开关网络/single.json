@@ -1,0 +1,202 @@
+{
+  "format": "pcs-network-v1",
+  "title": "H4 全桥 · 单相并网",
+  "parts": [
+    {
+      "ref": "C_DC",
+      "kind": "cap",
+      "nodes": [
+        "DC_P",
+        "0"
+      ],
+      "value": 0.0027199999999999998,
+      "series_ohm": 0.02,
+      "ic": 420.0
+    },
+    {
+      "ref": "R_FIXTURE",
+      "kind": "res",
+      "nodes": [
+        "DC_P",
+        "FIX"
+      ],
+      "value": 0.05
+    },
+    {
+      "ref": "V_FIXTURE",
+      "kind": "voltage",
+      "nodes": [
+        "FIX",
+        "0"
+      ],
+      "value": 420.0
+    },
+    {
+      "ref": "Q_H1",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_HAH",
+        "SW_L"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H2",
+      "kind": "nmos",
+      "nodes": [
+        "SW_L",
+        "G_HAL",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H3",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_HBH",
+        "GRID_N"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H4",
+      "kind": "nmos",
+      "nodes": [
+        "GRID_N",
+        "G_HBL",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "L1_L",
+      "kind": "ind",
+      "nodes": [
+        "SW_L",
+        "X_L"
+      ],
+      "value": 0.0006,
+      "series_ohm": 0.0225,
+      "ic": 36.889813507643
+    },
+    {
+      "ref": "L2_L",
+      "kind": "ind",
+      "nodes": [
+        "X_L",
+        "GRID_L"
+      ],
+      "value": 0.00025,
+      "series_ohm": 0.0225,
+      "ic": 36.89252771408074
+    },
+    {
+      "ref": "C_F_L",
+      "kind": "cap",
+      "nodes": [
+        "X_L",
+        "RC_L"
+      ],
+      "value": 4.7e-06,
+      "ic": 326.1051724735417
+    },
+    {
+      "ref": "R_D_L",
+      "kind": "res",
+      "nodes": [
+        "RC_L",
+        "GRID_N"
+      ],
+      "value": 2.2
+    },
+    {
+      "ref": "V_GRID_L",
+      "kind": "voltage",
+      "nodes": [
+        "GRID_L",
+        "GRID_N"
+      ],
+      "value": 0.0,
+      "amp": 325.2691193458119,
+      "hz": 50.0,
+      "angle_deg": 90
+    }
+  ],
+  "coupling": [],
+  "drivers": [
+    {
+      "high": "G_HAH",
+      "low": "G_HAL",
+      "duty": 0.5,
+      "depth": 0.38927048958299754,
+      "angle_deg": 91.72830245633597,
+      "hz": 24000.0,
+      "carrier_deg": 0.0,
+      "dead_ns": 0,
+      "sine_hz": 50.0
+    },
+    {
+      "high": "G_HBH",
+      "low": "G_HBL",
+      "duty": 0.5,
+      "depth": -0.38927048958299754,
+      "angle_deg": 91.72830245633597,
+      "hz": 24000.0,
+      "carrier_deg": 0.0,
+      "dead_ns": 0,
+      "sine_hz": 50.0
+    }
+  ],
+  "duration_us": 500,
+  "max_step_ns": 200,
+  "probes": [
+    "V(SW_L,GRID_N)",
+    "I(L1_L)",
+    "I(L2_L)",
+    "V(DC_P)"
+  ],
+  "layout": {
+    "topology": "single",
+    "power": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0
+    }
+  }
+}

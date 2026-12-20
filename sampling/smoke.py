@@ -923,6 +923,67 @@ def _point_click(root,canvas,key,state=0):
     root.update()
 
 
+def _network_lab(app,target,images):
+    root=app.root
+    before=deepcopy(app.data)
+    end=monotonic()+30
+    root.update()
+    while app.editor.calculating and monotonic()<end:
+        root.update()
+        sleep(.01)
+    app.editor.lab_menu.invoke("双 DSP 网络闭环…")
+    closed = app.editor.closed_panel
+    root.update()
+    assert closed.step.get() == "2000"
+    if images:
+        _snapshot(closed, target.with_name("closed-config.png"))
+    closed.destroy()
+    app.editor.lab_menu.invoke("通用开关网络…")
+    panel=app.network_lab
+    def finish():
+        end=monotonic()+20
+        root.update()
+        while panel.future is not None and monotonic()<end:
+            root.update()
+            sleep(.01)
+        root.update()
+        assert panel.future is None and panel.record is not None,panel.status.get()
+    try:
+        finish()
+        first=panel.record
+        pp=first.measure("I(L_BDC1)",475)["pp"]
+        assert 7.95<pp<7.97
+        panel.fit(True)
+        if images:_snapshot(panel,target.with_name("network.png"))
+        x,y=panel.canvas.positions["Q_BDC1H"]
+        for event in ("<ButtonPress-1>","<ButtonRelease-1>"):
+            panel.canvas.event_generate(event,x=x,y=y)
+        root.update()
+        assert panel.ref=="Q_BDC1H" and "I(Q_BDC1H)" in panel.keys,panel.keys
+        panel.defaults()
+        panel.choose("L_BDC1")
+        field=panel.fields["value"][0]
+        field.delete(0,"end")
+        field.insert(0,"363")
+        panel.run()
+        finish()
+        panel.fit(True)
+        assert panel.scope.previous is first
+        new_pp=panel.record.measure("I(L_BDC1)",475)["pp"]
+        assert 7.22<new_pp<7.25
+        panel.refine()
+        finish()
+        assert panel.record.checked
+        if images:_snapshot(panel,target.with_name("network-overlay.png"))
+        panel.load("current")
+        finish()
+        assert app.data==before and panel.current=="current"
+        return dict(bdc_pp_a=pp,modified_pp_a=new_pp,project_rows=panel.record.meta["rows"])
+    finally:
+        panel.close()
+        root.update()
+
+
 def _logic_bench(app, target, images):
     from . import prototype as vp
     root = app.root
@@ -960,7 +1021,24 @@ def _logic_bench(app, target, images):
         assert (panel.out/"report.html").is_file()
         assert panel.rows[1]["timing"]["leak_to_block_us"]==528.125
         if images:_snapshot(panel,target.with_name("ai-acceptance.png"))
+        panel.debug.invoke()
+        root.update()
+        debug=b.debug_panel
+        assert debug.selected and debug.mode.current()==0
         panel.close()
+        root.update()
+        debug.run(Path(tmp)/"debug")
+        end=monotonic()+130
+        while debug.future is not None and monotonic()<end:
+            root.update()
+            sleep(.02)
+        root.update()
+        diag=debug.result
+        assert diag and diag["outcome"]=="repaired" and len(diag["checks"])==6,diag and diag["notes"]
+        assert diag["steps"][0]["fault_ms"]==1525 and diag["steps"][diag["selected"]-1]["end_w"]>5900
+        assert (debug.out/"recommended.json").is_file()
+        if images:_snapshot(debug,target.with_name("ai-debug.png"))
+        debug.close()
         root.update()
     assert app.data==original and b.trial.matches(original)
     record, tick, keys = b.trial, b.trial.tick, b.keys[:]
@@ -1385,7 +1463,7 @@ def _logic_bench(app, target, images):
     app._replace(original)
     app.open_switching()
     root.update()
-    return dict(ai_lab=["pass","pass","fail"],shared_mcu=True,pwm_substeps=True,device_gates=len(devices),cap_probes=True,scope_auto_timebase=True,scope_event_trigger=True,scope_zoom_us=1,precharge_feedback_v=pre_v,early_reset_count=41,trip_ms=1800.3,
+    return dict(ai_debug=dict(steps=len(diag["steps"]),outcome=diag["outcome"],rebuild=diag["rebuild"]["state"],checks=len(diag["checks"])),ai_lab=["pass","pass","fail"],shared_mcu=True,pwm_substeps=True,device_gates=len(devices),cap_probes=True,scope_auto_timebase=True,scope_event_trigger=True,scope_zoom_us=1,precharge_feedback_v=pre_v,early_reset_count=41,trip_ms=1800.3,
                 font_sizes=display.SIZES, font_preserves_trial=True,dual_dsp_w=meter,
                 delayed_load_us=75,dual_leak_us=1800528.125,
                 signal_count=nsignals, chain_stages=len(library.visible), cursor_reused_plot=True,
@@ -1802,6 +1880,7 @@ def execute(workbench, target, images=False, *, pwr=False):
         initial_topology = workbench.data["topology"]
         assert initial_topology == project.DEFAULT_TOPOLOGY
         summary["release_history"] = _release_history(workbench, target, images)
+        summary["network_lab"] = _network_lab(workbench, target, images)
         summary["logic_bench"] = _logic_bench(workbench, target, images)
         summary["probes"] = _probe_test(workbench, target, images)
         summary["architecture_maps"] = _architecture_diagrams(workbench, target, images)

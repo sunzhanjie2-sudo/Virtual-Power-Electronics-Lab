@@ -1,0 +1,438 @@
+{
+  "format": "pcs-lab-v1",
+  "project": "6kW单相并网.json",
+  "cases": [
+    {
+      "name": "并网 · 导通压降前馈",
+      "duration_ms": 2100,
+      "scenario": "dsp_run",
+      "set": {
+        "dsp.network_ns": 2000,
+        "dsp.ron_comp": 1
+      },
+      "windows": {
+        "loop": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "bridge_a",
+            "pin_iinv",
+            "hold_iinv",
+            "adc_iinv",
+            "i_read",
+            "inv_duty",
+            "qh1_gate",
+            "qh5_gate"
+          ],
+          "mode": "native"
+        },
+        "bus": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "net_bdc_a",
+            "pv1_diode_a",
+            "pv2_diode_a",
+            "net_inv_a",
+            "cap_a",
+            "net_kcl_a",
+            "bus_v",
+            "storage_v",
+            "pre_a"
+          ],
+          "mode": "native"
+        },
+        "gates": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          2000,
+          2000
+        ],
+        "gates.overlap_us": [
+          0,
+          0
+        ],
+        "dsp.measured_w": [
+          5820,
+          6180
+        ]
+      }
+    },
+    {
+      "name": "并网 · 步长减半",
+      "duration_ms": 2100,
+      "scenario": "dsp_run",
+      "set": {
+        "dsp.network_ns": 1000,
+        "dsp.ron_comp": 1
+      },
+      "windows": {
+        "loop": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "bridge_a",
+            "pin_iinv",
+            "hold_iinv",
+            "adc_iinv",
+            "i_read",
+            "inv_duty",
+            "qh1_gate",
+            "qh5_gate"
+          ],
+          "mode": "native"
+        },
+        "bus": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "net_bdc_a",
+            "pv1_diode_a",
+            "pv2_diode_a",
+            "net_inv_a",
+            "cap_a",
+            "net_kcl_a",
+            "bus_v",
+            "storage_v",
+            "pre_a"
+          ],
+          "mode": "native"
+        },
+        "gates": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          1000,
+          1000
+        ],
+        "gates.overlap_us": [
+          0,
+          0
+        ],
+        "dsp.measured_w": [
+          5820,
+          6180
+        ]
+      }
+    },
+    {
+      "name": "整流充电 · 5 kW",
+      "duration_ms": 2100,
+      "scenario": "dsp_run",
+      "set": {
+        "dsp.network_ns": 2000,
+        "dsp.ron_comp": 1,
+        "power.power_w": -5000,
+        "power.pv_power_w": 0
+      },
+      "windows": {
+        "loop": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "bridge_a",
+            "pin_iinv",
+            "hold_iinv",
+            "adc_iinv",
+            "i_read",
+            "inv_duty",
+            "qh1_gate",
+            "qh5_gate"
+          ],
+          "mode": "native"
+        },
+        "bus": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "net_bdc_a",
+            "pv1_diode_a",
+            "pv2_diode_a",
+            "net_inv_a",
+            "cap_a",
+            "net_kcl_a",
+            "bus_v",
+            "storage_v",
+            "pre_a"
+          ],
+          "mode": "native"
+        },
+        "gates": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          2000,
+          2000
+        ],
+        "gates.overlap_us": [
+          0,
+          0
+        ],
+        "dsp.measured_w": [
+          -5150,
+          -4850
+        ]
+      }
+    },
+    {
+      "name": "漏电 · 辅核封锁",
+      "duration_ms": 2100,
+      "scenario": "dsp_leak",
+      "set": {
+        "dsp.network_ns": 2000,
+        "dsp.ron_comp": 1
+      },
+      "windows": {
+        "trip": {
+          "ms": [
+            1799.9,
+            1800.9
+          ],
+          "probes": [
+            "leak_input",
+            "leak_code",
+            "leak_count",
+            "permit",
+            "dsp_trip",
+            "qh1_gate",
+            "bdc1_gate",
+            "bridge_a"
+          ],
+          "mode": "native"
+        },
+        "off": {
+          "ms": [
+            1800.53,
+            1801.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          2000,
+          2000
+        ],
+        "timing.leak_to_block_us": [
+          0,
+          600
+        ],
+        "off.any_drive_us": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "IGBT · 逆变并网",
+      "duration_ms": 2100,
+      "scenario": "dsp_run",
+      "set": {
+        "dsp.network_ns": 2000,
+        "dsp.ron_comp": 1,
+        "power.switch_device": 1
+      },
+      "windows": {
+        "loop": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "bridge_a",
+            "pin_iinv",
+            "hold_iinv",
+            "adc_iinv",
+            "i_read",
+            "inv_duty",
+            "qh1_gate",
+            "qh5_gate"
+          ],
+          "mode": "native"
+        },
+        "bus": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "net_bdc_a",
+            "pv1_diode_a",
+            "pv2_diode_a",
+            "net_inv_a",
+            "cap_a",
+            "net_kcl_a",
+            "bus_v",
+            "storage_v",
+            "pre_a"
+          ],
+          "mode": "native"
+        },
+        "gates": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          2000,
+          2000
+        ],
+        "gates.overlap_us": [
+          0,
+          0
+        ],
+        "dsp.measured_w": [
+          5820,
+          6180
+        ]
+      }
+    },
+    {
+      "name": "IGBT · 整流充电",
+      "duration_ms": 2100,
+      "scenario": "dsp_run",
+      "set": {
+        "dsp.network_ns": 2000,
+        "dsp.ron_comp": 1,
+        "power.power_w": -5000,
+        "power.pv_power_w": 0,
+        "power.switch_device": 1
+      },
+      "windows": {
+        "loop": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "bridge_a",
+            "pin_iinv",
+            "hold_iinv",
+            "adc_iinv",
+            "i_read",
+            "inv_duty",
+            "qh1_gate",
+            "qh5_gate"
+          ],
+          "mode": "native"
+        },
+        "bus": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "net_bdc_a",
+            "pv1_diode_a",
+            "pv2_diode_a",
+            "net_inv_a",
+            "cap_a",
+            "net_kcl_a",
+            "bus_v",
+            "storage_v",
+            "pre_a"
+          ],
+          "mode": "native"
+        },
+        "gates": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          2000,
+          2000
+        ],
+        "gates.overlap_us": [
+          0,
+          0
+        ],
+        "dsp.measured_w": [
+          -5150,
+          -4850
+        ]
+      }
+    }
+  ]
+}

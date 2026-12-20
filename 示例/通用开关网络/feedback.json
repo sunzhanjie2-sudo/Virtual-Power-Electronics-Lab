@@ -1,0 +1,94 @@
+{
+  "format": "pcs-network-v1",
+  "title": "Buck 闭环 · 参考阶跃",
+  "duration_us": 6000,
+  "max_step_ns": 100,
+  "parts": [
+    {
+      "ref": "V1",
+      "kind": "voltage",
+      "nodes": [
+        "IN",
+        "0"
+      ],
+      "value": 24
+    },
+    {
+      "ref": "Q1",
+      "kind": "nmos",
+      "nodes": [
+        "IN",
+        "G_Q",
+        "SW"
+      ],
+      "value": 0.004
+    },
+    {
+      "ref": "D1",
+      "kind": "diode",
+      "nodes": [
+        "0",
+        "SW"
+      ],
+      "value": 0.35,
+      "rd": 0.01
+    },
+    {
+      "ref": "L1",
+      "kind": "ind",
+      "nodes": [
+        "SW",
+        "OUT"
+      ],
+      "value": 0.0001,
+      "series_ohm": 0.015,
+      "ic": 2
+    },
+    {
+      "ref": "C1",
+      "kind": "cap",
+      "nodes": [
+        "OUT",
+        "0"
+      ],
+      "value": 0.0001,
+      "series_ohm": 0.02,
+      "ic": 12
+    },
+    {
+      "ref": "R1",
+      "kind": "res",
+      "nodes": [
+        "OUT",
+        "0"
+      ],
+      "value": 6.0
+    }
+  ],
+  "drivers": [
+    {
+      "high": "G_Q",
+      "hz": 100000,
+      "duty": 0.5,
+      "feedback": {
+        "probe": "V(OUT)",
+        "target": 12,
+        "after": 14,
+        "step_us": 1200,
+        "kp": 0.008,
+        "ki": 45,
+        "min": 0.08,
+        "max": 0.9
+      }
+    }
+  ],
+  "probes": [
+    "V(OUT)",
+    "I(L1)",
+    "M(G_Q)",
+    "G(G_Q)"
+  ],
+  "layout": {
+    "template": "buck"
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "format": "pcs-network-v1",
+  "title": "DAB · 单移相",
+  "parts": [
+    {
+      "ref": "C_DC",
+      "kind": "cap",
+      "nodes": [
+        "DC_P",
+        "0"
+      ],
+      "value": 0.0027199999999999998,
+      "series_ohm": 0.02,
+      "ic": 420.0
+    },
+    {
+      "ref": "R_BLEED",
+      "kind": "res",
+      "nodes": [
+        "DC_P",
+        "0"
+      ],
+      "value": 1000000.0
+    },
+    {
+      "ref": "B_STR1",
+      "kind": "pv",
+      "nodes": [
+        "0",
+        "PV1_RAW"
+      ],
+      "value": 300.0,
+      "imp": 3.3333333333333335,
+      "voc": 360.0
+    },
+    {
+      "ref": "V_PV1",
+      "kind": "voltage",
+      "nodes": [
+        "PV1_P",
+        "PV1_RAW"
+      ],
+      "value": 0.0
+    },
+    {
+      "ref": "C_IN1",
+      "kind": "cap",
+      "nodes": [
+        "PV1_P",
+        "0"
+      ],
+      "value": 4.7e-05,
+      "series_ohm": 0.02,
+      "ic": 300.0
+    },
+    {
+      "ref": "L_PV1",
+      "kind": "ind",
+      "nodes": [
+        "PV1_P",
+        "PV1_SW"
+      ],
+      "value": 0.00056,
+      "series_ohm": 0.035,
+      "ic": 3.3333333333333335
+    },
+    {
+      "ref": "D_PV1",
+      "kind": "diode",
+      "nodes": [
+        "PV1_SW",
+        "DC_P"
+      ],
+      "value": 1.3
+    },
+    {
+      "ref": "Q_PV1",
+      "kind": "nmos",
+      "nodes": [
+        "PV1_SW",
+        "G_PV1",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "B_STR2",
+      "kind": "pv",
+      "nodes": [
+        "0",
+        "PV2_RAW"
+      ],
+      "value": 300.0,
+      "imp": 3.3333333333333335,
+      "voc": 360.0
+    },
+    {
+      "ref": "V_PV2",
+      "kind": "voltage",
+      "nodes": [
+        "PV2_P",
+        "PV2_RAW"
+      ],
+      "value": 0.0
+    },
+    {
+      "ref": "C_IN2",
+      "kind": "cap",
+      "nodes": [
+        "PV2_P",
+        "0"
+      ],
+      "value": 4.7e-05,
+      "series_ohm": 0.02,
+      "ic": 300.0
+    },
+    {
+      "ref": "L_PV2",
+      "kind": "ind",
+      "nodes": [
+        "PV2_P",
+        "PV2_SW"
+      ],
+      "value": 0.00056,
+      "series_ohm": 0.035,
+      "ic": 3.3333333333333335
+    },
+    {
+      "ref": "D_PV2",
+      "kind": "diode",
+      "nodes": [
+        "PV2_SW",
+        "DC_P"
+      ],
+      "value": 1.3
+    },
+    {
+      "ref": "Q_PV2",
+      "kind": "nmos",
+      "nodes": [
+        "PV2_SW",
+        "G_PV2",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "V_BAT",
+      "kind": "voltage",
+      "nodes": [
+        "BAT_P",
+        "BAT_N"
+      ],
+      "value": 200.0
+    },
+    {
+      "ref": "R_BATREF",
+      "kind": "res",
+      "nodes": [
+        "BAT_N",
+        "0"
+      ],
+      "value": 10000.0
+    },
+    {
+      "ref": "Q_LB1_1",
+      "kind": "nmos",
+      "nodes": [
+        "BAT_P",
+        "G_LB1P",
+        "LB1_P"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_LB1_2",
+      "kind": "nmos",
+      "nodes": [
+        "LB1_P",
+        "G_LB1N",
+        "BAT_N"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_LB1_3",
+      "kind": "nmos",
+      "nodes": [
+        "BAT_P",
+        "G_LB1N",
+        "LB1_N"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_LB1_4",
+      "kind": "nmos",
+      "nodes": [
+        "LB1_N",
+        "G_LB1P",
+        "BAT_N"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "L_TR1_L",
+      "kind": "ind",
+      "nodes": [
+        "LB1_W",
+        "LB1_N"
+      ],
+      "value": 0.0011337868480725624
+    },
+    {
+      "ref": "R_LV1",
+      "kind": "res",
+      "nodes": [
+        "LB1_P",
+        "LB1_W"
+      ],
+      "value": 0.012
+    },
+    {
+      "ref": "Q_HB1_1",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_HB1P",
+        "HB1_P"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_HB1_2",
+      "kind": "nmos",
+      "nodes": [
+        "HB1_P",
+        "G_HB1N",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_HB1_3",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_HB1N",
+        "HB1_N"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_HB1_4",
+      "kind": "nmos",
+      "nodes": [
+        "HB1_N",
+        "G_HB1P",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "L_TR1_H",
+      "kind": "ind",
+      "nodes": [
+        "HB1_W",
+        "HB1_N"
+      ],
+      "value": 0.005
+    },
+    {
+      "ref": "L_LEAK1",
+      "kind": "ind",
+      "nodes": [
+        "HB1_P",
+        "HB1_W"
+      ],
+      "value": 6.5e-05,
+      "series_ohm": 0.02
+    },
+    {
+      "ref": "Q_H1",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_LP",
+        "SW_L"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H2",
+      "kind": "nmos",
+      "nodes": [
+        "SW_L",
+        "G_LN",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H3",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_LN",
+        "GRID_N"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H4",
+      "kind": "nmos",
+      "nodes": [
+        "GRID_N",
+        "G_LP",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H5",
+      "kind": "nmos",
+      "nodes": [
+        "SW_L",
+        "G_LZ",
+        "BYPASS"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_H6",
+      "kind": "nmos",
+      "nodes": [
+        "GRID_N",
+        "G_LZ",
+        "BYPASS"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "L1_L",
+      "kind": "ind",
+      "nodes": [
+        "SW_L",
+        "X_L"
+      ],
+      "value": 0.0006,
+      "series_ohm": 0.0225,
+      "ic": 36.889813507643
+    },
+    {
+      "ref": "L2_L",
+      "kind": "ind",
+      "nodes": [
+        "X_L",
+        "GRID_L"
+      ],
+      "value": 0.00025,
+      "series_ohm": 0.0225,
+      "ic": 36.89252771408074
+    },
+    {
+      "ref": "C_F_L",
+      "kind": "cap",
+      "nodes": [
+        "X_L",
+        "RC_L"
+      ],
+      "value": 4.7e-06,
+      "ic": 326.1051724735417
+    },
+    {
+      "ref": "R_D_L",
+      "kind": "res",
+      "nodes": [
+        "RC_L",
+        "GRID_N"
+      ],
+      "value": 2.2
+    },
+    {
+      "ref": "V_GRID_L",
+      "kind": "voltage",
+      "nodes": [
+        "GRID_L",
+        "GRID_N"
+      ],
+      "value": 0.0,
+      "amp": 325.2691193458119,
+      "hz": 50.0,
+      "angle_deg": 90
+    }
+  ],
+  "coupling": [
+    [
+      "L_TR1_H",
+      "L_TR1_L",
+      0.99999
+    ]
+  ],
+  "drivers": [
+    {
+      "high": "G_PV1",
+      "hz": 45000.0,
+      "duty": 0.28819526861302325,
+      "carrier_deg": 0.0
+    },
+    {
+      "high": "G_PV2",
+      "hz": 45000.0,
+      "duty": 0.28819526861302325,
+      "carrier_deg": 180.0
+    },
+    {
+      "high": "G_LB1P",
+      "low": "G_LB1N",
+      "hz": 40000.0,
+      "duty": 0.5,
+      "carrier_deg": 205.85345383212731,
+      "dead_ns": 0
+    },
+    {
+      "high": "G_HB1P",
+      "low": "G_HB1N",
+      "hz": 40000.0,
+      "duty": 0.5,
+      "carrier_deg": 180.0,
+      "dead_ns": 0
+    },
+    {
+      "high": "G_LP",
+      "low": "G_LN",
+      "zero": "G_LZ",
+      "depth": 0.7785409791659951,
+      "angle_deg": 91.72830245633597,
+      "hz": 24000.0,
+      "carrier_deg": 0.0,
+      "dead_ns": 0,
+      "sine_hz": 50.0
+    }
+  ],
+  "duration_us": 500,
+  "max_step_ns": 200,
+  "probes": [
+    "I(L_LEAK1)",
+    "I(L_TR1_L)",
+    "V(DC_P)",
+    "G(G_LB1P)",
+    "G(G_HB1P)"
+  ],
+  "layout": {
+    "topology": "dc_single",
+    "power": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "pv_power_w": 2000.0,
+      "pv1_share_pct": 50.0,
+      "pv_low_v": 300.0,
+      "pv2_low_v": 0.0,
+      "pv_eta": 97.0,
+      "pv_fs_khz": 45.0,
+      "pv_l_uh": 560.0,
+      "pv_dcr_mohm": 35.0,
+      "pv_peak_i_limit": 20.0,
+      "pv_mos_v": 650.0,
+      "pv_diode_v": 650.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 1.0,
+      "dc_charge_eta": 96.0,
+      "dc_phase_peak_a": 28.0,
+      "dc_mos_v": 650.0,
+      "grid_v": 230.0,
+      "grid_hz": 50.0,
+      "pf": 1.0,
+      "grid_limit_a": 30.0,
+      "ac_fs_khz": 24.0,
+      "ac_l1_uh": 600.0,
+      "ac_l2_uh": 250.0,
+      "ac_cf_uf": 4.7,
+      "ac_rd_ohm": 2.2,
+      "ac_copper_mohm": 45.0,
+      "grid_pcc_limit_a": 30.0,
+      "aux_vf": 1.25,
+      "ac_bypass_v": 650.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "battery_topology": 1.0,
+      "dc_turns_ratio": 0.0,
+      "dc_lv_switch_v": 650.0,
+      "iso_hv_dcr_mohm": 20.0,
+      "iso_lv_dcr_mohm": 12.0,
+      "iso_core_w": 1.5,
+      "dab_leakage_uh": 65.0,
+      "dab_hv_leg_nc": 0.0,
+      "dab_hv_dead_ns": 0.0,
+      "dab_lv_leg_nc": 0.0,
+      "dab_lv_dead_ns": 0.0,
+      "cllc_hv_l_uh": 20.0,
+      "cllc_hv_c_nf": 790.0,
+      "cllc_lv_l_uh": 0.0,
+      "cllc_lv_c_nf": 0.0,
+      "cllc_lm_uh": 200.0,
+      "cllc_gain_error_pct": 5.0,
+      "cllc_cr_hv_esr_mohm": 10.0,
+      "cllc_cr_lv_esr_mohm": 6.0,
+      "pv_input_cap_uf": 47.0,
+      "pv_input_esr_mohm": 20.0,
+      "pv_voc_ratio": 1.2,
+      "pv_phase_deg": 0.0,
+      "pv_mos_r_mohm": 47.0,
+      "pv_e_uj": 45.0,
+      "pv_e_ref_v": 400.0,
+      "pv_e_ref_a": 10.0,
+      "pv_core_w": 1.0,
+      "pv2_phase_deg": 180.0,
+      "pv_rectifier_v": 1.3,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5,
+      "ac_phase_deg": 0.0,
+      "ac_core_w": 1.5,
+      "grid_inverter_control": 0.0,
+      "grid_rectifier_control": 0.0,
+      "grid_control_bw_hz": 0.0,
+      "ac_bypass_r_mohm": 47.0
+    }
+  }
+}

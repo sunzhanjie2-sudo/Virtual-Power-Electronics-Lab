@@ -1,0 +1,144 @@
+{
+  "simulator": "LTspice 24.1.9",
+  "sha256": {
+    "交叉核验.cir": "eb02669bf7e7ad8c4bc7c35eccf597760a45dc0ddf945b99bf8d126d2e05bf0a",
+    "逆变级交叉核验.cir": "e3bb808d89b2a7288a5494ea39219165fc92b3be4ec54fa9700b55384df2d67e"
+  },
+  "measurements": {
+    "buck_pp": {
+      "deck": "交叉核验.cir",
+      "example": "buck",
+      "probe": "I(L1)",
+      "stat": "pp",
+      "begin_us": 140,
+      "end_us": 150,
+      "reference": 0.607342295553
+    },
+    "buck_out": {
+      "deck": "交叉核验.cir",
+      "example": "buck",
+      "probe": "V(OUT)",
+      "stat": "mean",
+      "begin_us": 140,
+      "end_us": 150,
+      "reference": 11.8215393801
+    },
+    "boost_pp": {
+      "deck": "交叉核验.cir",
+      "example": "boost",
+      "probe": "I(L1)",
+      "stat": "pp",
+      "begin_us": 140,
+      "end_us": 150,
+      "reference": 1.19652882237
+    },
+    "boost_out": {
+      "deck": "交叉核验.cir",
+      "example": "boost",
+      "probe": "V(OUT)",
+      "stat": "mean",
+      "begin_us": 140,
+      "end_us": 150,
+      "reference": 47.8549374357
+    },
+    "leg1_pp": {
+      "deck": "交叉核验.cir",
+      "example": "bdc",
+      "probe": "I(L_BDC1)",
+      "stat": "pp",
+      "begin_us": 475,
+      "end_us": 500,
+      "reference": 7.95726756776
+    },
+    "leg2_pp": {
+      "deck": "交叉核验.cir",
+      "example": "bdc",
+      "probe": "I(L_BDC2)",
+      "stat": "pp",
+      "begin_us": 475,
+      "end_us": 500,
+      "reference": 7.21252528721
+    },
+    "dc_avg": {
+      "deck": "交叉核验.cir",
+      "example": "bdc",
+      "probe": "V(DC_P)",
+      "stat": "mean",
+      "begin_us": 475,
+      "end_us": 500,
+      "reference": 420.687485642
+    },
+    "h4_p1": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "single",
+      "probe": "I(L1_L)",
+      "stat": "pp",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 3.91811631929
+    },
+    "h4_r1": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "single",
+      "probe": "I(L1_L)",
+      "stat": "rms",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 34.8082601289
+    },
+    "h4_p2": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "single",
+      "probe": "I(L2_L)",
+      "stat": "pp",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 1.5643726844
+    },
+    "h4_r2": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "single",
+      "probe": "I(L2_L)",
+      "stat": "rms",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 34.8607005246
+    },
+    "heric_p1": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "heric",
+      "probe": "I(L1_L)",
+      "stat": "pp",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 6.28689566639
+    },
+    "heric_r1": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "heric",
+      "probe": "I(L1_L)",
+      "stat": "rms",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 34.8294427119
+    },
+    "heric_p2": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "heric",
+      "probe": "I(L2_L)",
+      "stat": "pp",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 1.6948401306
+    },
+    "heric_r2": {
+      "deck": "逆变级交叉核验.cir",
+      "example": "heric",
+      "probe": "I(L2_L)",
+      "stat": "rms",
+      "begin_us": 250,
+      "end_us": 500,
+      "reference": 34.8668212871
+    }
+  }
+}

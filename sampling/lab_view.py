@@ -152,6 +152,8 @@ class Panel(tk.Toplevel):
             foot, "打开报告", lambda: os.startfile(self.out / "report.html")
         )
         self.folder = btn(foot, "数据目录", lambda: os.startfile(self.out))
+        self.debug = btn(foot, "调试此项", self.diagnose)
+        self.debug.config(state="disabled")
         self.note = label(
             bar(side="bottom"), "", MUTED, 13, wraplength=770, justify="left"
         )
@@ -325,6 +327,8 @@ class Panel(tk.Toplevel):
             w.config(state="disabled" if flag else "normal")
         self.choice.config(state="disabled" if flag else "readonly")
         self.cancel.config(state="normal" if flag else "disabled")
+        row = self.selected()
+        self.debug.config(state="normal" if not flag and row and not self.source and row["inputs"].get("scenario","dsp_run")=="dsp_run" else "disabled")
         self.html.config(
             state="normal"
             if not flag and self.out and (self.out / "report.html").is_file()
@@ -428,7 +432,13 @@ class Panel(tk.Toplevel):
             if r["status"] == "ok":
                 return r
 
+    def diagnose(self):
+        from .debug_view import open_debug
+        if not self.future and self.selected() and self.source is None:
+            open_debug(self.b,self.out/"result.json",int(self.tree.selection()[0])+1)
+
     def details(self, _=None):
+        self.debug.config(state="disabled")
         self.window.set("")
         self.window.config(values=[])
         self.replay.config(state="disabled")
@@ -451,6 +461,8 @@ class Panel(tk.Toplevel):
                 self.window.current(0)
             if not self.future:
                 self.replay.config(state="normal")
+                if self.source is None and r["inputs"].get("scenario","dsp_run")=="dsp_run":
+                    self.debug.config(state="normal")
             lines += [
                 "  ·  ".join(
                     f"{k} = {v:g} µs" for k, v in r["timing"].items() if v is not None

@@ -158,8 +158,10 @@ def notes(r):
         f"F7 每帧 {p['sample_us']:.3f} µs。IBAT 在 {p['i_capture']:.3f} µs 锁存，{p['i_ready']:.3f} µs 完成。VBUS 在 {p['capture_us']:.3f} µs 锁存，{p['ready_us']:.3f} µs 完成。两路均经等效一阶调理、采样和量化。",
         f"末通道就绪 {p['end_scan']:.3f} µs，响应延迟 {p['irq_delay']:g} µs，固件预算 {p['isr_us']:g} µs，写回 {s['write_us']:.3f} µs。ADC 和 PWM 从 MCU 初始化结束共同起算。只在写回之后的第一个计数归零点装载，恰好同刻则推迟一个周期。",
         f"共 {s['frame_count']} 帧，实际装载 {s['loads']} 次。PWM 周期 {s['period_us']:.4f} µs，上管占空比为比较值除以 {p['top']:.0f}。时间常数 {p['tau_i']:g} µs。电流正方向为电池放电。",
+        f"电池支路共 {p['bdc_legs']} 相。同步开关和电感绕组按工程元件参数求解，各相电流相加进入 IBAT。给定限幅，实际电流可过冲。"
+        if "network" in r else
         f"电池支路共 {p['bdc_legs']} 相。每相 L = {p['inductance'] * p['bdc_legs'] * 1e6:g} µH，R = {p['resistance'] * p['bdc_legs'] * 1e3:g} mΩ。每相按 L·di/dt = Vbat − s·Vbus − R·i 积分，接上轨时 s = 1，接下轨时 s = 0。各相电流相加后进入 IBAT。给定限幅，实际电流可过冲。按上轨通路电流与母线电压结算能量，效率不含电感铜耗。",
-        f"IBAT 理想比较器直接检查总电感电流，门限 {p['trip_lo']:g} / {p['trip_hi']:g} A。首次越限立即阻断电池桥，整机信号以 0.1 ms 记录，1 ms 任务锁定。关断后保留理想二极管续流，Kbat 断开按理想隔离处理。未模拟比较器传播与中断抢占。",
+        f"IBAT 理想比较器直接检查总电感电流，门限 {p['trip_lo']:g} / {p['trip_hi']:g} A。首次越限立即阻断电池桥，整机信号以 0.1 ms 记录，1 ms 任务锁定。关断后保留二极管续流，Kbat 断开按理想隔离处理。未模拟比较器传播与中断抢占。",
         "VBUS 缺样时暂停新占空比并封锁电池桥。电池限流改变电流指令上限。双 DSP 配置还逐开关求解逆变与光伏支路。固件为本机编译的 C99，时长按工程输入，未测目标板执行时间。",
     ]
 

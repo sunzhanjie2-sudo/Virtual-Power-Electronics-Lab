@@ -1,6 +1,83 @@
 # 虚拟电力电子实验室 · AI 自动化试验
 
-当前接口针对直流耦合单相 HERIC、双路 Boost、1 至 4 相同步 Buck/Boost 和双 DSP。桌面、命令行和 Python 共用同一条 C 求解链。所有结论仅适用于给定工程与行为模型。门极为逻辑量，未覆盖实际栅压、寄生、器件损耗与热验证。
+整机调试接口针对直流耦合单相 HERIC、双路 Boost、1 至 4 相同步 Buck/Boost 和双 DSP。桌面、命令行和 Python 共用同一条 C 求解链。所有结论仅适用于给定工程与行为模型。门极为逻辑量，未覆盖实际栅压、寄生、器件损耗与热验证。
+
+## 双 DSP 网络闭环
+
+**复现实验**　使用 6 kW 单相并网工程，直流母线目标 420 V，控制器使用内置 C 固件。命令在软件根目录执行，输出目录须为新路径。
+
+```powershell
+.\虚拟电力电子实验室.exe --lab-plan .\示例\网络闭环\复测清单.json --lab-output .\结果\网络复测
+.\虚拟电力电子实验室.exe --lab-plan .\示例\网络闭环\关闭前馈对照.json --lab-output .\结果\前馈对照
+.\虚拟电力电子实验室.exe --lab-debug .\结果\前馈对照\result.json --lab-case 1 --lab-output .\结果\前馈调试
+```
+
+第二条命令保留关闭前馈时的功率偏差，预期返回 4。第三条从这份未达标记录开始。调试器锁定原判据，先复现，再尝试按桥臂导通路径估算压降。候选还须通过并网、漏电、心跳、看门狗、光照阶跃和原工况复验。用 `report.html` 查验理由与波形。复验失败时保留原方案。
+
+**输入与判读**　在 `lab_run` 的工况 `set` 中设置 `dsp.network_ns`。0 采用快速逐开关模型，250 至 2000 为网络积分步长上限，单位 ns。边沿、锁存和中断可将步长进一步分割。`dsp.ron_comp` 为 0 至 1.5 的前馈倍数，1 表示按桥臂导通路径估计，0 关闭。MOSFET 有功区间按两管导通电阻估计。IGBT 用电网电压除以母线电压估算有功区间比例，逆变按两只 IGBT、反向按两只反并联二极管、旁路按一管一二极管计算，电流过零处在 ±2 A 内平滑过渡。实际导通电阻取自工程，前馈不改器件参数。网络模式不再对各端口额外乘固定效率。
+
+| 信号或字段 | 方向、单位和校核方法 |
+|---|---|
+| `net_bdc_a`、`net_inv_a` | 前者以电池桥注入 DC+ 为正，后者以逆变级从 DC+ 取流为正，单位 A |
+| `cap_a`、`storage_v` | 充电为正。端电压 `bus_v` 减内部电压 `storage_v` 等于电容电流 `cap_a` 乘 ESR。电流用 A，电阻用 Ω，电压用 V |
+| `net_kcl_a` | 同一时刻预充、电池桥和两路光伏注入之和，减去逆变级取流、充电和泄放电流，单位 A |
+| `network.kcl_peak_a` | 清单限值键，检查全网络节点最大电流残差，示例上限 10 µA。数值守恒不能替代实测精度校准 |
+| `network_solver` | 批次结果与 MCP 的 `lab_result` 内含步长、步数、迭代、重试、残差和电路标识。批次的 `network` 仍是主功率连接表摘要，单个 `run.json` 的 `network` 则为诊断对象 |
+
+**器件对照**　在同一个工况的 `set` 中指定 `power.switch_device` 为 0（MOSFET）或 1（IGBT），同时选用非零 `dsp.network_ns`。可改变 `power.bus_esr_mohm`、`power.mos_r_mohm`、`power.igbt_vce_v` 等参数。目录标注「网络闭环」的器件参数只供网络模式使用，快速模式将拒绝此类试验，避免比较无效。
+
+**适用范围**　固件运行在本机 C 宿主，采样以等效一阶调理、锁存与量化表示。光伏输入有光照时预置开路电压，交流使能前隔离。封锁后半导体可续流，机械触点理想分断时将已隔离绕组电流置零。EPS 断开，漏电由工况注入。该闭环适用于直流耦合单相 HERIC、同步电池桥和两路 Boost。独立网络的手工改线与其他拓扑不会自动接入双 DSP。
+
+## 通用开关网络试验
+
+验证电感纹波、驱动死区、LCL 分流、母线耦合时，使用独立开关网络。整机故障复现与保护判断继续使用下文的双 DSP 接口。
+
+```powershell
+.\虚拟电力电子实验室.exe --net-run bdc --net-output .\结果\双相基线 --net-check
+.\虚拟电力电子实验室.exe --net-run ".\示例\通用开关网络\feedback.json" --net-output .\结果\参考阶跃
+```
+
+每轮使用新目录。`--net-run` 可填写算例名、网络 JSON 或 PCS 工程 JSON。成功返回 0。失败时检查退出码和新目录内的 result.json，已存在的目录不会覆盖。
+
+本地 MCP 服务沿用下文启动方式。调用 `network_run(example="bdc", refine=True)` 读取 model、result、report 和本次 run 编号。复制 model，找到 parts 中 ref 为 L_BDC1 的项，将 value 从 0.000330 改为 0.000363，再调用 `network_run(model=修改后的对象, refine=True)`。对照 `result.last_cycle.measurements["I(L_BDC1)"].pp`、`I(C_DC)` 与 `V(DC_P)`，确认两次的载波与窗口一致。可用 `network_trace(run=编号, offset=-32, count=32)` 取末尾 32 行，每次最多 200 行。MCP 只接受数值模型，不运行用户 C 文件。
+
+- `measurements` 统计全程。`last_cycle` 是记录末尾一个第一组载波周期，时长不足一周期时省略。多频电路须按目标支路重新选窗。
+- `refined.delta` 是最大步长减半后全程均值、有效值、峰峰值和终值的变化。还要检查 `kcl_peak_a`、`energy.relative_pct`、`edge_regularizations` 与 `retries`。这些量反映数值一致性，无法单独确认器件模型准确。
+- 对同一时刻的两行保留原顺序。前一行是换流前，后一行是换流后。事件边沿之间是非均匀采样，积分必须按时间加权。
+- 算例可选 `buck`、`boost`、`feedback`、`bdc`、`charge`、`single`、`heric`、`dc_three`、`dab`、`cllc`。MCP 另可用 `current` 读取服务启动时指定的工程文件。详见[网络试验说明](示例/通用开关网络/使用说明.md)。
+
+## 快速开始　自主调试
+
+从示波器上方打开「实验 → AI 自主调试」，选择「四相 BDC 欠压示例」或「当前工程」，点击「开始调试」并选择结果的上级目录。已有失败记录时，可在「AI 自动化试验」中选中并网工况并点「调试此项」，原来的测量窗口和判据会随工况一起复验。
+
+先看首发故障，再比较原工况、对照和候选。对照组一次隔离一个死区。候选保持功率目标、死区、传播延时及保护设置，只改变控制补偿系数，网络闭环下还可调整桥臂压降前馈。原工程与推荐方案都可送回示波器。末端功率取记录终点，周期有功取最后一个完整运行周期，故障停机时这两项可能不同。
+
+本地规则依据每轮 C 仿真结果决定下一步。内置策略覆盖双 DSP 单相 HERIC 同步 Buck/Boost 并网工程的死区与导通压降相关问题。只在全部复验通过且需要修改时输出 recommended.json。若本机有编译器，会将补偿系数写入 C 副本，重新编译并逐帧比对。外部 AI 可通过本地 MCP 的 lab_debug 接口调用。
+
+### 调试器如何选择下一轮
+
+1. 复制工程并锁定验收范围。要求内置双 DSP 固件、dsp_run 并网跟踪、无附加事件、时长至少 2100 ms。保护动作只在另设的复验工况中注入。原始工程、清单和 C 文件不会被修改。
+2. 比较故障前一帧与约一个电网周期之前的储能。正功率方向取流入母线，端口净输入为 BDC 加光伏减逆变取电。电容储能变化为 C(V末² − V初²)/2，C 用 F、V 用 V，结果为 J。它还包含预充和泄放支路的影响。每行端口功率是截至该帧的前 100 µs 均值。
+3. 发现母线欠压或建立异常时，临时隔离 BDC 死区。对照支持该假设才调整高侧占空比。若母线恢复后有功仍偏低，再做逆变死区对照。策略按实测响应决定是否继续调整，最多进行三轮逆变补偿试验。预充、比较器、通信等其他首发故障保留证据，交给工程师核查。
+4. 控制前馈量等于无量纲系数 k 乘以死区占实际 PWM 周期的比例，再乘以限幅到 ±1 的电流方向。BDC 在高侧占空比上减去前馈，使用 IBAT 总电流，过零平滑范围取 2 A 与 0.7 倍各相预计纹波幅度之和中的较大值。逆变侧在调制指令上加前馈，使用 IINV 采样值，过零平滑范围为 ±2 A。k 的搜索初值和过零范围属于仿真模型经验参数。旧工程缺省 k 为零。
+5. 只有跟踪误差不超过目标绝对值的 3% 或 50 W 中较大者、周期均压偏差不超过 2% 且通过内核检查的工况，才能进入独立复验。候选仍需通过稳态波形、漏电、辅核心跳丢失、看门狗和光照阶跃。示范限值为纹波 ≤ 20 Vpp、电容电流 ≤ 20 A RMS、观测窗口无桥臂重叠。另行核对原工况判据，任何一项失败都不推荐修改。
+6. 打开 report.html 查看前后波形和决策证据。base.json 可恢复原始设置，trial-*.json 与同号 CSV 对应每一轮，validation 内为复验原始窗口，firmware.diff 只固化两个参数。已有 GCC 或 Clang 时用原工程运行固定系数副本，必须与调参版的全部 100 µs 记录逐帧一致。没有编译器时只复验内置参数版，并明确标出未编译。示波器复测会改变工作台内存中的参数，另存工程可保留结果。
+
+### 用命令行或外部 AI 调试
+
+```powershell
+$out = "output\debug-$(Get-Date -Format yyyyMMdd-HHmmss-fff)"
+$job = Start-Process -FilePath '.\虚拟电力电子实验室.exe' -WindowStyle Hidden -ArgumentList @(
+    '--lab-debug','"示例\双DSP\10-四相BDC欠压.json"',
+    '--lab-output',('"'+$out+'"')
+) -PassThru -Wait
+Get-Content "$out\result.json" -Raw -Encoding UTF8 | ConvertFrom-Json |
+    Select-Object verdict,outcome,selected,recommendation,rebuild
+```
+
+把工程路径换为批次 result.json，并追加 `--lab-case 3`，可从第三个工况开始调试。也可指定 `--lab-compiler`。参数版和固定系数 C 副本均不连接实机。自主调试不接受外部 C 源码。通过时退出码为 0，未通过为 4，输入或执行错误为 2，文件操作失败为 3。
+
+MCP 客户端先调用 lab_run，取得 run 后调用 `lab_debug(run=run, case=3)`。返回的 steps 记录每个判断和实际读数，outcome 分为 repaired、healthy、hold、error 和 cancelled。使用 validation_run 再调用 `lab_trace(run=validation_run, case=1, window="bus")` 查看稳态窗口。只有 verdict 为 pass 且 outcome 为 repaired 时才使用 recommendation。未指定 run 时使用服务启动参数指定的工程。
 
 ## 1　桌面试验
 
@@ -101,6 +178,7 @@ print(lab.trial.r["checks"])
 |---|---|
 | lab_catalog | 按 query、offset、limit 搜索可用测点与参数 |
 | lab_run | 接收清单的 cases 数组，在独立目录运行，返回 run 标识和结论 |
+| lab_debug | 按固定工程或历史 run 和 case 自主调试并复验，返回修改建议和 validation_run |
 | lab_result | 使用 run 和从 1 开始的 case 取测量值、时序与失败项 |
 | lab_trace | 使用 run、case、window、offset、count 分页读取原始时序，每页最多 200 行 |
 

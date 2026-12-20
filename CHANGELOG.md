@@ -1,5 +1,41 @@
 # 虚拟电力电子实验室更新日志
 
+## v0.24.0 · 2026-12-20
+
+- 新增双 DSP 网络闭环。直流耦合单相 HERIC、同步电池桥和两路光伏可由整机 C 固件驱动通用开关网络。
+- 按同一时间轴求解预充、采样锁存、主辅核中断、门极与保护。最大步长可调，旧工程保留快速逐开关模式。
+- 原示波器增加五组闭环波形，可直接核对母线电流收支、电容 ESR、逆变采样和漏电封锁。
+- 自主调试可从未达标记录复测MOSFET 或 IGBT 桥臂压降前馈，复验保护并逐帧核对 C 副本。命令行和 MCP 支持网络参数、波形与残差判据。
+
+### 变更文件
+
+- 新增（7）　`sampling/assets/controller_sil/network_bridge.h`、`sampling/closed_view.py`、`sampling/network_bridge.py`、`tests/test_closed_network.py`、`示例/网络闭环/6kW单相并网.json`、`示例/网络闭环/关闭前馈对照.json`、`示例/网络闭环/复测清单.json`
+- 修改（31）　`AI自动化试验.md`、`README.md`、`sampling/assets/controller_sil/dsp_io.h`、`sampling/assets/controller_sil/network_mna.c`、`sampling/assets/controller_sil/pcs_sequence.h`、`sampling/assets/controller_sil/prototype.c`、`sampling/assets/controller_sil/pwm_plant.h`、`sampling/assets/controller_sil/virtual_mcu.h`、`sampling/assets/help/handbook.html`、`sampling/assets/help/tutorial.html`、`sampling/bench_logic.py`、`sampling/bench_view.py`、`sampling/debug_report.py`、`sampling/debug_view.py`、`sampling/dsp.py`、`sampling/dsp_view.py`、`sampling/lab.py`、`sampling/lab_batch.py`、`sampling/lab_debug.py`、`sampling/lab_report.py`、`sampling/native_controller.py`、`sampling/network.py`、`sampling/network_view.py`、`sampling/prototype.py`、`sampling/prototype_report.py`、`sampling/scope_data.py`、`sampling/signal_catalog.py`、`sampling/smoke.py`、`sampling/switch_record.py`、`sampling/virtual_mcu.py`、`scripts/lab_mcp.py`
+
+## v0.23.0 · 2026-12-20
+
+- 新增通用开关网络。按器件端子建立方程，支持从当前 PCS 工程提取主功率网络，也可编辑接线和激励，使用 10 个内置算例。
+- 增加电路与示波器联动。点线测电压、点器件测电流，支持门极探测、框选缩放、末周期测量和两次波形叠加。
+- 加入载波级 C 控制、PI 参考阶跃与本地自编控制器接口，原整机双 DSP 启停和保护试验保留。
+- 支持步长减半复核、节点电流与能量残差、HTML 报告和 CSV 导出。命令行和 MCP 可修改数值网络并复测。
+
+### 变更文件
+
+- 新增（22）　`sampling/assets/controller_sil/network_control.h`、`sampling/assets/controller_sil/network_mna.c`、`sampling/network.py`、`sampling/network_examples.py`、`sampling/network_report.py`、`sampling/network_view.py`、`tests/test_network.py`、`示例/通用开关网络/LTspice参考.json`、`示例/通用开关网络/bdc.json`、`示例/通用开关网络/boost.json`、`示例/通用开关网络/buck.json`、`示例/通用开关网络/charge.json`、`示例/通用开关网络/cllc.json`、`示例/通用开关网络/dab.json`、`示例/通用开关网络/dc_three.json`、`示例/通用开关网络/feedback.json`、`示例/通用开关网络/heric.json`、`示例/通用开关网络/network_control.h`、`示例/通用开关网络/single.json`、`示例/通用开关网络/交叉核验.cir`、`示例/通用开关网络/使用说明.md`、`示例/通用开关网络/逆变级交叉核验.cir`
+- 修改（11）　`AI自动化试验.md`、`README.md`、`sampling/assets/help/handbook.html`、`sampling/assets/help/tutorial.html`、`sampling/bench_view.py`、`sampling/native_controller.py`、`sampling/smoke.py`、`sampling/workbench.py`、`sampling_app.py`、`scripts/lab_mcp.py`、`tests/test_upgrade.py`
+
+## v0.22.0 · 2026-12-19
+
+- 实验菜单新增 AI 自主调试，可从当前并网工程、四相 BDC 欠压示例或自动化试验记录复现故障，按实测结果安排对照和补偿试验。
+- 双 DSP 的 C 控制器新增 BDC 与逆变死区补偿，默认关闭。推荐前复验稳态、漏电、心跳、看门狗、光照变化和原工况判据，保留原死区与保护阈值。
+- 新增母线能量与前后波形报告、推荐工程、固件副本和差异文件。有编译器时自动重编并逐帧核对，支持把原工况或推荐方案送回示波器。
+- 命令行新增 --lab-debug、--lab-case，本地 MCP 新增 lab_debug，可继续读取复验窗口的原始波形。
+
+### 变更文件
+
+- 新增（5）　`sampling/debug_report.py`、`sampling/debug_view.py`、`sampling/lab_debug.py`、`tests/test_lab_debug.py`、`示例/双DSP/10-四相BDC欠压.json`
+- 修改（15）　`AI自动化试验.md`、`README.md`、`sampling/assets/controller_sil/dsp_io.h`、`sampling/assets/controller_sil/dsp_model.h`、`sampling/assets/controller_sil/pcs_sequence.h`、`sampling/assets/help/examples.json`、`sampling/assets/help/handbook.html`、`sampling/assets/help/tutorial.html`、`sampling/bench_view.py`、`sampling/dsp.py`、`sampling/dsp_view.py`、`sampling/lab_view.py`、`sampling/smoke.py`、`sampling_app.py`、`scripts/lab_mcp.py`
+
 ## v0.21.0 · 2026-12-19
 
 - 示波器的「实验」菜单新增 AI 自动化试验。可编辑清单，在工程副本上批量测试、停止后续任务，双击已完成的工况回到主示波器复测。

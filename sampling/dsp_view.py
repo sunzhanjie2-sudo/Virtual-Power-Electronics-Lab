@@ -21,7 +21,7 @@ GROUPS = [
     (
         "01   主 DSP",
         "ADC 帧完成后执行 ADC_ISR",
-        ("cpu_mhz", "cycles", "irq_delay", "timer_mhz", "wd_us", "tau_i", "gate_ns", "bdc_dead_ns"),
+        ("cpu_mhz", "cycles", "irq_delay", "timer_mhz", "wd_us", "tau_i", "gate_ns", "bdc_dead_ns", "bdc_comp", "ron_comp"),
     ),
     (
         "02   辅 DSP",
@@ -40,7 +40,7 @@ GROUPS = [
     (
         "03   并网与光伏",
         "L1 电流 PI  ·  双路 Boost",
-        ("kp", "ki", "mod_limit", "pv_tau_us", "mppt_ms", "mppt_v", "inv_dead_ns"),
+        ("kp", "ki", "mod_limit", "pv_tau_us", "mppt_ms", "mppt_v", "inv_dead_ns", "inv_comp", "network_ns"),
     ),
 ]
 PARAM = {**vm.FIELDS, **dsp.FIELDS}

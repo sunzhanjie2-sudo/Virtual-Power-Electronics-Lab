@@ -166,6 +166,13 @@ def render(s, charts):
             )
             m = r["metrics"]
             d = r["dsp"]
+            if "network_solver" in r:
+                n = r["network_solver"]
+                body.append(
+                    f"<p>双 DSP 网络闭环　最大步长 {n['max_step_ns']:g} ns　{n['steps']:,} 步　"
+                    f"网络迭代 {n['iterations']:,} 次　节点电流最大残差 {n['kcl_peak_a']:.3g} A。"
+                    "残差用于检查电流守恒。器件为分段模型，采样为一阶调理与定时锁存，漏电由外部注入。</p>"
+                )
             body.append(
                 "<h3>关键时刻 / ms</h3>"
                 + table(

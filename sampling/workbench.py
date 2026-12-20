@@ -151,6 +151,7 @@ class Workbench:
         analysis.add_command(label="开关波形与功率计算",command=self.open_switching)
         analysis.add_command(label="系统采样架构",command=self.back_to_architecture)
         analysis.add_command(label="电路模型与接线…",command=self.open_network,accelerator="Ctrl+G")
+        analysis.add_command(label="通用开关网络…",command=self.open_network_lab)
         analysis.add_separator()
         analysis.add_command(label="PCS 虚拟样机 · 试验详情",command=self.open_prototype,accelerator="F5")
         analysis.add_command(label="联合仿真与整定",command=self.open_joint,accelerator="F6")
@@ -589,6 +590,19 @@ class Workbench:
         self.open_switching()
         if self.kind=="power":
             self.editor._power_views.probes.pick(key,False,ctrl)
+
+    def open_network_lab(self):
+        from .network_view import NetworkLab
+        if not self._ready():
+            return
+        if self.kind=="bench":
+            self.editor.pause()
+        panel=getattr(self,"network_lab",None)
+        if panel is None or not panel.winfo_exists():
+            panel=self.network_lab=NetworkLab(self)
+        panel.deiconify()
+        panel.lift()
+        return panel
 
     def open_network(self, signal=None):
         from .circuit_view import NetworkWindow

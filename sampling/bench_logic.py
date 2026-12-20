@@ -224,6 +224,7 @@ class Trial:
     aux: object = None
     peaks: object = None
     checkpoints: object = None
+    ports: object = None
 
     def __post_init__(self):
         self.cfg = self.r["settings"]
@@ -260,6 +261,7 @@ class Trial:
             trace.get("aux"),
             trace.get("peaks"),
             trace.get("checkpoints"),
+            trace.get("ports"),
         )
 
     def matches(self, data):
@@ -357,4 +359,4 @@ class Trial:
 
         if not self.matches(data):
             raise ValueError("工程已变更，请先重新运行。")
-        write(path, data, self.a, self.r, frames=self.frames, source=self.source, aux=self.aux)
+        write(path, data, self.a, self.r, frames=self.frames, source=self.source, aux=self.aux, ports=self.ports)

@@ -22,13 +22,31 @@ def run():
     parser.add_argument("--study-output",type=Path,metavar="RESULT",help="将各工况及来源指纹输出为 JSON")
     parser.add_argument("--export-circuit", type=Path, nargs=2, metavar=("PROJECT","OUTPUT"),
                         help="从工程生成并验证主功率电路，输出 .json 连接表或 .cir 仿真网表")
+    parser.add_argument("--lab-debug", type=Path, help="自主调试指定的并网工程，或配合 --lab-case 读取试验 result.json")
+    parser.add_argument("--lab-case", type=int, help="复现已有批次的工况序号，从 1 开始")
     parser.add_argument("--lab-plan", type=Path, help="运行双 DSP 自动化试验清单")
     parser.add_argument("--lab-catalog", type=Path, help="列出工程的实际测点、参数和工况")
     parser.add_argument("--lab-output", type=Path, help="新建试验目录或目录清单 JSON")
     parser.add_argument("--lab-source", type=Path, help="明确指定本次可信双 DSP 固件头文件")
     parser.add_argument("--lab-compiler", type=Path, help="编译可信自编固件的 GCC 或 Clang")
+    parser.add_argument("--net-run", help="通用开关网络 JSON、PCS 工程或内置算例名")
+    parser.add_argument("--net-output", type=Path, help="新的网络试验结果目录")
+    parser.add_argument("--net-check", action="store_true", help="最大步长减半后交叉核对")
+    parser.add_argument("--net-source", type=Path, help="本次明确指定的可信 network_control.h")
     args=parser.parse_args()
-    if any(v for k,v in vars(args).items() if k.startswith("lab_")):
+    if any(v for k,v in vars(args).items() if k.startswith("net_")):
+        if not args.net_run or not args.net_output or any(v for k,v in vars(args).items() if not k.startswith("net_")):
+            parser.error("通用开关网络请单独指定 --net-run 和 --net-output。")
+        from sampling import network
+        return network.cli(args)
+    if any(v is not None for k,v in vars(args).items() if k.startswith("lab_")):
+        if args.lab_debug or args.lab_case is not None:
+            if not args.lab_debug or not args.lab_output or any(
+                v for k,v in vars(args).items() if k not in ("lab_debug","lab_case","lab_output","lab_compiler")
+            ):
+                parser.error("请指定 --lab-debug 和 --lab-output，支持 --lab-case 与 --lab-compiler。")
+            from sampling.lab_debug import cli as debug_cli
+            return debug_cli(args.lab_debug,args.lab_output,args.lab_case,args.lab_compiler)
         if (not args.lab_output or bool(args.lab_plan)==bool(args.lab_catalog)
                 or any(v for k,v in vars(args).items() if not k.startswith("lab_"))
                 or (args.lab_source and not args.lab_plan) or (args.lab_compiler and not args.lab_source)):

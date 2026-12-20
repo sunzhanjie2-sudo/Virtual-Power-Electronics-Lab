@@ -1,0 +1,176 @@
+{
+  "format": "pcs-network-v1",
+  "title": "双相 BDC · 330 / 363 µH",
+  "parts": [
+    {
+      "ref": "C_DC",
+      "kind": "cap",
+      "nodes": [
+        "DC_P",
+        "0"
+      ],
+      "value": 0.0027199999999999998,
+      "series_ohm": 0.02,
+      "ic": 420.0
+    },
+    {
+      "ref": "R_FIXTURE",
+      "kind": "res",
+      "nodes": [
+        "DC_P",
+        "FIX"
+      ],
+      "value": 0.05
+    },
+    {
+      "ref": "V_FIXTURE",
+      "kind": "voltage",
+      "nodes": [
+        "FIX",
+        "0"
+      ],
+      "value": 420.0
+    },
+    {
+      "ref": "V_BAT",
+      "kind": "voltage",
+      "nodes": [
+        "BAT_P",
+        "0"
+      ],
+      "value": 200.0
+    },
+    {
+      "ref": "L_BDC1",
+      "kind": "ind",
+      "nodes": [
+        "BAT_P",
+        "BDC1_SW"
+      ],
+      "value": 0.00033,
+      "series_ohm": 0.012,
+      "ic": 15.625
+    },
+    {
+      "ref": "Q_BDC1H",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_BDC1H",
+        "BDC1_SW"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_BDC1L",
+      "kind": "nmos",
+      "nodes": [
+        "BDC1_SW",
+        "G_BDC1L",
+        "0"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "L_BDC2",
+      "kind": "ind",
+      "nodes": [
+        "BAT_P",
+        "BDC2_SW"
+      ],
+      "value": 0.000363,
+      "series_ohm": 0.012,
+      "ic": 15.625
+    },
+    {
+      "ref": "Q_BDC2H",
+      "kind": "nmos",
+      "nodes": [
+        "DC_P",
+        "G_BDC2H",
+        "BDC2_SW"
+      ],
+      "value": 0.047
+    },
+    {
+      "ref": "Q_BDC2L",
+      "kind": "nmos",
+      "nodes": [
+        "BDC2_SW",
+        "G_BDC2L",
+        "0"
+      ],
+      "value": 0.047
+    }
+  ],
+  "coupling": [],
+  "drivers": [
+    {
+      "high": "G_BDC1H",
+      "low": "G_BDC1L",
+      "hz": 40000.0,
+      "duty": 0.4739955357142857,
+      "carrier_deg": 0.0,
+      "dead_ns": 0
+    },
+    {
+      "high": "G_BDC2H",
+      "low": "G_BDC2L",
+      "hz": 40000.0,
+      "duty": 0.4739955357142857,
+      "carrier_deg": 180.0,
+      "dead_ns": 0
+    }
+  ],
+  "duration_us": 500,
+  "max_step_ns": 200,
+  "probes": [
+    "I(L_BDC1)",
+    "I(L_BDC2)",
+    "I(C_DC)",
+    "G(G_BDC1H)",
+    "G(G_BDC2H)",
+    "V(DC_P)"
+  ],
+  "layout": {
+    "topology": "battery",
+    "power": {
+      "power_w": 6000.0,
+      "bus_v": 420.0,
+      "bus_cap_uf": 2720.0,
+      "bus_esr_mohm": 20.0,
+      "bus_cap_rms_limit_a": 35.0,
+      "bus_ripple_limit_v": 25.0,
+      "low_v": 200.0,
+      "dc_eta": 96.0,
+      "dc_i_limit": 35.0,
+      "dc_fs_khz": 40.0,
+      "dc_l_uh": 330.0,
+      "dc_dcr_mohm": 12.0,
+      "phases": 2.0,
+      "mos_v": 650.0,
+      "peak_allow_pct": 80.0,
+      "overshoot_v": 70.0,
+      "mos_r_mohm": 47.0,
+      "e_uj": 174.0,
+      "e_ref_v": 400.0,
+      "e_ref_a": 33.5,
+      "amb_c": 45.0,
+      "rtheta": 2.5,
+      "tj_max": 125.0,
+      "switch_device": 0.0,
+      "igbt_vce_v": 1.15,
+      "igbt_r_mohm": 18.0,
+      "igbt_diode_v": 0.9,
+      "igbt_diode_mohm": 14.0,
+      "bdc_interleave": 0.0,
+      "bdc_phase_step_deg": 90.0,
+      "bdc_phase_deg": 0.0,
+      "dc_mos_r_mohm": 47.0,
+      "dc_e_uj": 110.0,
+      "dc_e_ref_v": 400.0,
+      "dc_e_ref_a": 20.0,
+      "dc_core_w": 1.5
+    }
+  }
+}

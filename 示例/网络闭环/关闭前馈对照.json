@@ -1,0 +1,80 @@
+{
+  "format": "pcs-lab-v1",
+  "project": "6kW单相并网.json",
+  "cases": [
+    {
+      "name": "并网 · 关闭导通压降前馈",
+      "duration_ms": 2100,
+      "scenario": "dsp_run",
+      "set": {
+        "dsp.network_ns": 2000,
+        "dsp.ron_comp": 0
+      },
+      "windows": {
+        "loop": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "bridge_a",
+            "pin_iinv",
+            "hold_iinv",
+            "adc_iinv",
+            "i_read",
+            "inv_duty",
+            "qh1_gate",
+            "qh5_gate"
+          ],
+          "mode": "native"
+        },
+        "bus": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "net_bdc_a",
+            "pv1_diode_a",
+            "pv2_diode_a",
+            "net_inv_a",
+            "cap_a",
+            "net_kcl_a",
+            "bus_v",
+            "storage_v",
+            "pre_a"
+          ],
+          "mode": "native"
+        },
+        "gates": {
+          "ms": [
+            1610,
+            1610.5
+          ],
+          "probes": [
+            "@gates"
+          ],
+          "mode": "native"
+        }
+      },
+      "limits": {
+        "network.kcl_peak_a": [
+          0,
+          1e-05
+        ],
+        "network.max_step_ns": [
+          2000,
+          2000
+        ],
+        "gates.overlap_us": [
+          0,
+          0
+        ],
+        "dsp.measured_w": [
+          5820,
+          6180
+        ]
+      }
+    }
+  ]
+}

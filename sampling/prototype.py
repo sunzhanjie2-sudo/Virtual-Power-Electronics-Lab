@@ -312,6 +312,10 @@ def prepare(data, cfg, *, pins=None, network=None):
             pins.update(slots)
         if "dsp" in cfg:
             dsp.prepare(data, cfg, scans, spec, pins, plant)
+            if cfg["dsp"]["network_ns"]:
+                from .network_bridge import document
+                spec["closed_graph"] = document(network, spec, cfg["dsp"]["network_ns"])
+                spec["ron_comp"] = cfg["dsp"]["ron_comp"]
     if min(spec[k] for k in ("eta_dc", "eta_chg", "capacitance", "current_limit", "lsb", "grid_rms")) <= 0:
         raise ValueError("请核对主功率的电容、效率、限流和电网电压。")
     return spec
@@ -322,8 +326,12 @@ CACHE_STRIDE = 500  # one built-in firmware restart point every 50 ms
 
 def _host(spec, actions, source=None, compiler=None, trace=None, *, window=None, restart=None):
     frames = stats = None
-    payload = " ".join(map(str, spec.values())) + "\n" + str(len(actions)) + "\n"
+    closed = spec.get("closed_graph")
+    payload = " ".join(str(v) for k,v in spec.items() if k not in ("closed_graph","ron_comp")) + "\n" + str(len(actions)) + "\n"
     payload += "".join(f"{tick} {list(ACTIONS).index(name)}\n" for tick, name in actions)
+    if closed:
+        from . import network_bridge
+        payload += f"1 {spec['ron_comp']}\n" + network_bridge.protocol(closed).payload.decode("ascii")
     try:
         with tempfile.TemporaryDirectory(prefix="pcs-vp-") as tmp:
             exe = native.plant_host() if source is None else None
@@ -344,7 +352,7 @@ def _host(spec, actions, source=None, compiler=None, trace=None, *, window=None,
                 args,
                 input=payload.encode("ascii"),
                 capture_output=True,
-                timeout=20,
+                timeout=240 if closed else 20,
                 cwd=tmp,
                 creationflags=native.HIDDEN,
             )
@@ -371,10 +379,14 @@ def _host(spec, actions, source=None, compiler=None, trace=None, *, window=None,
                             if not cache or len(cache) % count:
                                 raise ValueError("仿真状态记录不完整。")
                             trace["checkpoints"] = (len(cache)//count, cache)
+            if closed and not proc.returncode:
+                network_bridge.read(tmp,trace,stats,window)
     except subprocess.TimeoutExpired as exc:
         raise ValueError("虚拟样机运行超时。") from exc
     n = (window[1] if window is not None else round(spec["duration"] * 10)) + 1 - first
     width = len(S) + (len(dsp.CHANNELS) if spec["mcu"] == 2 else 0)
+    if proc.returncode in (15,16):
+        raise ValueError("网络闭环未完成，请检查初值和功率节点。"+proc.stderr.decode(errors="replace")[-160:])
     if proc.returncode == 13:
         raise ValueError("旧固件没有双 DSP 回调，请在新版模板中移植修改。")
     if proc.returncode == 11:
@@ -534,6 +546,10 @@ def simulate(data, settings=None, *, trace=None, source=None, compiler=None):
         dual["aux_frames"] = stats["aux_count"]
         summary["dsp"] = dual
     if stats is not None:
+        if "network" in stats:
+            from .network_bridge import protocol
+            summary["network"] = stats.pop("network")
+            summary["network"]["id"] = protocol(spec["closed_graph"]).digest
         stats["pins"] = pins
         summary["mcu"] = stats
         if trace is not None:

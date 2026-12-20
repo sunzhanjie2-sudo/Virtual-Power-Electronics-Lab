@@ -299,6 +299,7 @@ class LogicBench(tk.Frame):
         m = menu_button(bar, "控制器", dynamic=self.pause)
         m.add_command(label="强制重新计算并播放", command=lambda: self.run(force=True))
         m.add_command(label="双 DSP 配置与 C 固件…", command=self.studio)
+        m.add_command(label="双 DSP 网络闭环…", command=self.open_closed)
         m.add_separator()
         self.virtual = tk.BooleanVar(self, value="mcu" in self.cfg)
         for name, func in [
@@ -422,7 +423,11 @@ class LogicBench(tk.Frame):
         self.device_menu = menu_button(bar, "器件测点", dynamic=self.pause)
         button(bar, "清空", lambda: self.select([]), side="right")
         self.lab_menu = menu_button(bar, "实验", dynamic=self.pause)
+        self.lab_menu.add_command(label="双 DSP 网络闭环…", command=self.open_closed)
+        self.lab_menu.add_command(label="通用开关网络…",command=self.app.open_network_lab)
         from .lab_view import open_panel
+        from .debug_view import open_debug
+        self.lab_menu.add_command(label="AI 自主调试…", command=lambda:open_debug(self))
         self.lab_menu.add_command(label="AI 自动化试验…", command=lambda:open_panel(self))
         self.lab_menu.add_separator()
         for code, title in [
@@ -436,6 +441,10 @@ class LogicBench(tk.Frame):
             ("pv", "光伏失光与恢复"),
         ]:
             self.lab_menu.add_command(label=title, command=lambda key=code: self.experiment(key))
+
+    def open_closed(self):
+        from .closed_view import open_panel
+        return open_panel(self)
 
     def crest(self):
         """Place A at a positive grid crest, preferring 30 cycles of settled output."""
@@ -721,8 +730,13 @@ class LogicBench(tk.Frame):
             detail = "双 DSP · 自编 C" if "firmware_sha256" in self.cfg else "双 DSP · C"
         width = self.mode.winfo_width()
         available = width / min(self.app.font_size, self.app.root.pcs_fonts.limit)
+        model = "逐开关求解" if "dsp" in self.cfg else "整机时序"
+        if self.cfg.get("dsp",{}).get("network_ns"):
+            model = "网络闭环"
+            if available < 15:
+                detail = "网络闭环"
         self.mode.configure(
-            text=((("逐开关求解" if "dsp" in self.cfg else "整机时序") + "  ·  " + detail)
+            text=((model + "  ·  " + detail)
                   if available >= 15 else detail if available >= 6 else "")
         )
 
@@ -824,6 +838,12 @@ class LogicBench(tk.Frame):
         menu.delete(0, "end")
         for child in menu.winfo_children():
             child.destroy()
+        if self.trial and "network" in self.trial.r:
+            from .closed_view import GROUPS, show_path
+            paths = tk.Menu(menu,tearoff=False,font=F(self))
+            menu.add_cascade(label="网络闭环",menu=paths)
+            for name in GROUPS:
+                paths.add_command(label=name, command=lambda k=name: show_path(self,k))
         if dual:
             cycle = tk.Menu(menu, tearoff=False, font=F(self))
             for name, keys in (
@@ -925,7 +945,7 @@ class LogicBench(tk.Frame):
                 )
                 self.run_button.configure(text="取消计算")
                 self.app.status.set(
-                    "正在后台计算「" + vp.SCENARIOS[cfg["scenario"]][0] + "」。波形仍显示上次完成的记录。"
+                    ("正在进行网络闭环计算「" if cfg.get("dsp",{}).get("network_ns") else "正在后台计算「") + vp.SCENARIOS[cfg["scenario"]][0] + "」。波形仍显示上次完成的记录。"
                 )
 
                 def poll():

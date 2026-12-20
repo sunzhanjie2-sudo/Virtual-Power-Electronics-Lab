@@ -94,6 +94,13 @@ def monitor(trial):
             "A",
             (1.0 - active) * trial.signals[f"pv{i}_a"][2],
         )
+    if "network" in trial.r:
+        from .network_bridge import MEASURED, LABELS
+        if trial.ports is None or len(trial.ports)!=len(voltage):
+            raise ValueError("主记录与网络支路长度不一致。")
+        for key,series in zip(MEASURED,trial.ports.T):
+            desc=LABELS[key] if key in LABELS else (lanes.get(key) or trial.signals[key])[:2]
+            lanes[key]=(*desc,series)
     return lanes
 
 
@@ -152,6 +159,13 @@ def read_window(trial, center, radius=60, *, scope=False):
             result[f"high{k}"] = (result[f"pole{k}"] == 1).astype(float)
     for k in (1, 2):
         result[f"gate{k}"] = (result[f"boost{k}"] == 1).astype(float)
+    ports={}
+    if "network" in trial.r:
+        from .network_bridge import MEASURED
+        if len(trace["ports"])!=len(rows):
+            raise ValueError("开关事件与网络支路记录没有对齐。")
+        ports=dict(zip(MEASURED,trace["ports"].T))
+        result.update(ports)
     if scope:
         # The detail prefix and the overview prefix use different column orders.
         code = rows[:, len(RAW) + EXTRA.index("code")]
@@ -175,6 +189,9 @@ def read_window(trial, center, radius=60, *, scope=False):
         signals["bus_ripple_v"] = result["bus_v"] - np.interp(time, np.arange(lo, hi + 1) * 100.0, dc)
         for i in (1, 2):
             signals[f"pv{i}_diode_a"] = (1.0 - signals[f"pv{i}_gate"]) * signals[f"pv{i}_a"]
+        if ports:
+            signals.update(ports)
+            signals["ibat_total"]=signals["pre_a"]+signals["branch_a"]
         return signals
     return result
 

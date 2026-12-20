@@ -95,6 +95,8 @@ int main(int argc, char **argv) {
 #ifdef _WIN32
     _setmode(_fileno(stdout),_O_BINARY);
 #endif
+    int coupled=0;
+    if(p->mcu==2 && scanf("%d",&coupled)==1 && coupled && !read_network())return 15;
     Inputs u={0}; Control c={0};
     Relay pre={0},bat={0},grid={0};
     int bms=1,ac=1,aux=1,adc=1,fail_p=0,fail_b=0,fail_g=0,weld=0,limited=0;
@@ -129,6 +131,11 @@ int main(int argc, char **argv) {
             STATE_IO(theta); STATE_IO(omega); STATE_IO(light);
             STATE_IO(m); STATE_IO(d); STATE_IO(sw.ac); STATE_IO(sw.solar);
             STATE_IO(sw.leg); STATE_IO(sw.amps); STATE_IO(sw.capture_at);
+            if(sw.network){
+                STATE_IO(linknet); STATE_IO(gate); STATE_IO(part);
+                STATE_IO(previous); STATE_IO(amp); STATE_IO(guess); STATE_IO(x);
+                STATE_IO(sw.terminal);
+            }
 #undef STATE_IO
             m.trace=mt;d.aux_trace=at;
             if(first) {
@@ -262,6 +269,15 @@ int main(int argc, char **argv) {
             support=clamp(target,-available/p->eta_chg,available*p->eta_dc);
             ibat+=(support>0?support/p->eta_dc:support*p->eta_chg)/p->battery;
         }
+        if(sw.network){
+            linknet.battery=bat.actual && u.source;
+            linknet.pre_on=pre.actual && u.source;
+            next_switch(p,k*100.,m.base,m.driving?d.applied[BDC]:-1.);
+            if(!network_boundary(&m,p,k*100.,&vc))return 16;
+            ip=amp[linknet.pre];
+            ibat=ip+m.actual_i;
+            if(!sw.detail && !port_row())return 9;
+        }
         int env=u.source+2*u.reset_n+4*u.bms_ok+8*ac+16*u.trip+32*u.fresh+64*dc+128*gate+256*limited;
         /* The analog pin is the continuous front-end model at this instant.
            The code can still hold a much older sample, even after ADC loss. */
@@ -280,7 +296,7 @@ int main(int argc, char **argv) {
         if(p->mcu) {
             if(k==last) break;
             integrate_mcu(&m,p,k*100.,&vc,&ej,pre.actual && u.source,dc,adc,c.reference,load,pp,limited);
-            if(m.error) return 8;
+            if(m.error) return m.error==16?16:8;
         } else {
         /* Energy in the precharge resistor integrated over each exponential interval. */
         double g=1/p->bleed,src=0;
@@ -318,6 +334,7 @@ int main(int argc, char **argv) {
     if(cache && fclose(cache)!=0)return 9;
     if(sw.envelope && fclose(sw.envelope)!=0)return 9;
     if(sw.detail && fclose(sw.detail)!=0)return 9;
+    if(sw.network && !close_network())return 9;
     if(sw.error)return 9;
     return 0;
 }

@@ -103,7 +103,8 @@ def _name(bits):
 
 
 PLANT_HOST = "pcs_prototype" + (".exe" if os.name == "nt" else "")
-PLANT_FILES = ("prototype.c", "pcs_sequence.h", "virtual_mcu.h", "dsp_io.h", "dsp_model.h", "pwm_plant.h")
+PLANT_FILES = ("prototype.c", "pcs_sequence.h", "virtual_mcu.h", "dsp_io.h", "dsp_model.h", "pwm_plant.h",
+               "network_mna.c", "network_bridge.h")
 
 
 def plant_digest(source=None):
@@ -139,6 +140,42 @@ def plant_host():
     return None
 
 
+NETWORK_HOST = "pcs_network" + (".exe" if os.name == "nt" else "")
+
+
+def network_digest(source=None):
+    controller = (ASSETS / "network_control.h").read_bytes() if source is None else source
+    return digest((ASSETS / "network_mna.c").read_bytes() + b"\0" + controller)
+
+
+def network_host():
+    for folder in (ASSETS / "runtime", c99.ASSETS.parents[2] / ".build/controller-sil"):
+        exe, meta = folder / NETWORK_HOST, folder / "hosts.json"
+        if exe.is_file() and meta.is_file():
+            record = json.loads(meta.read_bytes())
+            if (record.get("network_sha256") == network_digest()
+                    and record["binaries"].get(NETWORK_HOST) == digest(exe.read_bytes())):
+                return exe
+    return None
+
+
+def build_network(output, source=None, compiler=None):
+    cc = _compiler(compiler)
+    flags = ["-static", "-Wl,--no-insert-timestamp"] if os.name == "nt" and "clang" not in cc.name.lower() else []
+    with tempfile.TemporaryDirectory(prefix="pcs-net-") as tmp:
+        shutil.copyfile(ASSETS / "network_mna.c", Path(tmp) / "network_mna.c")
+        header = (ASSETS / "network_control.h").read_bytes() if source is None else source
+        (Path(tmp) / "network_control.h").write_bytes(header)
+        env = {**os.environ, "PATH": str(cc.parent) + os.pathsep + os.environ.get("PATH", "")}
+        result = subprocess.run(
+            [str(cc), "-std=c99", "-O2", "-ffp-contract=off", *flags, "network_mna.c", "-lm", "-o", NETWORK_HOST],
+            cwd=tmp, env=env, timeout=30, capture_output=True, creationflags=HIDDEN,
+        )
+        if result.returncode:
+            raise ValueError("通用网络求解器编译失败。" + result.stderr.decode(errors="replace")[-1400:])
+        shutil.copy2(Path(tmp) / NETWORK_HOST, output)
+
+
 def build_hosts(directory):
     directory.mkdir(parents=True, exist_ok=True)
     manifest = {"kernel_sha256": kernel_digest(), "binaries": {}}
@@ -150,6 +187,9 @@ def build_hosts(directory):
     build_plant(directory / PLANT_HOST)
     manifest["plant_sha256"] = plant_digest()
     manifest["binaries"][PLANT_HOST] = digest((directory / PLANT_HOST).read_bytes())
+    build_network(directory / NETWORK_HOST)
+    manifest["network_sha256"] = network_digest()
+    manifest["binaries"][NETWORK_HOST] = digest((directory / NETWORK_HOST).read_bytes())
     manifest["compiler"] = compiler_name
     (directory / "hosts.json").write_text(json.dumps(manifest, indent=2), encoding="ascii")
 

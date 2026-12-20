@@ -65,6 +65,8 @@ static int read_dsp(const Spec *p) {
     DGET(d.aux.tx_period);DGET(d.can_delay);DGET(d.timeout);DGET(d.watchdog);
     DGET(d.leak_a);DGET(d.aux.leak_limit);DGET(d.aux.leak_count);
     DGET(d.delay);DGET(d.bdc_dead);DGET(d.inv_dead);
+    DGET(io->bdc_comp);DGET(io->inv_comp);
+    if(io->bdc_comp<0. || io->bdc_comp>1.5 || io->inv_comp<0. || io->inv_comp>4.)return 0;
     DGET(d.l1);DGET(d.l2);DGET(d.cf);DGET(d.rd);
     DGET(sw.ac.phase);DGET(sw.solar[0].phase);DGET(sw.solar[1].phase);
     sw.ac.phase/=360.;sw.solar[0].phase/=360.;sw.solar[1].phase/=360.;
@@ -74,6 +76,7 @@ static int read_dsp(const Spec *p) {
        2.*d.bdc_dead*p->timer_mhz>=p->top || 2.*d.inv_dead*p->timer_mhz>=d.top[0])return 0;
     d.bdc_dead*=p->timer_mhz/p->top;
     d.inv_dead*=p->timer_mhz/d.top[INV];
+    io->bdc_blank=d.bdc_dead;io->inv_blank=d.inv_dead;
     for(int j=0;j<PWM_COUNT;j++)gate_off(j);
     for(int j=0;j<ADC_COUNT;j++) {
         if(j==VBUS || j==IBAT)continue;

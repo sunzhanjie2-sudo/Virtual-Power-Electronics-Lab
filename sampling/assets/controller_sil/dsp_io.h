@@ -11,6 +11,8 @@ typedef struct {
     int gpio[GPIO_COUNT], trip, can_tx, can_data, invalid;
     double now_us, dt, demand_w, line_rms, omega, theta, v_delay, i_delay, act_delay;
     double ac_l, ac_r, kp, ki, limit_a, mod_limit;
+    double bdc_comp, inv_comp, bdc_blank, inv_blank, ron_comp;
+    double switch_r, switch_v0, diode_r, diode_v0;
     double vin[2], pmax[2], pv_l, pv_r, pv_c, pv_limit, pv_tau, step_v, track_period;
     double leak_limit, leak_count, tx_period, ramp, sun;
     int enabled, dc, frame, can_rx, can_value;
